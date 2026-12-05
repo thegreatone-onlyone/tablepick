@@ -784,40 +784,18 @@
               // Fall back to Hyderabad center
             }
           }
-          // 2. Query Overpass API for restaurants, cafes, fast food around home area
-          const radiusMeters = Math.min(12000, Math.max(2500, Math.round(state.maxDistanceKm * 1000)));
+          // 2. Query fast exact-match Overpass API (GET avoids CORS preflight) across multiple mirrors
+          const radiusMeters = Math.min(8000, Math.max(2000, Math.round(state.maxDistanceKm * 1000)));
           const overpassQuery =
-            '[out:json][timeout:18];(' +
-            'node["amenity"~"restaurant|cafe|fast_food"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
-            'way["amenity"~"restaurant|cafe|fast_food"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
-            ');out center 250;';
+            '[out:json][timeout:15];(' +
+            'node["amenity"="restaurant"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
+            'node["amenity"="cafe"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
+            ');out 200;';
           const endpoints = [
             'https://overpass-api.de/api/interpreter',
-            'https://overpass.kumi.systems/api/interpreter'
+            'https://lz4.overpass-api.de/api/interpreter',
+            'https://overpass.private.coffee/api/interpreter'
           ];
-          let data = null;
-          for (let i = 0; i < endpoints.length; i++) {
-            try {
-              const ctrl = new AbortController();
-              const timer = setTimeout(function () { ctrl.abort(); }, 15000);
-              const res = await fetch(endpoints[i], {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'data=' + encodeURIComponent(overpassQuery),
-                signal: ctrl.signal
-              });
-              clearTimeout(timer);
-              if (res.ok) {
-                data = await res.json();
-                if (data && Array.isArray(data.elements)) break;
-              }
-            } catch (epErr) {
-              // Try next endpoint
-            }
-          }
-          if (!data || !Array.isArray(data.elements) || data.elements.length === 0) {
-            throw new Error('No live spots returned');
-          }
           const existingNames = new Set(
             DEFAULT_RESTAURANTS.concat(state.customRestaurants).map(function (r) {
               return r.name.toLowerCase();
@@ -825,41 +803,118 @@
           );
           const seen = new Set();
           const mapped = [];
-          data.elements.forEach(function (el) {
-            const tags = el.tags || {};
-            const name = (tags.name || '').trim();
-            if (!name) return;
-            const key = name.toLowerCase();
-            if (existingNames.has(key) || seen.has(key)) return;
-            seen.add(key);
-            const lat = el.lat || (el.center && el.center.lat);
-            const lon = el.lon || (el.center && el.center.lon);
-            if (!lat || !lon) return;
-            const dist = haversineKm(centerLat, centerLon, lat, lon);
-            const area = tags['addr:suburb'] || tags['addr:neighbourhood'] || tags['addr:street'] || areaQuery;
-            const parsedHours = parseOsmHours(tags.opening_hours);
-            const isPureVeg = tags['diet:vegetarian'] === 'only' ||
-              tags['diet:vegan'] === 'only' ||
-              name.toLowerCase().includes('pure veg') ||
-              name.toLowerCase().includes('udupi') ||
-              name.toLowerCase().includes('tiffin');
-            const cap = parseInt(tags.capacity, 10);
-            mapped.push({
-              id: 'osm_' + el.id,
-              name: name,
-              area: area,
-              cuisines: parseOsmCuisines(tags.cuisine, tags.amenity),
-              pureVeg: isPureVeg,
-              distanceKm: dist,
-              costForTwo: null,
-              rating: null,
-              maxGroupSize: !isNaN(cap) && cap >= 2 ? cap : 10,
-              hoursLabel: parsedHours.label,
-              schedule: parsedHours.schedule,
-              source: 'live',
-              custom: false
+
+          let data = null;
+          for (let i = 0; i < endpoints.length; i++) {
+            try {
+              const ctrl = new AbortController();
+              const timer = setTimeout(function () { ctrl.abort(); }, 12000);
+              const url = endpoints[i] + '?data=' + encodeURIComponent(overpassQuery);
+              const res = await fetch(url, { signal: ctrl.signal });
+              clearTimeout(timer);
+              if (res.ok) {
+                const parsed = await res.json();
+                if (parsed && Array.isArray(parsed.elements) && parsed.elements.length > 0) {
+                  data = parsed;
+                  break;
+                }
+              }
+            } catch (epErr) {
+              // Try next mirror
+            }
+          }
+
+          if (data && Array.isArray(data.elements)) {
+            data.elements.forEach(function (el) {
+              const tags = el.tags || {};
+              const name = (tags.name || '').trim();
+              if (!name) return;
+              const key = name.toLowerCase();
+              if (existingNames.has(key) || seen.has(key)) return;
+              seen.add(key);
+              const lat = el.lat || (el.center && el.center.lat);
+              const lon = el.lon || (el.center && el.center.lon);
+              if (!lat || !lon) return;
+              const dist = haversineKm(centerLat, centerLon, lat, lon);
+              const area = tags['addr:suburb'] || tags['addr:neighbourhood'] || tags['addr:street'] || areaQuery;
+              const parsedHours = parseOsmHours(tags.opening_hours);
+              const isPureVeg = tags['diet:vegetarian'] === 'only' ||
+                tags['diet:vegan'] === 'only' ||
+                name.toLowerCase().includes('pure veg') ||
+                name.toLowerCase().includes('udupi') ||
+                name.toLowerCase().includes('tiffin');
+              const cap = parseInt(tags.capacity, 10);
+              mapped.push({
+                id: 'osm_' + el.id,
+                name: name,
+                area: area,
+                cuisines: parseOsmCuisines(tags.cuisine, tags.amenity),
+                pureVeg: isPureVeg,
+                distanceKm: dist,
+                costForTwo: null,
+                rating: null,
+                maxGroupSize: !isNaN(cap) && cap >= 2 ? cap : 10,
+                hoursLabel: parsedHours.label,
+                schedule: parsedHours.schedule,
+                source: 'live',
+                custom: false
+              });
             });
-          });
+          }
+
+          // 3. Fast Photon (OpenStreetMap) fallback if Overpass mirrors were busy or rate-limited
+          if (mapped.length === 0) {
+            const photonQueries = ['restaurant', 'biryani', 'cafe'];
+            for (let qIdx = 0; qIdx < photonQueries.length; qIdx++) {
+              try {
+                const pCtrl = new AbortController();
+                const pTimer = setTimeout(function () { pCtrl.abort(); }, 8000);
+                const pUrl = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(photonQueries[qIdx]) +
+                  '&lat=' + encodeURIComponent(centerLat) + '&lon=' + encodeURIComponent(centerLon) + '&limit=40';
+                const pRes = await fetch(pUrl, { signal: pCtrl.signal });
+                clearTimeout(pTimer);
+                if (!pRes.ok) continue;
+                const pData = await pRes.json();
+                const features = (pData && Array.isArray(pData.features)) ? pData.features : [];
+                features.forEach(function (feat, fIdx) {
+                  const props = feat.properties || {};
+                  const coords = feat.geometry && feat.geometry.coordinates;
+                  const name = (props.name || '').trim();
+                  if (!name || !coords || coords.length < 2) return;
+                  const dist = haversineKm(centerLat, centerLon, coords[1], coords[0]);
+                  if (dist > Math.max(15, state.maxDistanceKm + 3)) return;
+                  const key = name.toLowerCase();
+                  if (existingNames.has(key) || seen.has(key)) return;
+                  seen.add(key);
+                  const area = props.district || props.locality || props.street || props.city || areaQuery;
+                  const isPureVeg = name.toLowerCase().includes('pure veg') ||
+                    name.toLowerCase().includes('udupi') ||
+                    name.toLowerCase().includes('tiffin');
+                  mapped.push({
+                    id: 'ph_' + (props.osm_id || (qIdx + '_' + fIdx)),
+                    name: name,
+                    area: area,
+                    cuisines: parseOsmCuisines(photonQueries[qIdx] + ' ' + name, props.osm_value || 'restaurant'),
+                    pureVeg: isPureVeg,
+                    distanceKm: dist,
+                    costForTwo: null,
+                    rating: null,
+                    maxGroupSize: 10,
+                    hoursLabel: 'Hours not listed on OSM',
+                    schedule: null,
+                    source: 'live',
+                    custom: false
+                  });
+                });
+              } catch (pErr) {
+                // Continue to next keyword
+              }
+            }
+          }
+
+          if (mapped.length === 0) {
+            throw new Error('No live spots returned');
+          }
           liveRestaurants = mapped;
           visibleLimit = PAGE_SIZE;
           note.textContent = 'Loaded ' + mapped.length + ' live restaurants within ' + (radiusMeters / 1000).toFixed(1) + ' km of ' + areaQuery + ' via OpenStreetMap.';
