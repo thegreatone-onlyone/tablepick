@@ -100,216 +100,188 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
 
-      <!-- Left Column: Location, Travel Time, Cuisines & Outing Filters -->
-      <aside class="lg:col-span-5 xl:col-span-4 space-y-5">
+    <!-- Top Filters Panel (All User Filters + Load More Live Spots Nearby) -->
+    <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-5">
 
-        <!-- Starting Location & Travel Time Card -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
+      <!-- Row 1: Starting Location, GPS & Load More Live Spots Nearby -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-4 border-b border-stone-100">
+        <div class="flex-1 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
-              <i data-lucide="navigation" class="w-4 h-4 text-orange-600"></i>
-              Location &amp; Travel
-            </h2>
-            <span id="directoryStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">24 Maps spots</span>
+            <label for="homeAreaInput" class="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-orange-600"></i>
+              Starting Location
+            </label>
+            <span id="directoryStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">30 Maps spots</span>
           </div>
-
-          <!-- Home Location + GPS -->
-          <div class="space-y-1.5">
-            <label for="homeAreaInput" class="block text-xs font-semibold text-stone-700">Starting Location</label>
-            <div class="flex gap-2">
-              <input id="homeAreaInput" list="hyderabadAreasList" type="text" value="Rajapushpa Greendale, Tellapur, Hyderabad" placeholder="Enter your location" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
-              <button id="useGpsBtn" type="button" title="Use my current GPS location" class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors cursor-pointer disabled:opacity-60">
-                <i id="gpsIcon" data-lucide="locate-fixed" class="w-4 h-4"></i>
-                <span>GPS</span>
-              </button>
-              <datalist id="hyderabadAreasList">
-                <option value="Rajapushpa Greendale, Tellapur, Hyderabad"></option>
-                <option value="Tellapur, Hyderabad"></option>
-                <option value="Nallagandla, Hyderabad"></option>
-                <option value="Financial District, Hyderabad"></option>
-                <option value="Kokapet, Hyderabad"></option>
-                <option value="Gachibowli, Hyderabad"></option>
-                <option value="Kondapur, Hyderabad"></option>
-                <option value="Jubilee Hills, Hyderabad"></option>
-                <option value="Banjara Hills, Hyderabad"></option>
-              </datalist>
-            </div>
+          <div class="flex gap-2">
+            <input id="homeAreaInput" list="hyderabadAreasList" type="text" value="Rajapushpa Greendale, Tellapur, Hyderabad" placeholder="Enter your location" class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <button id="useGpsBtn" type="button" title="Use my current GPS location" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors cursor-pointer disabled:opacity-60">
+              <i id="gpsIcon" data-lucide="locate-fixed" class="w-4 h-4"></i>
+              <span>GPS</span>
+            </button>
+            <datalist id="hyderabadAreasList">
+              <option value="Rajapushpa Greendale, Tellapur, Hyderabad"></option>
+              <option value="Tellapur, Hyderabad"></option>
+              <option value="Nallagandla, Hyderabad"></option>
+              <option value="Financial District, Hyderabad"></option>
+              <option value="Kokapet, Hyderabad"></option>
+              <option value="Gachibowli, Hyderabad"></option>
+              <option value="Kondapur, Hyderabad"></option>
+              <option value="Jubilee Hills, Hyderabad"></option>
+              <option value="Banjara Hills, Hyderabad"></option>
+            </datalist>
           </div>
+        </div>
 
-          <!-- Max Travel Time -->
-          <div class="space-y-2 pt-1">
-            <div class="flex items-center justify-between">
-              <label for="travelTimeSlider" class="text-sm font-semibold text-stone-800">Max Travel Time</label>
-              <span id="travelTimeLabel" class="text-sm font-bold text-orange-600">30 mins</span>
-            </div>
-            <input id="travelTimeSlider" type="range" min="10" max="60" step="5" value="30" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-            <div class="grid grid-cols-4 gap-1.5" id="travelTimePresets">
-              <button type="button" data-mins="15" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">15 min</button>
-              <button type="button" data-mins="30" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">30 min</button>
-              <button type="button" data-mins="45" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">45 min</button>
-              <button type="button" data-mins="60" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">60 min</button>
-            </div>
-          </div>
-
-          <!-- Max Distance from Home -->
-          <div class="space-y-2 pt-1">
-            <div class="flex items-center justify-between">
-              <label for="distanceSlider" class="text-sm font-semibold text-stone-800">Max Distance</label>
-              <span id="distanceLabel" class="text-sm font-bold text-orange-600">15.0 km</span>
-            </div>
-            <input id="distanceSlider" type="range" min="2" max="25" step="1" value="15" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-            <div class="flex justify-between text-[11px] text-stone-400 font-medium">
-              <span>2 km</span>
-              <span>15 km</span>
-              <span>25 km</span>
-            </div>
-          </div>
-
-          <button id="fetchLiveBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 transition-colors cursor-pointer disabled:opacity-60">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <button id="fetchLiveBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 transition-colors cursor-pointer disabled:opacity-60 shadow-xs">
             <i id="fetchLiveIcon" data-lucide="globe" class="w-4 h-4"></i>
             <span id="fetchLiveText">Load More Live Spots Nearby</span>
           </button>
-          <p id="liveFetchNote" class="text-[11px] text-stone-500 leading-relaxed">Pre-loaded with 24 Google Maps-rated spots around Rajapushpa Greendale, Tellapur with verified driving times &amp; map links.</p>
-        </section>
+        </div>
+      </div>
 
-        <!-- Cuisine Options Card -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3.5">
+      <p id="liveFetchNote" class="text-xs text-stone-500 -mt-2">Pre-loaded with 30 Google Maps-rated spots around Rajapushpa Greendale, Tellapur with driving times, delivery channels &amp; map links. Click <strong>Load More Live Spots Nearby</strong> to refresh with live OpenStreetMap listings.</p>
+
+      <!-- Row 2: Travel Time, Distance, Min Rating & Timing -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- Max Travel Time -->
+        <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
-              <i data-lucide="chef-hat" class="w-4 h-4 text-orange-600"></i>
-              Cuisine Options
-            </h2>
-            <button id="clearCuisinesBtn" type="button" class="text-xs font-semibold text-orange-600 hover:text-orange-700 cursor-pointer">Clear</button>
+            <label for="travelTimeSlider" class="text-xs font-bold uppercase tracking-wider text-stone-600">Max Travel Time</label>
+            <span id="travelTimeLabel" class="text-sm font-extrabold text-orange-600">30 mins</span>
           </div>
-          <div id="cuisineOptionsGrid" class="flex flex-wrap gap-2"></div>
-          <label class="flex items-center justify-between pt-2 border-t border-stone-100 cursor-pointer">
-            <span class="text-sm text-stone-700 font-medium">Pure Veg Only</span>
-            <input id="pureVegCheckbox" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
-          </label>
-        </section>
-
-        <!-- Outing Filters Card -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-orange-600"></i>
-              Outing Filters
-            </h2>
-            <span id="liveCriteriaTag" class="text-xs font-medium text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">4 people · Sat 8:00 PM</span>
-          </div>
-
-          <!-- Number of People -->
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200/80">
-            <div>
-              <p class="text-sm font-semibold text-stone-800">Number of People</p>
-              <p class="text-xs text-stone-500">Filters group-friendly seating</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="decPeopleBtn" type="button" aria-label="Decrease people" class="w-8 h-8 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">
-                <i data-lucide="minus" class="w-4 h-4"></i>
-              </button>
-              <span id="partySizeDisplay" class="w-8 text-center text-base font-bold text-stone-900">4</span>
-              <button id="incPeopleBtn" type="button" aria-label="Increase people" class="w-8 h-8 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Budget per Person -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="budgetSlider" class="text-sm font-semibold text-stone-800">Max Budget / Person</label>
-              <span id="budgetLabel" class="text-sm font-bold text-orange-600">Any</span>
-            </div>
-            <input id="budgetSlider" type="range" min="200" max="2500" step="50" value="2500" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-            <div class="grid grid-cols-4 gap-1.5" id="budgetPresets">
-              <button type="button" data-budget="500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹500</button>
-              <button type="button" data-budget="800" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹800</button>
-              <button type="button" data-budget="1200" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹1,200</button>
-              <button type="button" data-budget="2500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">Any</button>
-            </div>
-          </div>
-
-          <!-- Day & Timings -->
-          <div class="space-y-2">
-            <label class="block text-sm font-semibold text-stone-800">Day &amp; Timing</label>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="daySelect" aria-label="Day of week" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
-                <option value="Mon">Monday</option>
-                <option value="Tue">Tuesday</option>
-                <option value="Wed">Wednesday</option>
-                <option value="Thu">Thursday</option>
-                <option value="Fri">Friday</option>
-                <option value="Sat" selected>Saturday</option>
-                <option value="Sun">Sunday</option>
-              </select>
-              <input id="timeInput" type="time" value="20:00" aria-label="Dining time" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
-            </div>
-            <div class="grid grid-cols-4 gap-1.5" id="mealPresets">
-              <button type="button" data-time="09:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Breakfast</button>
-              <button type="button" data-time="13:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Lunch</button>
-              <button type="button" data-time="20:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">Dinner</button>
-              <button type="button" data-time="23:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Late</button>
-            </div>
-          </div>
-
-          <label class="flex items-center justify-between pt-2 border-t border-stone-100 cursor-pointer">
-            <span class="text-xs sm:text-sm text-stone-700 font-medium">Only show places open at this time</span>
-            <input id="hideClosedCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
-          </label>
-        </section>
-      </aside>
-
-      <!-- Right Column: Top Rated Spotlight, Search/Filter Bar & Rating-Sorted List -->
-      <section class="lg:col-span-7 xl:col-span-8 space-y-4">
-
-        <!-- #1 Highest Rated Banner -->
-        <div id="topPickBanner" class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden"></div>
-
-        <!-- Search & Filter Bar -->
-        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-7 relative">
-              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="searchInput" type="text" placeholder="Search restaurant name, area, or dish..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
-            </div>
-            <div class="sm:col-span-5">
-              <select id="areaFilterSelect" aria-label="Filter by area" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-medium text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
-                <option value="ALL">All Areas</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-100">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="resultsCountBadge" class="text-xs sm:text-sm font-bold text-stone-800">0 spots within 30 mins</span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                <i data-lucide="star" class="w-3 h-3 text-amber-500"></i> Ranked by Rating
-              </span>
-              <span id="vegStatusPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pure Veg Only</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="sourceFilterGroup">
-              <button type="button" data-source="all" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-900 text-white cursor-pointer">All</button>
-              <button type="button" data-source="curated" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Google Maps</button>
-              <button type="button" data-source="live" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Live OSM</button>
-            </div>
+          <input id="travelTimeSlider" type="range" min="10" max="60" step="5" value="30" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+          <div class="grid grid-cols-4 gap-1" id="travelTimePresets">
+            <button type="button" data-mins="15" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">15m</button>
+            <button type="button" data-mins="30" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">30m</button>
+            <button type="button" data-mins="45" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">45m</button>
+            <button type="button" data-mins="60" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">60m</button>
           </div>
         </div>
 
-        <!-- Restaurant Cards List -->
-        <div id="restaurantList" class="space-y-3.5"></div>
-
-        <!-- Load More Pagination Button -->
-        <div id="loadMoreWrap" class="hidden text-center pt-2">
-          <button id="loadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 shadow-xs transition-colors cursor-pointer">
-            Show More Restaurants
-          </button>
+        <!-- Max Distance -->
+        <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="distanceSlider" class="text-xs font-bold uppercase tracking-wider text-stone-600">Max Distance</label>
+            <span id="distanceLabel" class="text-sm font-extrabold text-orange-600">15.0 km</span>
+          </div>
+          <input id="distanceSlider" type="range" min="2" max="25" step="1" value="15" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-stone-400 font-medium pt-0.5">
+            <span>2 km</span>
+            <span>10 km</span>
+            <span>15 km</span>
+            <span>25 km</span>
+          </div>
         </div>
-      </section>
-    </div>
+
+        <!-- Min Rating Filter (Default 4+) -->
+        <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Min Rating</span>
+            <span id="ratingFilterLabel" class="text-sm font-extrabold text-amber-600">★ 4.0+</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1" id="ratingPresets">
+            <button type="button" data-rating="0" class="rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-amber-300 cursor-pointer">Any</button>
+            <button type="button" data-rating="3.5" class="rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-amber-300 cursor-pointer">3.5+</button>
+            <button type="button" data-rating="4" class="rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-50 text-amber-800 cursor-pointer">4.0+</button>
+            <button type="button" data-rating="4.5" class="rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-amber-300 cursor-pointer">4.5+</button>
+            <button type="button" data-rating="4.7" class="rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-amber-300 cursor-pointer">4.7+</button>
+          </div>
+          <p class="text-[11px] text-stone-400">Sorted highest rating first</p>
+        </div>
+
+        <!-- Day & Timing -->
+        <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-600">Day &amp; Time</span>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-600 cursor-pointer">
+              <input id="hideClosedCheckbox" type="checkbox" class="w-3.5 h-3.5 rounded accent-orange-600 cursor-pointer" />
+              <span>Open only</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="daySelect" aria-label="Day of week" class="w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="Mon">Mon</option>
+              <option value="Tue">Tue</option>
+              <option value="Wed">Wed</option>
+              <option value="Thu">Thu</option>
+              <option value="Fri">Fri</option>
+              <option value="Sat" selected>Sat</option>
+              <option value="Sun">Sun</option>
+            </select>
+            <input id="timeInput" type="time" value="20:00" aria-label="Dining time" class="w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div class="grid grid-cols-4 gap-1" id="mealPresets">
+            <button type="button" data-time="09:00" class="meal-preset-btn px-1 py-1 rounded-lg text-[10px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">Brkfst</button>
+            <button type="button" data-time="13:30" class="meal-preset-btn px-1 py-1 rounded-lg text-[10px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">Lunch</button>
+            <button type="button" data-time="20:00" class="meal-preset-btn px-1 py-1 rounded-lg text-[10px] font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">Dinner</button>
+            <button type="button" data-time="23:30" class="meal-preset-btn px-1 py-1 rounded-lg text-[10px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">Late</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Cuisine Options & Pure Veg Toggle -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5 mr-1">
+            <i data-lucide="chef-hat" class="w-3.5 h-3.5 text-orange-600"></i>
+            Cuisines:
+          </span>
+          <div id="cuisineOptionsGrid" class="flex flex-wrap gap-1.5"></div>
+          <button id="clearCuisinesBtn" type="button" class="text-xs font-semibold text-orange-600 hover:text-orange-700 px-1.5 py-1 cursor-pointer">Clear</button>
+        </div>
+        <label class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer">
+          <input id="pureVegCheckbox" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+          <span class="text-xs font-semibold text-emerald-800">Pure Veg Only</span>
+        </label>
+      </div>
+
+      <!-- Row 4: Search, Area, Source Filter & Live Summary -->
+      <div class="pt-3.5 border-t border-stone-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-7 relative">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="Search restaurant name, area, cuisine, or Swiggy/Zomato..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div class="sm:col-span-5">
+            <select id="areaFilterSelect" aria-label="Filter by area" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs sm:text-sm font-medium text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="ALL">All Areas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2.5 shrink-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="resultsCountBadge" class="text-xs sm:text-sm font-bold text-stone-800">0 spots within 30 mins</span>
+            <span id="vegStatusPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pure Veg</span>
+          </div>
+          <div class="flex items-center gap-1" id="sourceFilterGroup">
+            <button type="button" data-source="all" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-900 text-white cursor-pointer">All</button>
+            <button type="button" data-source="curated" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Google Maps</button>
+            <button type="button" data-source="live" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Live OSM</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- #1 Highest Rated Spotlight -->
+    <div id="topPickBanner" class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden"></div>
+
+    <!-- Results Table (Desktop) & Cards (Mobile) -->
+    <section class="space-y-3">
+      <div id="restaurantList"></div>
+
+      <!-- Load More Pagination Button -->
+      <div id="loadMoreWrap" class="hidden text-center pt-2">
+        <button id="loadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 shadow-xs transition-colors cursor-pointer">
+          Show More Restaurants
+        </button>
+      </div>
+    </section>
   </main>
 
   <!-- Multi-User Share & Sync Modal -->
@@ -436,7 +408,7 @@
           <p id="cuisineError" class="hidden text-xs text-red-600 mt-1">Please select at least one cuisine.</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label for="spotTravelMins" class="block text-xs font-semibold text-stone-700 mb-1">Drive (mins) *</label>
             <input id="spotTravelMins" type="number" min="1" max="120" value="15" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
@@ -449,10 +421,25 @@
             <label for="spotRating" class="block text-xs font-semibold text-stone-700 mb-1">Rating (1–5) *</label>
             <input id="spotRating" type="number" min="1" max="5" step="0.1" value="4.5" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
-          <div>
-            <label for="spotCost" class="block text-xs font-semibold text-stone-700 mb-1">₹ / Person *</label>
-            <input id="spotCost" type="number" min="100" max="10000" step="50" value="500" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-stone-700 mb-1.5">Delivery Availability</span>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer">
+              <input type="checkbox" name="modalDelivery" value="Swiggy" checked class="accent-orange-600 rounded" />
+              <span>Swiggy</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer">
+              <input type="checkbox" name="modalDelivery" value="Zomato" checked class="accent-rose-600 rounded" />
+              <span>Zomato</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer">
+              <input type="checkbox" name="modalDelivery" value="Direct" class="accent-indigo-600 rounded" />
+              <span>Direct / Other</span>
+            </label>
           </div>
+          <p class="text-[11px] text-stone-400 mt-1">Uncheck all if the restaurant does not deliver (dine-in only).</p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -541,6 +528,7 @@
         'South Indian',
         'North Indian',
         'Biryani',
+        'Sushi',
         'Asian',
         'Continental',
         'Cafe',
@@ -548,28 +536,31 @@
         'Tandoor & Grill'
       ];
 
-      // 24 Google Maps-verified restaurants around Rajapushpa Greendale, Tellapur (Tellapur, Nallagandla, Financial District, Kokapet, Kondapur, Gachibowli)
-      // Driving distances & travel times verified via Google Maps Directions from Rajapushpa Greendale, Tellapur
+      // 30 Google Maps-verified restaurants around Rajapushpa Greendale, Tellapur (Tellapur, Nallagandla, Financial District, Kokapet, Khajaguda, Kondapur, Gachibowli)
+      // Driving distances & travel times verified via Google Maps Directions; delivery channels checked via Swiggy, Zomato & Google Maps
       const DEFAULT_RESTAURANTS = [
-        // Tellapur / Osman Nagar (~10-12 mins, ~3.5-4.5 km)
+        // Tellapur / Osman Nagar (~9–11 mins, ~3.2–4.2 km)
         {
           id: 'gm1', name: 'Telugu Kitchen Classics', area: 'Tellapur / Gopanpally',
           cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.2, travelMins: 11,
-          perPerson: 350, rating: 4.8, reviewCount: 1010, maxGroupSize: 12,
+          rating: 4.8, reviewCount: 1010,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato', 'Direct Website'] },
           hoursLabel: 'Daily 7:00 AM – 10:30 PM', schedule: { default: [['07:00', '22:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=12849895439991667408', source: 'curated', custom: false
         },
         {
           id: 'gm2', name: 'Mana Ruchi Cafe and Restaurant', area: 'Tellapur',
           cuisines: ['Biryani', 'South Indian', 'Cafe'], pureVeg: false, distanceKm: 3.5, travelMins: 9,
-          perPerson: 350, rating: 4.8, reviewCount: 212, maxGroupSize: 14,
+          rating: 4.8, reviewCount: 212,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=11851737075956371449', source: 'curated', custom: false
         },
         {
           id: 'gm3', name: 'THE MOON CAFE & RESTAURANT', area: 'Tellapur',
           cuisines: ['Biryani', 'North Indian', 'Cafe'], pureVeg: false, distanceKm: 4.1, travelMins: 11,
-          perPerson: 600, rating: 4.6, reviewCount: 225, maxGroupSize: 14,
+          rating: 4.6, reviewCount: 225,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Fri 9 AM – 11 PM · Sat 9 AM – 11:30 PM',
           schedule: { default: [['09:00', '23:00']], Sat: [['09:00', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=14533756052017616256', source: 'curated', custom: false
@@ -577,31 +568,35 @@
         {
           id: 'gm4', name: 'Pista House Tellapur', area: 'Tellapur',
           cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 3.9, travelMins: 10,
-          perPerson: 500, rating: 4.5, reviewCount: 1537, maxGroupSize: 16,
+          rating: 4.5, reviewCount: 1537,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato', 'Direct'] },
           hoursLabel: 'Daily 5:00 AM – 12:00 AM', schedule: { default: [['05:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=18017159181154248189', source: 'curated', custom: false
         },
         {
           id: 'gm5', name: 'AURUM 24', area: 'Osman Nagar / Tellapur',
           cuisines: ['Asian', 'Continental', 'North Indian', 'Pizza'], pureVeg: false, distanceKm: 3.2, travelMins: 9,
-          perPerson: 800, rating: 4.4, reviewCount: 832, maxGroupSize: 18,
+          rating: 4.4, reviewCount: 832,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 11 AM – 11 PM · Fri–Sun 11 AM – 11:30 PM',
           schedule: { default: [['11:00', '23:00']], Fri: [['11:00', '23:30']], Sat: [['11:00', '23:30']], Sun: [['11:00', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=4800114356630390750', source: 'curated', custom: false
         },
 
-        // Nallagandla / Gopanpally (~20-22 mins, ~8.8-9.5 km)
+        // Nallagandla (~20–22 mins, ~8.9–9.3 km)
         {
           id: 'gm6', name: 'Karachi Kitchen And Grill', area: 'Nallagandla',
           cuisines: ['Pizza', 'Cafe', 'Biryani', 'North Indian'], pureVeg: false, distanceKm: 9.1, travelMins: 21,
-          perPerson: 550, rating: 4.7, reviewCount: 924, maxGroupSize: 14,
+          rating: 4.7, reviewCount: 924,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 8:00 AM – 11:00 PM', schedule: { default: [['08:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=16652617762306070961', source: 'curated', custom: false
         },
         {
           id: 'gm7', name: 'Krishna Godavari Flavours - KGF', area: 'Nallagandla',
           cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 9.3, travelMins: 21,
-          perPerson: 700, rating: 4.6, reviewCount: 1580, maxGroupSize: 16,
+          rating: 4.6, reviewCount: 1580,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 11 AM – 11:30 PM · Fri–Sun 11 AM – 12 AM',
           schedule: { default: [['11:00', '23:30']], Fri: [['11:00', '00:00']], Sat: [['11:00', '00:00']], Sun: [['11:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=2112404944323251446', source: 'curated', custom: false
@@ -609,46 +604,61 @@
         {
           id: 'gm8', name: 'etc Restaurant (Essence of Telangana)', area: 'Nallagandla',
           cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 8.9, travelMins: 20,
-          perPerson: 350, rating: 4.6, reviewCount: 428, maxGroupSize: 12,
+          rating: 4.6, reviewCount: 428,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=9056342477584997893', source: 'curated', custom: false
         },
         {
           id: 'gm9', name: 'Nidhi Ki Rasoi Se...', area: 'Nallagandla',
           cuisines: ['North Indian', 'South Indian', 'Asian'], pureVeg: true, distanceKm: 9.0, travelMins: 21,
-          perPerson: 500, rating: 4.4, reviewCount: 3306, maxGroupSize: 16,
+          rating: 4.4, reviewCount: 3306,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=5612620465865932594', source: 'curated', custom: false
         },
         {
           id: 'gm10', name: 'Salvia Fine Dine (Pure Veg)', area: 'Nallagandla',
           cuisines: ['North Indian', 'Biryani', 'Tandoor & Grill'], pureVeg: true, distanceKm: 9.2, travelMins: 22,
-          perPerson: 550, rating: 4.3, reviewCount: 1678, maxGroupSize: 16,
+          rating: 4.3, reviewCount: 1678,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=5660707538524369345', source: 'curated', custom: false
         },
 
-        // Financial District & Kokapet (~23-25 mins via ORR Service Rd, ~12.5-14 km)
+        // Financial District, Kokapet & Khajaguda (~22–29 mins, ~11.4–14.5 km)
         {
           id: 'gm11', name: 'Red Rhino Craft Beer & Taproom', area: 'Financial District',
           cuisines: ['Continental', 'Pizza', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.8, travelMins: 23,
-          perPerson: 1200, rating: 4.8, reviewCount: 1126, maxGroupSize: 20,
+          rating: 4.8, reviewCount: 1126,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
-          schedule: { default: [['12:00', '23:30']], Fri: [['11:00', '00:30']], Sat: [['12:00', '00:30']] },
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=10945136829139141672', source: 'curated', custom: false
         },
         {
           id: 'gm12', name: 'Moai Kitchen', area: 'Financial District',
           cuisines: ['Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 13.1, travelMins: 24,
-          perPerson: 1850, rating: 4.7, reviewCount: 5200, maxGroupSize: 16,
+          rating: 4.7, reviewCount: 5200,
+          delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
           schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=18124922948207008531', source: 'curated', custom: false
         },
         {
+          id: 'gm25', name: 'TGs (The Oriental Grill)', area: 'Financial District',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.6, travelMins: 23,
+          rating: 4.7, reviewCount: 256,
+          delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
+          hoursLabel: 'Daily 12:30 PM – 3:30 PM & 7:00 PM – 11:30 PM',
+          schedule: { default: [['12:30', '15:30'], ['19:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=18394871116766374598', source: 'curated', custom: false
+        },
+        {
           id: 'gm13', name: 'Telusa Telugu Kitchen and Bar', area: 'Kokapet',
           cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.8, travelMins: 24,
-          perPerson: 900, rating: 4.6, reviewCount: 8453, maxGroupSize: 18,
+          rating: 4.6, reviewCount: 8453,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 12 PM – 11 PM · Fri–Sun 12 PM – 11:30 PM',
           schedule: { default: [['12:00', '23:00']], Fri: [['12:00', '23:30']], Sat: [['12:00', '23:30']], Sun: [['12:00', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=15584916137685766968', source: 'curated', custom: false
@@ -656,22 +666,43 @@
         {
           id: 'gm14', name: 'ITLU A Veg Diner', area: 'Financial District',
           cuisines: ['South Indian'], pureVeg: true, distanceKm: 12.8, travelMins: 23,
-          perPerson: 500, rating: 4.6, reviewCount: 2554, maxGroupSize: 16,
+          rating: 4.6, reviewCount: 2554,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 7:30 AM – 11:00 PM', schedule: { default: [['07:30', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=11367692050579278203', source: 'curated', custom: false
         },
         {
           id: 'gm15', name: 'Ahwana Kitchen & Bar', area: 'Kokapet',
           cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.6, travelMins: 24,
-          perPerson: 850, rating: 4.6, reviewCount: 2183, maxGroupSize: 16,
+          rating: 4.6, reviewCount: 2183,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12 AM',
           schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:00']], Sat: [['12:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=14290482680498618989', source: 'curated', custom: false
         },
         {
+          id: 'gm26', name: 'Ko Ko Kai - Asian Kitchen & Cocktails', area: 'Kokapet',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 13.7, travelMins: 24,
+          rating: 4.6, reviewCount: 1378,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
+          hoursLabel: 'Mon–Thu 12–3:30 PM, 6:30–11 PM · Fri–Sun 12–11 PM',
+          schedule: { default: [['12:00', '15:30'], ['18:30', '23:00']], Fri: [['12:00', '23:00']], Sat: [['12:00', '23:00']], Sun: [['12:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=11327403850000247935', source: 'curated', custom: false
+        },
+        {
+          id: 'gm27', name: 'HAIKU, The Asian Kitchen', area: 'Kokapet',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 13.5, travelMins: 24,
+          rating: 4.6, reviewCount: 708,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
+          hoursLabel: 'Mon–Fri 12 PM – 11 PM · Sat–Sun 10:30 AM – 11 PM',
+          schedule: { default: [['12:00', '23:00']], Sat: [['10:30', '23:00']], Sun: [['10:30', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=8088604725491518888', source: 'curated', custom: false
+        },
+        {
           id: 'gm16', name: 'Mamalola Penthouse', area: 'Financial District',
           cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.9, travelMins: 24,
-          perPerson: 1500, rating: 4.5, reviewCount: 3866, maxGroupSize: 20,
+          rating: 4.5, reviewCount: 3866,
+          delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Sun–Thu 12 PM – 12 AM · Fri–Sat 12 PM – 12:30 AM',
           schedule: { default: [['12:00', '00:00']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=11711307490784747713', source: 'curated', custom: false
@@ -679,7 +710,8 @@
         {
           id: 'gm17', name: 'Palanadu Ruchulu', area: 'Financial District',
           cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 12.5, travelMins: 23,
-          perPerson: 500, rating: 4.5, reviewCount: 3230, maxGroupSize: 14,
+          rating: 4.5, reviewCount: 3230,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 4:00 PM & 7:00 PM – 11:00 PM',
           schedule: { default: [['12:00', '16:00'], ['19:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=3948301954433117937', source: 'curated', custom: false
@@ -687,31 +719,60 @@
         {
           id: 'gm18', name: 'Native Bar & Kitchen', area: 'Financial District',
           cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 13.2, travelMins: 25,
-          perPerson: 1200, rating: 4.5, reviewCount: 1238, maxGroupSize: 18,
+          rating: 4.5, reviewCount: 1238,
+          delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=4686100638475222342', source: 'curated', custom: false
         },
         {
+          id: 'gm28', name: 'Beyond Sushi', area: 'Khajaguda',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.2, travelMins: 26,
+          rating: 4.5, reviewCount: 358,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
+          hoursLabel: 'Daily 12:30 PM – 11:00 PM', schedule: { default: [['12:30', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=8190317486409147226', source: 'curated', custom: false
+        },
+        {
+          id: 'gm29', name: '7 Sisters - Prism Mall Gachibowli', area: 'Gachibowli',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.5, travelMins: 29,
+          rating: 4.4, reviewCount: 1344,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
+          hoursLabel: 'Daily 12:30 PM – 11:30 PM', schedule: { default: [['12:30', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=10293198295798623934', source: 'curated', custom: false
+        },
+        {
           id: 'gm19', name: 'Tabula Rasa (Financial District)', area: 'Financial District',
           cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.7, travelMins: 24,
-          perPerson: 1500, rating: 4.3, reviewCount: 2863, maxGroupSize: 20,
+          rating: 4.3, reviewCount: 2863,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
           schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=6828202392245226864', source: 'curated', custom: false
         },
         {
+          id: 'gm30', name: 'Asie - Stories from East', area: 'Financial District',
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.8, travelMins: 23,
+          rating: 4.3, reviewCount: 1429,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
+          hoursLabel: 'Daily 12–3:30 PM & 7–10:30 PM (Fri till 11:30 PM)',
+          schedule: { default: [['12:00', '15:30'], ['19:00', '22:30']], Fri: [['12:00', '15:30'], ['19:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=17354226240610695236', source: 'curated', custom: false
+        },
+        {
           id: 'gm20', name: "The Nawaab's Restaurant", area: 'Financial District',
           cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.4, travelMins: 22,
-          perPerson: 650, rating: 4.2, reviewCount: 2667, maxGroupSize: 16,
+          rating: 4.2, reviewCount: 2667,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=13387415992599433794', source: 'curated', custom: false
         },
 
-        // Kondapur & Gachibowli (31–38 mins — appear when Max Travel Time is raised above 30 mins)
+        // Kondapur & Gachibowli (31–36 mins — appear when Max Travel Time is raised above 30 mins)
         {
           id: 'gm21', name: 'Beyond Food Flavours', area: 'Kondapur',
           cuisines: ['Biryani', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 11.8, travelMins: 31,
-          perPerson: 550, rating: 4.9, reviewCount: 508, maxGroupSize: 12,
+          rating: 4.9, reviewCount: 508,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:30 AM – 3:30 PM & 5:30 PM – 11:30 PM',
           schedule: { default: [['11:30', '15:30'], ['17:30', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=5850105068810256532', source: 'curated', custom: false
@@ -719,36 +780,38 @@
         {
           id: 'gm22', name: 'Central House', area: 'Kondapur',
           cuisines: ['North Indian', 'Continental', 'Asian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.6, travelMins: 31,
-          perPerson: 700, rating: 4.8, reviewCount: 144, maxGroupSize: 14,
+          rating: 4.8, reviewCount: 144,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 11:00 PM', schedule: { default: [['12:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=5326640498332769785', source: 'curated', custom: false
         },
         {
           id: 'gm23', name: 'Vegero Veg Multicuisine', area: 'Gachibowli',
           cuisines: ['North Indian', 'Asian', 'Continental'], pureVeg: true, distanceKm: 14.8, travelMins: 36,
-          perPerson: 750, rating: 4.7, reviewCount: 456, maxGroupSize: 14,
+          rating: 4.7, reviewCount: 456,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:30 AM – 11:30 PM', schedule: { default: [['11:30', '23:30']] },
           mapUrl: 'https://maps.google.com/maps?cid=14221600110711562215', source: 'curated', custom: false
         },
         {
           id: 'gm24', name: "Naani's Pure Veg, Gachibowli", area: 'Gachibowli',
           cuisines: ['South Indian', 'North Indian', 'Biryani'], pureVeg: true, distanceKm: 14.9, travelMins: 36,
-          perPerson: 450, rating: 4.4, reviewCount: 3663, maxGroupSize: 14,
+          rating: 4.4, reviewCount: 3663,
+          delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=12589166528348390177', source: 'curated', custom: false
         }
       ];
 
-      const STORAGE_KEY = 'tablepick_state_v3';
-      const PAGE_SIZE = 24;
+      const STORAGE_KEY = 'tablepick_state_v4';
+      const PAGE_SIZE = 30;
 
       function getDefaultState() {
         return {
           homeArea: DEFAULT_ORIGIN,
           maxTravelMins: 30,
           maxDistanceKm: 15,
-          partySize: 4,
-          maxBudgetPerPerson: 2500,
+          minRating: 4,
           day: 'Sat',
           time: '20:00',
           selectedCuisines: [],
@@ -858,6 +921,7 @@
         if (text.includes('south_indian') || text.includes('andhra') || text.includes('telugu') || text.includes('dosa') || text.includes('idli')) found.push('South Indian');
         if (text.includes('north_indian') || text.includes('punjabi') || text.includes('mughlai') || text.includes('indian')) found.push('North Indian');
         if (text.includes('biryani') || text.includes('hyderabadi')) found.push('Biryani');
+        if (text.includes('sushi') || text.includes('japanese')) found.push('Sushi');
         if (text.includes('chinese') || text.includes('asian') || text.includes('thai') || text.includes('japanese') || text.includes('korean') || text.includes('noodle') || text.includes('sushi')) found.push('Asian');
         if (text.includes('continental') || text.includes('american') || text.includes('burger') || text.includes('steak') || text.includes('european')) found.push('Continental');
         if (text.includes('cafe') || text.includes('coffee') || text.includes('bakery') || text.includes('tea') || amenity === 'cafe') found.push('Cafe');
@@ -980,10 +1044,13 @@
                 distanceKm: dist,
                 travelMins: estimateDriveMins(dist),
                 travelEstimated: true,
-                perPerson: null,
                 rating: null,
                 reviewCount: 0,
-                maxGroupSize: 10,
+                delivery: tags.delivery === 'no'
+                  ? { available: false, channels: [], note: 'Does not deliver (OSM)' }
+                  : tags.delivery === 'yes'
+                    ? { available: true, channels: ['Delivery (Check Swiggy/Zomato)'] }
+                    : { available: null, channels: [], note: 'Check Swiggy / Zomato' },
                 hoursLabel: parsedHours.label,
                 schedule: parsedHours.schedule,
                 mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat + ',' + lon),
@@ -1030,10 +1097,9 @@
                     distanceKm: dist,
                     travelMins: estimateDriveMins(dist),
                     travelEstimated: true,
-                    perPerson: null,
                     rating: null,
                     reviewCount: 0,
-                    maxGroupSize: 10,
+                    delivery: { available: null, channels: [], note: 'Check Swiggy / Zomato' },
                     hoursLabel: 'Hours not listed on OSM',
                     schedule: null,
                     mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + coords[1] + ',' + coords[0]),
@@ -1050,10 +1116,10 @@
           liveRestaurants = mapped;
           state.areaFilter = 'ALL';
           visibleLimit = PAGE_SIZE;
-          note.textContent = 'Added ' + mapped.length + ' live spots near ' + areaQuery + ' alongside 24 Google Maps-rated restaurants.';
+          note.textContent = 'Added ' + mapped.length + ' live spots near ' + areaQuery + ' alongside 30 Google Maps-rated restaurants.';
           showToast('Loaded ' + mapped.length + ' live spots near ' + areaQuery + '!');
         } catch (err) {
-          note.textContent = 'Live OpenStreetMap directory busy right now. Showing 24 Google Maps-rated spots around Tellapur & West Hyderabad.';
+          note.textContent = 'Live OpenStreetMap directory busy right now. Showing 30 Google Maps-rated spots around Tellapur & West Hyderabad.';
           showToast('Live directory busy; showing Google Maps-rated spots.');
         } finally {
           isFetchingLive = false;
@@ -1117,17 +1183,12 @@
           });
         }
 
-        // Budget filter
-        if (state.maxBudgetPerPerson < 2500) {
+        // Minimum rating filter (default 4.0+; Live OSM tab shows unrated live spots)
+        if (state.minRating > 0 && state.sourceFilter !== 'live') {
           items = items.filter(function (i) {
-            return i.restaurant.perPerson === null || i.restaurant.perPerson <= state.maxBudgetPerPerson;
+            return i.restaurant.rating !== null && i.restaurant.rating >= state.minRating;
           });
         }
-
-        // Group size filter
-        items = items.filter(function (i) {
-          return state.partySize <= (i.restaurant.maxGroupSize || 14) + 2;
-        });
 
         // Open now filter
         if (state.hideClosed) {
@@ -1139,13 +1200,17 @@
           items = items.filter(function (i) { return i.restaurant.area === state.areaFilter; });
         }
 
-        // Search query
+        // Search query (matches name, area, cuisine, or delivery channel)
         if (q) {
           items = items.filter(function (i) {
             const r = i.restaurant;
+            const delivText = r.delivery
+              ? (r.delivery.available === false ? 'does not deliver dine-in only' : (r.delivery.channels || []).join(' ') + ' ' + (r.delivery.note || ''))
+              : '';
             return r.name.toLowerCase().includes(q) ||
               r.area.toLowerCase().includes(q) ||
-              r.cuisines.some(function (c) { return c.toLowerCase().includes(q); });
+              r.cuisines.some(function (c) { return c.toLowerCase().includes(q); }) ||
+              delivText.toLowerCase().includes(q);
           });
         }
 
@@ -1193,8 +1258,7 @@
           h: state.homeArea,
           tm: state.maxTravelMins,
           m: state.maxDistanceKm,
-          p: state.partySize,
-          b: state.maxBudgetPerPerson,
+          mr: state.minRating,
           d: state.day,
           t: state.time,
           cu: state.selectedCuisines,
@@ -1236,8 +1300,7 @@
           if (parsed.h) state.homeArea = parsed.h;
           if (parsed.tm) state.maxTravelMins = parsed.tm;
           if (parsed.m) state.maxDistanceKm = parsed.m;
-          if (parsed.p) state.partySize = parsed.p;
-          if (parsed.b) state.maxBudgetPerPerson = parsed.b;
+          if (typeof parsed.mr === 'number') state.minRating = parsed.mr;
           if (parsed.d) state.day = parsed.d;
           if (parsed.t) state.time = parsed.t;
           if (Array.isArray(parsed.cu)) state.selectedCuisines = parsed.cu;
@@ -1344,14 +1407,46 @@
         }
       }
 
+      function getDeliverySummaryText(r) {
+        if (!r.delivery) return 'Check Swiggy / Zomato';
+        if (r.delivery.available === false) return 'Does not deliver (Dine-in only)';
+        if (r.delivery.available === true && Array.isArray(r.delivery.channels) && r.delivery.channels.length > 0) {
+          return 'Delivers via ' + r.delivery.channels.join(', ');
+        }
+        return r.delivery.note || 'Check Swiggy / Zomato';
+      }
+
+      function renderDeliveryBadges(r) {
+        if (!r.delivery || r.delivery.available === null) {
+          return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-stone-600 border border-stone-200">Check Swiggy / Zomato</span>';
+        }
+        if (r.delivery.available === false) {
+          return '<div class="inline-flex flex-col items-start gap-0.5">' +
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200"><i data-lucide="x-circle" class="w-3 h-3"></i>Does not deliver</span>' +
+            '<span class="text-[10px] text-stone-400">Dine-in only</span>' +
+          '</div>';
+        }
+        const channels = Array.isArray(r.delivery.channels) ? r.delivery.channels : [];
+        if (channels.length === 0) {
+          return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Delivery available</span>';
+        }
+        return '<div class="flex flex-wrap gap-1">' + channels.map(function (ch) {
+          const lower = ch.toLowerCase();
+          let cls = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+          if (lower.includes('swiggy')) cls = 'bg-orange-50 text-orange-700 border-orange-200';
+          else if (lower.includes('zomato')) cls = 'bg-rose-50 text-rose-700 border-rose-200';
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ' + cls + '">' + escapeHtml(ch) + '</span>';
+        }).join('') + '</div>';
+      }
+
       function copyInviteText(item) {
         const r = item.restaurant;
         const text = [
           '🍽️ Restaurant Plan: ' + r.name + ' (' + r.area + ')',
           r.rating ? '⭐ Rating: ' + r.rating.toFixed(1) + ' (' + (r.reviewCount || 0).toLocaleString('en-IN') + ' reviews)' : '',
           '🚗 Travel: ' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins (' + r.distanceKm + ' km from ' + state.homeArea + ')',
-          '📅 When: ' + state.day + ' at ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people',
-          r.perPerson ? '💰 Est. Budget: ~₹' + r.perPerson + '/person' : '',
+          '🛵 Delivery: ' + getDeliverySummaryText(r),
+          '📅 When: ' + state.day + ' at ' + formatTime12h(state.time),
           '📍 Google Maps: ' + getMapPlaceUrl(r)
         ].filter(Boolean).join('\n');
         copyText(text, 'Invite copied for ' + r.name + '!');
@@ -1414,7 +1509,7 @@
                 '<span>' + escapeHtml(r.area) + '</span>' +
                 '<span>·</span>' +
                 '<span>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' min drive (' + r.distanceKm + ' km)</span>' +
-                (r.perPerson ? '<span>·</span><span>~₹' + r.perPerson + '/person</span>' : '') +
+                '<span>·</span><span>' + escapeHtml(getDeliverySummaryText(r)) + '</span>' +
               '</p>' +
             '</div>' +
             '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 shrink-0">' +
@@ -1449,95 +1544,173 @@
         const loadMoreBtn = document.getElementById('loadMoreBtn');
 
         vegPill.classList.toggle('hidden', !state.pureVegOnly);
-        countBadge.textContent = ranked.length + (ranked.length === 1 ? ' spot' : ' spots') + ' within ' + state.maxTravelMins + ' mins';
+        const ratingNote = state.minRating > 0 && state.sourceFilter !== 'live' ? ' · ★ ' + state.minRating.toFixed(1) + '+' : '';
+        countBadge.textContent = ranked.length + (ranked.length === 1 ? ' spot' : ' spots') + ' within ' + state.maxTravelMins + ' mins' + ratingNote;
 
         if (ranked.length === 0) {
           listEl.innerHTML =
             '<div class="bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-2">' +
               '<p class="text-sm font-semibold text-stone-800">No restaurants match your filters within ' + state.maxTravelMins + ' mins</p>' +
-              '<p class="text-xs text-stone-500">Try raising Max Travel Time to 45 mins, clearing a cuisine option, or unchecking Pure Veg Only.</p>' +
+              '<p class="text-xs text-stone-500">Try lowering Min Rating, raising Max Travel Time, clearing a cuisine, or unchecking Pure Veg Only.</p>' +
             '</div>';
           loadMoreWrap.classList.add('hidden');
           return;
         }
 
         const slice = ranked.slice(0, visibleLimit);
-        listEl.innerHTML = slice.map(function (item, idx) {
+
+        // Desktop Table View
+        const tableRows = slice.map(function (item, idx) {
           const r = item.restaurant;
           const openTag = item.openNow === true
-            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Open at ' + formatTime12h(state.time) + '</span>'
+            ? '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700"><i data-lucide="clock" class="w-3 h-3"></i>Open</span>'
             : item.openNow === false
-              ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Closed at ' + formatTime12h(state.time) + '</span>'
-              : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-600"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Hours not listed</span>';
+              ? '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600"><i data-lucide="clock" class="w-3 h-3"></i>Closed</span>'
+              : '<span class="text-[11px] text-stone-400">Hours N/A</span>';
 
           return (
-            '<article class="card-hover bg-white rounded-2xl border ' +
-              (item.vetoed ? 'border-stone-200 opacity-55 bg-stone-50' : idx === 0 ? 'border-amber-300 ring-1 ring-amber-100' : 'border-stone-200') +
-              ' p-4 sm:p-5 space-y-3">' +
-              '<div class="flex items-start justify-between gap-3">' +
-                '<div class="min-w-0 space-y-1.5">' +
-                  '<div class="flex items-center gap-2 flex-wrap">' +
-                    '<span class="text-xs font-bold text-stone-400">#' + (idx + 1) + '</span>' +
-                    '<h3 class="text-base sm:text-lg font-bold text-stone-900 truncate">' + escapeHtml(r.name) + '</h3>' +
-                    (r.source === 'live' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Live OSM</span>' : '') +
-                    (r.pureVeg ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
-                    (item.vetoed ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-stone-200 text-stone-700">Vetoed</span>' : '') +
-                  '</div>' +
-
-                  '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">' +
-                    '<span class="inline-flex items-center gap-1 font-semibold text-orange-700"><i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins · ' + r.distanceKm + ' km</span>' +
-                    '<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-stone-400"></i>' + escapeHtml(r.area) + '</span>' +
-                    (r.perPerson
-                      ? '<span class="inline-flex items-center gap-1"><i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-stone-400"></i>~₹' + r.perPerson + '/person</span>'
-                      : '<span class="text-stone-400">Price N/A</span>') +
+            '<tr class="border-t border-stone-100 hover:bg-orange-50/30 transition-colors ' + (item.vetoed ? 'opacity-50 bg-stone-50' : idx === 0 ? 'bg-amber-50/25' : '') + '">' +
+              '<td class="py-3.5 pl-4 pr-3 align-top">' +
+                '<div class="flex items-start gap-2.5">' +
+                  '<span class="text-xs font-bold text-stone-400 pt-0.5 shrink-0">#' + (idx + 1) + '</span>' +
+                  '<div class="min-w-0 space-y-1">' +
+                    '<div class="flex items-center gap-1.5 flex-wrap">' +
+                      '<span class="text-sm font-bold text-stone-900">' + escapeHtml(r.name) + '</span>' +
+                      (r.source === 'live' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Live OSM</span>' : '') +
+                      (r.pureVeg ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
+                      (item.vetoed ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-200 text-stone-700">Vetoed</span>' : '') +
+                    '</div>' +
+                    '<div class="text-xs text-stone-500">' + escapeHtml(r.area) + '</div>' +
+                    '<div class="flex flex-wrap gap-1 pt-0.5">' +
+                      r.cuisines.map(function (c) {
+                        return '<span class="px-1.5 py-0.5 rounded-md text-[11px] font-medium bg-orange-50 text-orange-800">' + escapeHtml(c) + '</span>';
+                      }).join('') +
+                    '</div>' +
                   '</div>' +
                 '</div>' +
+              '</td>' +
 
+              '<td class="py-3.5 px-3 align-top whitespace-nowrap">' +
+                (r.rating
+                  ? '<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 text-xs font-extrabold">★ ' + r.rating.toFixed(1) + '</div>' +
+                    (r.reviewCount ? '<div class="text-[11px] text-stone-400 mt-1">' + r.reviewCount.toLocaleString('en-IN') + ' reviews</div>' : '')
+                  : '<span class="inline-flex px-2 py-1 rounded-lg border border-stone-200 bg-stone-100 text-stone-500 text-[11px] font-semibold">Unrated</span>') +
+              '</td>' +
+
+              '<td class="py-3.5 px-3 align-top whitespace-nowrap">' +
+                '<div class="inline-flex items-center gap-1 text-xs font-bold text-orange-700"><i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins</div>' +
+                '<div class="text-[11px] text-stone-500 mt-0.5">' + r.distanceKm + ' km · ' + openTag + '</div>' +
+                '<div class="text-[10px] text-stone-400 mt-0.5 max-w-[180px] truncate" title="' + escapeHtml(r.hoursLabel) + '">' + escapeHtml(r.hoursLabel) + '</div>' +
+              '</td>' +
+
+              '<td class="py-3.5 px-3 align-top">' +
+                renderDeliveryBadges(r) +
+              '</td>' +
+
+              '<td class="py-3.5 pl-3 pr-4 align-top whitespace-nowrap">' +
+                '<div class="flex flex-col items-end gap-1.5">' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<a href="' + escapeHtml(getMapPlaceUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">' +
+                      '<i data-lucide="map-pin" class="w-3 h-3"></i> Maps' +
+                    '</a>' +
+                    '<a href="' + escapeHtml(getDirectionsUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-colors">' +
+                      '<i data-lucide="navigation" class="w-3 h-3"></i> Dir' +
+                    '</a>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1">' +
+                    '<button type="button" data-action="upvote" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ' +
+                      (item.votes > 0 ? 'bg-orange-50 border-orange-300 text-orange-700' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50') + '">' +
+                      '<i data-lucide="thumbs-up" class="w-3 h-3"></i>' +
+                      '<span>Vote' + (item.votes > 0 ? ' (' + item.votes + ')' : '') + '</span>' +
+                    '</button>' +
+                    '<button type="button" data-action="veto" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ' +
+                      (item.vetoed ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200') + '">' +
+                      '<i data-lucide="ban" class="w-3 h-3"></i>' +
+                      '<span>' + (item.vetoed ? 'Undo' : 'Veto') + '</span>' +
+                    '</button>' +
+                    (r.custom
+                      ? '<button type="button" data-action="delete-spot" data-id="' + r.id + '" title="Delete custom spot" class="p-1 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        // Mobile Cards View
+        const mobileCards = slice.map(function (item, idx) {
+          const r = item.restaurant;
+          const openTag = item.openNow === true
+            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">Open at ' + formatTime12h(state.time) + '</span>'
+            : item.openNow === false
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-red-700">Closed at ' + formatTime12h(state.time) + '</span>'
+              : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-stone-600">Hours N/A</span>';
+
+          return (
+            '<article class="bg-white rounded-2xl border ' +
+              (item.vetoed ? 'border-stone-200 opacity-55 bg-stone-50' : idx === 0 ? 'border-amber-300 ring-1 ring-amber-100' : 'border-stone-200') +
+              ' p-4 space-y-3">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0 space-y-1">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-xs font-bold text-stone-400">#' + (idx + 1) + '</span>' +
+                    '<h3 class="text-sm font-bold text-stone-900">' + escapeHtml(r.name) + '</h3>' +
+                    (r.pureVeg ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
+                  '</div>' +
+                  '<div class="text-xs text-stone-600 flex flex-wrap items-center gap-2">' +
+                    '<span class="font-semibold text-orange-700">' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins · ' + r.distanceKm + ' km</span>' +
+                    '<span>· ' + escapeHtml(r.area) + '</span>' +
+                  '</div>' +
+                '</div>' +
                 '<div class="shrink-0 text-right">' +
                   (r.rating
-                    ? '<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-sm font-extrabold">★ ' + r.rating.toFixed(1) + '</div>' +
-                      (r.reviewCount ? '<div class="text-[11px] text-stone-400 mt-0.5">' + r.reviewCount.toLocaleString('en-IN') + ' reviews</div>' : '')
-                    : '<div class="px-2.5 py-1 rounded-xl border border-stone-200 bg-stone-100 text-stone-500 text-xs font-semibold">Unrated</div>') +
+                    ? '<div class="px-2 py-0.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 text-xs font-extrabold">★ ' + r.rating.toFixed(1) + '</div>'
+                    : '<div class="px-2 py-0.5 rounded-lg border border-stone-200 bg-stone-100 text-stone-500 text-[11px] font-semibold">Unrated</div>') +
                 '</div>' +
               '</div>' +
-
               '<div class="flex flex-wrap items-center gap-1.5">' +
                 openTag +
                 r.cuisines.map(function (c) {
-                  return '<span class="px-2 py-1 rounded-lg text-xs font-medium bg-orange-50 text-orange-800">' + escapeHtml(c) + '</span>';
+                  return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-orange-50 text-orange-800">' + escapeHtml(c) + '</span>';
                 }).join('') +
               '</div>' +
-
-              '<div class="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<a href="' + escapeHtml(getMapPlaceUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">' +
-                    '<i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Open on Google Maps' +
-                  '</a>' +
-                  '<a href="' + escapeHtml(getDirectionsUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-colors">' +
-                    '<i data-lucide="navigation" class="w-3.5 h-3.5"></i> Directions' +
-                  '</a>' +
-                  '<span class="text-[11px] text-stone-400 hidden sm:inline">' + escapeHtml(r.hoursLabel) + '</span>' +
+              '<div class="flex items-center gap-2 text-xs">' +
+                '<span class="text-[11px] font-semibold text-stone-500 shrink-0">Delivery:</span>' +
+                renderDeliveryBadges(r) +
+              '</div>' +
+              '<div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<a href="' + escapeHtml(getMapPlaceUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Google Maps</a>' +
+                  '<a href="' + escapeHtml(getDirectionsUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200">Directions</a>' +
                 '</div>' +
-
-                '<div class="flex items-center gap-1.5 shrink-0">' +
-                  '<button type="button" data-action="upvote" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
-                    (item.votes > 0 ? 'bg-orange-50 border-orange-300 text-orange-700' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50') + '">' +
-                    '<i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>' +
-                    '<span>Vote' + (item.votes > 0 ? ' (' + item.votes + ')' : '') + '</span>' +
-                  '</button>' +
-                  '<button type="button" data-action="veto" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
-                    (item.vetoed ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200') + '">' +
-                    '<i data-lucide="ban" class="w-3.5 h-3.5"></i>' +
-                    '<span>' + (item.vetoed ? 'Un-veto' : 'Veto') + '</span>' +
-                  '</button>' +
-                  (r.custom
-                    ? '<button type="button" data-action="delete-spot" data-id="' + r.id + '" title="Delete custom spot" class="p-1.5 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>'
-                    : '') +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button type="button" data-action="upvote" data-id="' + r.id + '" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ' +
+                    (item.votes > 0 ? 'bg-orange-50 border-orange-300 text-orange-700' : 'bg-white border-stone-200 text-stone-600') + '">Vote' + (item.votes > 0 ? ' (' + item.votes + ')' : '') + '</button>' +
+                  '<button type="button" data-action="veto" data-id="' + r.id + '" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ' +
+                    (item.vetoed ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600') + '">' + (item.vetoed ? 'Undo' : 'Veto') + '</button>' +
                 '</div>' +
               '</div>' +
             '</article>'
           );
         }).join('');
+
+        listEl.innerHTML =
+          '<div class="hidden md:block bg-white rounded-2xl border border-stone-200 shadow-sm overflow-x-auto">' +
+            '<table class="w-full text-left border-collapse">' +
+              '<thead>' +
+                '<tr class="bg-stone-50/90 text-[11px] font-bold uppercase tracking-wider text-stone-500">' +
+                  '<th class="py-3 pl-4 pr-3">Rank &amp; Restaurant</th>' +
+                  '<th class="py-3 px-3">Rating</th>' +
+                  '<th class="py-3 px-3">Travel &amp; Hours</th>' +
+                  '<th class="py-3 px-3">Delivery Options</th>' +
+                  '<th class="py-3 pl-3 pr-4 text-right">Maps &amp; Actions</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' + tableRows + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="md:hidden space-y-3">' + mobileCards + '</div>';
 
         if (ranked.length > visibleLimit) {
           loadMoreWrap.classList.remove('hidden');
@@ -1553,17 +1726,12 @@
         document.getElementById('travelTimeLabel').textContent = state.maxTravelMins + ' mins';
         document.getElementById('distanceSlider').value = state.maxDistanceKm;
         document.getElementById('distanceLabel').textContent = Number(state.maxDistanceKm).toFixed(1) + ' km';
-        document.getElementById('partySizeDisplay').textContent = state.partySize;
-        document.getElementById('budgetSlider').value = state.maxBudgetPerPerson;
-        document.getElementById('budgetLabel').textContent = state.maxBudgetPerPerson >= 2500 ? 'Any' : '₹' + state.maxBudgetPerPerson.toLocaleString('en-IN');
+        document.getElementById('ratingFilterLabel').textContent = state.minRating > 0 ? '★ ' + Number(state.minRating).toFixed(1) + '+' : 'Any';
         document.getElementById('daySelect').value = state.day;
         document.getElementById('timeInput').value = state.time;
         document.getElementById('pureVegCheckbox').checked = state.pureVegOnly;
         document.getElementById('hideClosedCheckbox').checked = state.hideClosed;
         document.getElementById('searchInput').value = state.searchQuery;
-
-        document.getElementById('liveCriteriaTag').textContent =
-          state.partySize + (state.partySize === 1 ? ' person' : ' people') + ' · ' + state.day + ' ' + formatTime12h(state.time);
 
         const totalLoaded = getAllRestaurants().length;
         document.getElementById('directoryStatusBadge').textContent = liveRestaurants.length > 0
@@ -1572,20 +1740,20 @@
 
         document.querySelectorAll('.travel-preset-btn').forEach(function (btn) {
           const active = parseInt(btn.getAttribute('data-mins'), 10) === state.maxTravelMins;
-          btn.className = 'travel-preset-btn px-2 py-1 rounded-lg text-xs border transition-colors cursor-pointer ' +
-            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
+          btn.className = 'travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] border transition-colors cursor-pointer ' +
+            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-white text-stone-700 hover:border-orange-300 font-medium');
+        });
+
+        document.querySelectorAll('.rating-preset-btn').forEach(function (btn) {
+          const active = parseFloat(btn.getAttribute('data-rating')) === Number(state.minRating);
+          btn.className = 'rating-preset-btn px-1 py-1.5 rounded-lg text-[11px] border transition-colors cursor-pointer ' +
+            (active ? 'border-amber-500 bg-amber-50 text-amber-800 font-semibold' : 'border-stone-200 bg-white text-stone-700 hover:border-amber-300 font-medium');
         });
 
         document.querySelectorAll('.meal-preset-btn').forEach(function (btn) {
           const active = btn.getAttribute('data-time') === state.time;
-          btn.className = 'meal-preset-btn px-2 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ' +
-            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
-        });
-
-        document.querySelectorAll('.budget-preset-btn').forEach(function (btn) {
-          const active = parseInt(btn.getAttribute('data-budget'), 10) === state.maxBudgetPerPerson;
-          btn.className = 'budget-preset-btn px-2 py-1 rounded-lg text-xs border transition-colors cursor-pointer ' +
-            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
+          btn.className = 'meal-preset-btn px-1 py-1 rounded-lg text-[10px] border transition-colors cursor-pointer ' +
+            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-white text-stone-700 hover:border-orange-300 font-medium');
         });
 
         document.querySelectorAll('.source-pill').forEach(function (btn) {
@@ -1860,26 +2028,10 @@
         renderAll();
       });
 
-      document.getElementById('decPeopleBtn').addEventListener('click', function () {
-        state.partySize = Math.max(1, state.partySize - 1);
-        renderAll();
-      });
-
-      document.getElementById('incPeopleBtn').addEventListener('click', function () {
-        state.partySize = Math.min(20, state.partySize + 1);
-        renderAll();
-      });
-
-      document.getElementById('budgetSlider').addEventListener('input', function (e) {
-        state.maxBudgetPerPerson = parseInt(e.target.value, 10);
-        visibleLimit = PAGE_SIZE;
-        renderAll();
-      });
-
-      document.getElementById('budgetPresets').addEventListener('click', function (e) {
-        const btn = e.target.closest('.budget-preset-btn');
+      document.getElementById('ratingPresets').addEventListener('click', function (e) {
+        const btn = e.target.closest('.rating-preset-btn');
         if (!btn) return;
-        state.maxBudgetPerPerson = parseInt(btn.getAttribute('data-budget'), 10);
+        state.minRating = parseFloat(btn.getAttribute('data-rating'));
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
@@ -1938,7 +2090,7 @@
         const id = btn.getAttribute('data-id');
         if (action === 'upvote') {
           const cur = state.votes[id] || 0;
-          state.votes[id] = cur >= state.partySize ? 0 : cur + 1;
+          state.votes[id] = cur >= 10 ? 0 : cur + 1;
           renderAll();
         } else if (action === 'veto') {
           state.vetoes[id] = !state.vetoes[id];
@@ -1976,7 +2128,7 @@
         const directUrl = getDirectShareUrl(code);
         const msg = [
           '🍽️ Help pick our restaurant near ' + state.homeArea + '!',
-          '🚗 Within ' + state.maxTravelMins + ' mins · 📅 ' + state.day + ' ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people',
+          '🚗 Within ' + state.maxTravelMins + ' mins · 📅 ' + state.day + ' ' + formatTime12h(state.time),
           top ? '⭐ Top Rated: ' + top.restaurant.name + ' (★ ' + (top.restaurant.rating ? top.restaurant.rating.toFixed(1) : 'N/A') + ')' : '',
           '',
           directUrl ? '🔗 Open directly: ' + directUrl : 'Paste this code in Share & Sync → Import / Merge:\n' + code
@@ -2078,8 +2230,12 @@
           distanceKm: parseFloat(document.getElementById('spotDistance').value) || 5.0,
           rating: parseFloat(document.getElementById('spotRating').value) || 4.5,
           reviewCount: 0,
-          perPerson: parseInt(document.getElementById('spotCost').value, 10) || 500,
-          maxGroupSize: 12,
+          delivery: (function () {
+            const chs = Array.from(document.querySelectorAll('input[name="modalDelivery"]:checked')).map(function (el) { return el.value; });
+            return chs.length > 0
+              ? { available: true, channels: chs }
+              : { available: false, channels: [], note: 'Does not deliver (Dine-in only)' };
+          })(),
           hoursLabel: 'Daily ' + formatTime12h(openTime) + ' – ' + formatTime12h(closeTime),
           schedule: { default: [[openTime, closeTime]] },
           mapUrl: mapUrlInput || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ', ' + area + ', Hyderabad')),
@@ -2103,7 +2259,7 @@
       document.getElementById('resetAllBtn').addEventListener('click', function () {
         state = getDefaultState();
         visibleLimit = PAGE_SIZE;
-        showToast('Reset to Rajapushpa Greendale defaults (30 mins · 15 km).');
+        showToast('Reset to Rajapushpa Greendale defaults (30 mins · 15 km · ★ 4.0+).');
         renderAll();
       });
 
