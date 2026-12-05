@@ -916,9 +916,11 @@
             throw new Error('No live spots returned');
           }
           liveRestaurants = mapped;
+          state.sourceFilter = 'live';
+          state.areaFilter = 'ALL';
           visibleLimit = PAGE_SIZE;
-          note.textContent = 'Loaded ' + mapped.length + ' live restaurants within ' + (radiusMeters / 1000).toFixed(1) + ' km of ' + areaQuery + ' via OpenStreetMap.';
-          showToast('Loaded ' + mapped.length + ' live spots near ' + areaQuery + '!');
+          note.textContent = 'Showing ' + mapped.length + ' live restaurants near ' + areaQuery + ' (switch to All or Curated anytime).';
+          showToast('Updated list with ' + mapped.length + ' live spots near ' + areaQuery + '!');
         } catch (err) {
           note.textContent = 'Live OpenStreetMap server is busy or unreachable right now. Showing ' + DEFAULT_RESTAURANTS.length + ' verified Hyderabad spots — you can retry anytime or add your own.';
           showToast('Live directory unavailable; using built-in Hyderabad spots.');
@@ -973,13 +975,13 @@
           matchedFriendsCount = state.friends.length;
         }
         const foodScore = dietPts + cuisinePts;
-        // 2. Distance (20 pts)
+        // 2. Distance (20 pts) — closer spots score higher
         let distanceScore = 20;
         if (r.distanceKm <= state.maxDistanceKm) {
-          distanceScore = 20;
+          distanceScore = Math.round(14 + 6 * (1 - r.distanceKm / Math.max(1, state.maxDistanceKm)));
         } else {
           const over = r.distanceKm - state.maxDistanceKm;
-          distanceScore = Math.max(0, Math.round(20 * (1 - over / 6)));
+          distanceScore = Math.max(0, Math.round(14 * (1 - over / 6)));
         }
         // 3. Timing (20 pts)
         const openNow = isOpenAt(r, state.day, state.time);
