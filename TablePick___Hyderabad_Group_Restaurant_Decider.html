@@ -148,14 +148,14 @@
         <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <label for="travelTimeSlider" class="text-xs font-bold uppercase tracking-wider text-stone-600">Max Travel Time</label>
-            <span id="travelTimeLabel" class="text-sm font-extrabold text-orange-600">45 mins</span>
+            <span id="travelTimeLabel" class="text-sm font-extrabold text-orange-600">60 mins</span>
           </div>
-          <input id="travelTimeSlider" type="range" min="10" max="60" step="5" value="45" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+          <input id="travelTimeSlider" type="range" min="10" max="75" step="5" value="60" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
           <div class="grid grid-cols-4 gap-1" id="travelTimePresets">
-            <button type="button" data-mins="15" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">15m</button>
-            <button type="button" data-mins="30" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">30m</button>
-            <button type="button" data-mins="45" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">45m</button>
-            <button type="button" data-mins="60" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">60m</button>
+            <button type="button" data-mins="20" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">20m</button>
+            <button type="button" data-mins="35" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">35m</button>
+            <button type="button" data-mins="50" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">50m</button>
+            <button type="button" data-mins="60" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">60m</button>
           </div>
         </div>
 
@@ -514,7 +514,7 @@
         // Tellapur / Osman Nagar (~9–11 mins, ~3.2–4.2 km)
         {
           id: 'gm1', name: 'Telugu Kitchen Classics', area: 'Tellapur / Gopanpally',
-          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.2, travelMins: 11,
+          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.8, travelMins: 14,
           rating: 4.8, reviewCount: 1010,
           delivery: { available: true, channels: ['Swiggy', 'Zomato', 'Direct Website'] },
           hoursLabel: 'Daily 7:00 AM – 10:30 PM', schedule: { default: [['07:00', '22:30']] },
@@ -522,7 +522,7 @@
         },
         {
           id: 'gm2', name: 'Mana Ruchi Cafe and Restaurant', area: 'Tellapur',
-          cuisines: ['Biryani', 'South Indian', 'Cafe'], pureVeg: false, distanceKm: 3.5, travelMins: 9,
+          cuisines: ['Biryani', 'South Indian', 'Cafe'], pureVeg: false, distanceKm: 4.2, travelMins: 12,
           rating: 4.8, reviewCount: 212,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] },
@@ -530,7 +530,7 @@
         },
         {
           id: 'gm3', name: 'THE MOON CAFE & RESTAURANT', area: 'Tellapur',
-          cuisines: ['Biryani', 'North Indian', 'Cafe'], pureVeg: false, distanceKm: 4.1, travelMins: 11,
+          cuisines: ['Biryani', 'North Indian', 'Cafe'], pureVeg: false, distanceKm: 4.7, travelMins: 13,
           rating: 4.6, reviewCount: 225,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Fri 9 AM – 11 PM · Sat 9 AM – 11:30 PM',
@@ -539,7 +539,7 @@
         },
         {
           id: 'gm4', name: 'Pista House Tellapur', area: 'Tellapur',
-          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 3.9, travelMins: 10,
+          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 5.1, travelMins: 14,
           rating: 4.5, reviewCount: 1537,
           delivery: { available: true, channels: ['Swiggy', 'Zomato', 'Direct'] },
           hoursLabel: 'Daily 5:00 AM – 12:00 AM', schedule: { default: [['05:00', '00:00']] },
@@ -547,7 +547,7 @@
         },
         {
           id: 'gm5', name: 'AURUM 24', area: 'Osman Nagar / Tellapur',
-          cuisines: ['Asian', 'Continental', 'North Indian', 'Pizza'], pureVeg: false, distanceKm: 3.2, travelMins: 9,
+          cuisines: ['Asian', 'Continental', 'North Indian', 'Pizza'], pureVeg: false, distanceKm: 2.9, travelMins: 9,
           rating: 4.4, reviewCount: 832,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 11 AM – 11 PM · Fri–Sun 11 AM – 11:30 PM',
@@ -558,7 +558,7 @@
         // Nallagandla (~20–22 mins, ~8.9–9.3 km)
         {
           id: 'gm6', name: 'Karachi Kitchen And Grill', area: 'Nallagandla',
-          cuisines: ['Pizza', 'Cafe', 'Biryani', 'North Indian'], pureVeg: false, distanceKm: 9.1, travelMins: 21,
+          cuisines: ['Pizza', 'Cafe', 'Biryani', 'North Indian'], pureVeg: false, distanceKm: 7.3, travelMins: 21,
           rating: 4.7, reviewCount: 924,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 8:00 AM – 11:00 PM', schedule: { default: [['08:00', '23:00']] },
@@ -566,7 +566,7 @@
         },
         {
           id: 'gm7', name: 'Krishna Godavari Flavours - KGF', area: 'Nallagandla',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 9.3, travelMins: 21,
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 7.8, travelMins: 22,
           rating: 4.6, reviewCount: 1580,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 11 AM – 11:30 PM · Fri–Sun 11 AM – 12 AM',
@@ -575,7 +575,7 @@
         },
         {
           id: 'gm8', name: 'etc Restaurant (Essence of Telangana)', area: 'Nallagandla',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 8.9, travelMins: 20,
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 8.2, travelMins: 23,
           rating: 4.6, reviewCount: 428,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
@@ -583,7 +583,7 @@
         },
         {
           id: 'gm9', name: 'Nidhi Ki Rasoi Se...', area: 'Nallagandla',
-          cuisines: ['North Indian', 'South Indian', 'Asian'], pureVeg: true, distanceKm: 9.0, travelMins: 21,
+          cuisines: ['North Indian', 'South Indian', 'Asian'], pureVeg: true, distanceKm: 8.7, travelMins: 24,
           rating: 4.4, reviewCount: 3306,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
@@ -591,7 +591,7 @@
         },
         {
           id: 'gm10', name: 'Salvia Fine Dine (Pure Veg)', area: 'Nallagandla',
-          cuisines: ['North Indian', 'Biryani', 'Tandoor & Grill'], pureVeg: true, distanceKm: 9.2, travelMins: 22,
+          cuisines: ['North Indian', 'Biryani', 'Tandoor & Grill'], pureVeg: true, distanceKm: 6.9, travelMins: 20,
           rating: 4.3, reviewCount: 1678,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
@@ -601,7 +601,7 @@
         // Financial District, Kokapet & Khajaguda (~22–29 mins, ~11.4–14.5 km)
         {
           id: 'gm11', name: 'Red Rhino Craft Beer & Taproom', area: 'Financial District',
-          cuisines: ['Continental', 'Pizza', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.8, travelMins: 23,
+          cuisines: ['Continental', 'Pizza', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.6, travelMins: 27,
           rating: 4.8, reviewCount: 1126,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
@@ -610,7 +610,7 @@
         },
         {
           id: 'gm12', name: 'Moai Kitchen', area: 'Financial District',
-          cuisines: ['Sushi', 'Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 13.1, travelMins: 24,
+          cuisines: ['Sushi', 'Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 13.0, travelMins: 28,
           rating: 4.7, reviewCount: 5200,
           delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
@@ -619,7 +619,7 @@
         },
         {
           id: 'gm25', name: 'TGs (The Oriental Grill)', area: 'Financial District',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.6, travelMins: 23,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.1, travelMins: 26,
           rating: 4.7, reviewCount: 256,
           delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Daily 12:30 PM – 3:30 PM & 7:00 PM – 11:30 PM',
@@ -628,7 +628,7 @@
         },
         {
           id: 'gm13', name: 'Telusa Telugu Kitchen and Bar', area: 'Kokapet',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.8, travelMins: 24,
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 14.4, travelMins: 31,
           rating: 4.6, reviewCount: 8453,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 12 PM – 11 PM · Fri–Sun 12 PM – 11:30 PM',
@@ -637,7 +637,7 @@
         },
         {
           id: 'gm14', name: 'ITLU A Veg Diner', area: 'Financial District',
-          cuisines: ['South Indian'], pureVeg: true, distanceKm: 12.8, travelMins: 23,
+          cuisines: ['South Indian'], pureVeg: true, distanceKm: 13.9, travelMins: 30,
           rating: 4.6, reviewCount: 2554,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 7:30 AM – 11:00 PM', schedule: { default: [['07:30', '23:00']] },
@@ -645,7 +645,7 @@
         },
         {
           id: 'gm15', name: 'Ahwana Kitchen & Bar', area: 'Kokapet',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.6, travelMins: 24,
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.1, travelMins: 28,
           rating: 4.6, reviewCount: 2183,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12 AM',
@@ -654,7 +654,7 @@
         },
         {
           id: 'gm26', name: 'Ko Ko Kai - Asian Kitchen & Cocktails', area: 'Kokapet',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 13.7, travelMins: 24,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 13.6, travelMins: 29,
           rating: 4.6, reviewCount: 1378,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Thu 12–3:30 PM, 6:30–11 PM · Fri–Sun 12–11 PM',
@@ -663,7 +663,7 @@
         },
         {
           id: 'gm27', name: 'HAIKU, The Asian Kitchen', area: 'Kokapet',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 13.5, travelMins: 24,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.0, travelMins: 30,
           rating: 4.6, reviewCount: 708,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Mon–Fri 12 PM – 11 PM · Sat–Sun 10:30 AM – 11 PM',
@@ -672,7 +672,7 @@
         },
         {
           id: 'gm16', name: 'Mamalola Penthouse', area: 'Financial District',
-          cuisines: ['Sushi', 'North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.9, travelMins: 24,
+          cuisines: ['Sushi', 'North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.6, travelMins: 27,
           rating: 4.5, reviewCount: 3866,
           delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Sun–Thu 12 PM – 12 AM · Fri–Sat 12 PM – 12:30 AM',
@@ -681,7 +681,7 @@
         },
         {
           id: 'gm17', name: 'Palanadu Ruchulu', area: 'Financial District',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 12.5, travelMins: 23,
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.0, travelMins: 28,
           rating: 4.5, reviewCount: 3230,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 4:00 PM & 7:00 PM – 11:00 PM',
@@ -690,7 +690,7 @@
         },
         {
           id: 'gm18', name: 'Native Bar & Kitchen', area: 'Financial District',
-          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 13.2, travelMins: 25,
+          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 13.4, travelMins: 29,
           rating: 4.5, reviewCount: 1238,
           delivery: { available: false, channels: [], note: 'Does not deliver (Dine-in only)' },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
@@ -698,7 +698,7 @@
         },
         {
           id: 'gm28', name: 'Beyond Sushi', area: 'Khajaguda',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.2, travelMins: 26,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.8, travelMins: 32,
           rating: 4.5, reviewCount: 358,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:30 PM – 11:00 PM', schedule: { default: [['12:30', '23:00']] },
@@ -706,7 +706,7 @@
         },
         {
           id: 'gm29', name: '7 Sisters - Prism Mall Gachibowli', area: 'Gachibowli',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 14.5, travelMins: 29,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 15.1, travelMins: 36,
           rating: 4.4, reviewCount: 1344,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:30 PM – 11:30 PM', schedule: { default: [['12:30', '23:30']] },
@@ -714,7 +714,7 @@
         },
         {
           id: 'gm19', name: 'Tabula Rasa (Financial District)', area: 'Financial District',
-          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.7, travelMins: 24,
+          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 13.9, travelMins: 30,
           rating: 4.3, reviewCount: 2863,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
@@ -723,7 +723,7 @@
         },
         {
           id: 'gm30', name: 'Asie - Stories from East', area: 'Financial District',
-          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.8, travelMins: 23,
+          cuisines: ['Sushi', 'Asian'], pureVeg: false, distanceKm: 12.1, travelMins: 26,
           rating: 4.3, reviewCount: 1429,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12–3:30 PM & 7–10:30 PM (Fri till 11:30 PM)',
@@ -732,7 +732,7 @@
         },
         {
           id: 'gm20', name: "The Nawaab's Restaurant", area: 'Financial District',
-          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.4, travelMins: 22,
+          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.1, travelMins: 26,
           rating: 4.2, reviewCount: 2667,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
@@ -742,7 +742,7 @@
         // Kondapur & Gachibowli (31–36 mins — appear when Max Travel Time is raised above 30 mins)
         {
           id: 'gm21', name: 'Beyond Food Flavours', area: 'Kondapur',
-          cuisines: ['Biryani', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 11.8, travelMins: 31,
+          cuisines: ['Biryani', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 16.1, travelMins: 38,
           rating: 4.9, reviewCount: 508,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:30 AM – 3:30 PM & 5:30 PM – 11:30 PM',
@@ -751,7 +751,7 @@
         },
         {
           id: 'gm22', name: 'Central House', area: 'Kondapur',
-          cuisines: ['North Indian', 'Continental', 'Asian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.6, travelMins: 31,
+          cuisines: ['North Indian', 'Continental', 'Asian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 16.5, travelMins: 39,
           rating: 4.8, reviewCount: 144,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 12:00 PM – 11:00 PM', schedule: { default: [['12:00', '23:00']] },
@@ -759,7 +759,7 @@
         },
         {
           id: 'gm23', name: 'Vegero Veg Multicuisine', area: 'Gachibowli',
-          cuisines: ['North Indian', 'Asian', 'Continental'], pureVeg: true, distanceKm: 14.8, travelMins: 36,
+          cuisines: ['North Indian', 'Asian', 'Continental'], pureVeg: true, distanceKm: 14.6, travelMins: 35,
           rating: 4.7, reviewCount: 456,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 11:30 AM – 11:30 PM', schedule: { default: [['11:30', '23:30']] },
@@ -767,83 +767,83 @@
         },
         {
           id: 'gm24', name: "Naani's Pure Veg, Gachibowli", area: 'Gachibowli',
-          cuisines: ['South Indian', 'North Indian', 'Biryani'], pureVeg: true, distanceKm: 14.9, travelMins: 36,
+          cuisines: ['South Indian', 'North Indian', 'Biryani'], pureVeg: true, distanceKm: 15.1, travelMins: 36,
           rating: 4.4, reviewCount: 3663,
           delivery: { available: true, channels: ['Swiggy', 'Zomato'] },
           hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] },
           mapUrl: 'https://maps.google.com/maps?cid=12589166528348390177', source: 'curated', custom: false
         },
         // Jubilee Hills, Madhapur / HITEC City, Kondapur, Gachibowli, Financial District, Kokapet & Nallagandla/Tellapur (gm31–gm100)
-        {"id": "gm31", "name": "7 Sisters - Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.2, "travelMins": 36, "rating": 4.9, "reviewCount": 96, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=7+Sisters+-+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm32", "name": "Ko Ko Kai - Asian Kitchen & Cafe", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.5, "travelMins": 37, "rating": 4.7, "reviewCount": 171, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko+Ko+Kai+-+Asian+Kitchen+%26+Cafe+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm33", "name": "Si Nonna's", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 19.0, "travelMins": 36, "rating": 4.7, "reviewCount": 1326, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Si+Nonna%27s+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm34", "name": "Sky Salt Cafe & Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Pizza", "Continental"], "pureVeg": false, "distanceKm": 18.8, "travelMins": 35, "rating": 4.7, "reviewCount": 1997, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sky+Salt+Cafe+%26+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm35", "name": "Bisi Bisi | South Indian | Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.4, "travelMins": 37, "rating": 4.6, "reviewCount": 8004, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 4:00 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bisi+Bisi+%7C+South+Indian+%7C+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm36", "name": "Dokii Dokii", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.8, "travelMins": 38, "rating": 4.6, "reviewCount": 363, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 12–10:45 PM; Fri–Sun 12–11 PM", "schedule": {"default": [["12:00", "22:45"]], "Fri": [["12:00", "23:00"]], "Sat": [["12:00", "23:00"]], "Sun": [["12:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dokii+Dokii+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm37", "name": "Krishnapatnam (Jubilee Hills)", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 18.9, "travelMins": 36, "rating": 4.5, "reviewCount": 29364, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Krishnapatnam+%28Jubilee+Hills%29+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm38", "name": "Conçu", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 19.3, "travelMins": 37, "rating": 4.5, "reviewCount": 8313, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 12:00 AM", "schedule": {"default": [["11:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Con%C3%A7u+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm39", "name": "Mairu Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental", "Asian"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 38, "rating": 4.5, "reviewCount": 2955, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 1:00 AM", "schedule": {"default": [["11:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mairu+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm40", "name": "Sobremesa by ROAST", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 20.1, "travelMins": 39, "rating": 4.5, "reviewCount": 2917, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 8:00 AM – 10:30 PM", "schedule": {"default": [["08:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sobremesa+by+ROAST+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm41", "name": "Thyme & Whisk", "area": "Jubilee Hills", "cuisines": ["North Indian", "Continental", "Cafe"], "pureVeg": true, "distanceKm": 19.1, "travelMins": 36, "rating": 4.5, "reviewCount": 2101, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thyme+%26+Whisk+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm42", "name": "Lillie’s - The Boho Cafe", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 19.7, "travelMins": 38, "rating": 4.5, "reviewCount": 1915, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 2:00 AM", "schedule": {"default": [["09:00", "26:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lillie%E2%80%99s+-+The+Boho+Cafe+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm43", "name": "Urban Nemo Cafe & Garden", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 20.0, "travelMins": 39, "rating": 4.5, "reviewCount": 1271, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 8:00 AM – 12:00 AM", "schedule": {"default": [["08:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Urban+Nemo+Cafe+%26+Garden+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm44", "name": "Amaya", "area": "Jubilee Hills", "cuisines": ["North Indian", "Asian"], "pureVeg": false, "distanceKm": 19.4, "travelMins": 37, "rating": 4.5, "reviewCount": 180, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–3:30 PM & 7–11 PM; Fri–Sat till 11:45 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:00"]], "Fri": [["12:00", "15:30"], ["19:00", "23:45"]], "Sat": [["12:00", "15:30"], ["19:00", "23:45"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amaya+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm45", "name": "Jathara Bar & Kitchen", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.2, "travelMins": 37, "rating": 4.4, "reviewCount": 5680, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jathara+Bar+%26+Kitchen+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm46", "name": "Cravery Cafe (Jubilee Hills)", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 18.6, "travelMins": 35, "rating": 4.4, "reviewCount": 2453, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 1:00 AM", "schedule": {"default": [["09:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cravery+Cafe+%28Jubilee+Hills%29+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm47", "name": "The BougainVillea Hyderabad", "area": "Jubilee Hills", "cuisines": ["Continental", "Cafe", "Pizza"], "pureVeg": false, "distanceKm": 20.2, "travelMins": 40, "rating": 4.4, "reviewCount": 1912, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 11 AM–11 PM; Sat–Sun 8:30 AM–11 PM", "schedule": {"default": [["11:00", "23:00"]], "Sat": [["08:30", "23:00"]], "Sun": [["08:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+BougainVillea+Hyderabad+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm48", "name": "Noho Progressive Asian House", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.0, "travelMins": 36, "rating": 4.4, "reviewCount": 1184, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–4 PM & 7–11 PM; Fri–Sat till 12 AM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:00"]], "Fri": [["12:00", "16:00"], ["19:00", "24:00"]], "Sat": [["12:00", "16:00"], ["19:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Noho+Progressive+Asian+House+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm49", "name": "OSAKA - Truly Asian", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 38, "rating": 4.4, "reviewCount": 587, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=OSAKA+-+Truly+Asian+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm50", "name": "Ciao Italiano", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 19.5, "travelMins": 38, "rating": 4.4, "reviewCount": 102, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 10:30 PM", "schedule": {"default": [["11:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ciao+Italiano+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm51", "name": "Olive Bistro & Bar", "area": "Jubilee Hills", "cuisines": ["Continental", "Pizza"], "pureVeg": false, "distanceKm": 18.2, "travelMins": 34, "rating": 4.3, "reviewCount": 9175, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–3:30 PM & 7–11:30 PM; Fri–Sat till 12 AM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]], "Fri": [["12:00", "15:30"], ["19:00", "24:00"]], "Sat": [["12:00", "15:30"], ["19:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Olive+Bistro+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm52", "name": "Tatva Restaurant - Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["North Indian", "Continental", "Pizza"], "pureVeg": true, "distanceKm": 19.3, "travelMins": 37, "rating": 4.3, "reviewCount": 6105, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tatva+Restaurant+-+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm53", "name": "Flying Spaghetti Monster", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 19.8, "travelMins": 39, "rating": 4.3, "reviewCount": 3264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flying+Spaghetti+Monster+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm54", "name": "Tiger Lily - Cafe and Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental", "Pizza"], "pureVeg": false, "distanceKm": 20.4, "travelMins": 41, "rating": 4.3, "reviewCount": 2933, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 12 PM–1 AM; Sat–Sun 8:30 AM–1 AM", "schedule": {"default": [["12:00", "25:00"]], "Sat": [["08:30", "25:00"]], "Sun": [["08:30", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tiger+Lily+-+Cafe+and+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm55", "name": "PaPaYa - Modern Asian Bistro", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.9, "travelMins": 39, "rating": 4.3, "reviewCount": 980, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:45 AM – 11:30 PM", "schedule": {"default": [["11:45", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=PaPaYa+-+Modern+Asian+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm56", "name": "Kadali Kitchen", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.5, "travelMins": 38, "rating": 4.3, "reviewCount": 1362, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kadali+Kitchen+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm57", "name": "Telangana Spice Kitchen Bar & Grill", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 20.6, "travelMins": 41, "rating": 4.2, "reviewCount": 10538, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 12–11:30 PM; Fri–Sun 12 PM–12 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]], "Sun": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Telangana+Spice+Kitchen+Bar+%26+Grill+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm58", "name": "Telugu Medium Kitchen & Bar", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.4, "travelMins": 37, "rating": 4.2, "reviewCount": 3264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Telugu+Medium+Kitchen+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm59", "name": "Chubby Cho - Fun Asian Table", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.1, "travelMins": 36, "rating": 4.2, "reviewCount": 2776, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chubby+Cho+-+Fun+Asian+Table+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm60", "name": "Aidu South Indian Kitchen & Bar", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 20.1, "travelMins": 40, "rating": 4.2, "reviewCount": 2218, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat till 11:45 PM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "23:45"]], "Sat": [["12:00", "23:45"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aidu+South+Indian+Kitchen+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm61", "name": "Namastae - The Indian Kitchen", "area": "Madhapur", "cuisines": ["North Indian", "Biryani", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 16.5, "travelMins": 31, "rating": 4.8, "reviewCount": 1473, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 7–10:30 AM, 12–3:30 PM & 7–10:30 PM", "schedule": {"default": [["07:00", "10:30"], ["12:00", "15:30"], ["19:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Namastae+-+The+Indian+Kitchen+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm62", "name": "Am Aha Kitchen and Bar - Hitec City", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 15.8, "travelMins": 30, "rating": 4.7, "reviewCount": 2563, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:00 PM", "schedule": {"default": [["12:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Am+Aha+Kitchen+and+Bar+-+Hitec+City+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm63", "name": "The Rustic Spin", "area": "Madhapur", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 16.8, "travelMins": 32, "rating": 4.7, "reviewCount": 949, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Rustic+Spin+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm64", "name": "Windmills Craftworks [Madhapur]", "area": "Madhapur", "cuisines": ["Continental", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 16.2, "travelMins": 31, "rating": 4.7, "reviewCount": 624, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "25:00"]], "Sat": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Windmills+Craftworks+%5BMadhapur%5D+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm65", "name": "Pakka Local Hitech City", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 15.6, "travelMins": 29, "rating": 4.6, "reviewCount": 6596, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakka+Local+Hitech+City+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm66", "name": "Ouvra Telugu Kitchen", "area": "Madhapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 16.9, "travelMins": 32, "rating": 4.6, "reviewCount": 4447, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ouvra+Telugu+Kitchen+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm67", "name": "Fursat Kitchen & Bar", "area": "Madhapur", "cuisines": ["South Indian", "North Indian", "Biryani"], "pureVeg": false, "distanceKm": 16.4, "travelMins": 31, "rating": 4.6, "reviewCount": 3258, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 11:30 AM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["11:30", "24:00"]], "Fri": [["11:30", "25:00"]], "Sat": [["11:30", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fursat+Kitchen+%26+Bar+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm68", "name": "Ala Dakshinapuramlo (HITEC City)", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 15.9, "travelMins": 30, "rating": 4.5, "reviewCount": 15553, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 5:00 PM & 7:00 – 11:00 PM", "schedule": {"default": [["11:30", "17:00"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Dakshinapuramlo+%28HITEC+City%29+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm69", "name": "The Beer Cartel", "area": "HITEC City", "cuisines": ["North Indian", "Continental", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 15.5, "travelMins": 29, "rating": 4.5, "reviewCount": 1246, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12:30–11:30 PM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:30", "23:30"]], "Fri": [["12:30", "24:30"]], "Sat": [["12:30", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Beer+Cartel+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm70", "name": "Akan Brewing Co", "area": "Madhapur", "cuisines": ["Continental", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 17.4, "travelMins": 33, "rating": 4.4, "reviewCount": 5349, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "25:00"]], "Sat": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akan+Brewing+Co+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm71", "name": "House of Bagaara", "area": "Madhapur", "cuisines": ["Biryani", "South Indian", "North Indian"], "pureVeg": false, "distanceKm": 16.7, "travelMins": 32, "rating": 4.4, "reviewCount": 1432, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Bagaara+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm72", "name": "KOKO", "area": "HITEC City", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 15.3, "travelMins": 28, "rating": 4.4, "reviewCount": 723, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=KOKO+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm73", "name": "Ishtaa (HITEC City)", "area": "HITEC City", "cuisines": ["South Indian", "North Indian"], "pureVeg": true, "distanceKm": 15.7, "travelMins": 29, "rating": 4.3, "reviewCount": 14627, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 7:00 AM – 3:30 PM & 6:00 – 10:30 PM", "schedule": {"default": [["07:00", "15:30"], ["18:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ishtaa+%28HITEC+City%29+HITEC+City+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm74", "name": "Exotica Hitech City", "area": "Madhapur", "cuisines": ["North Indian", "Tandoor & Grill", "Biryani"], "pureVeg": false, "distanceKm": 16.6, "travelMins": 32, "rating": 4.3, "reviewCount": 6369, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Exotica+Hitech+City+Madhapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm75", "name": "Krishnapatnam (Kondapur)", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.8, "travelMins": 26, "rating": 4.8, "reviewCount": 11424, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Krishnapatnam+%28Kondapur%29+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm76", "name": "Rayalaseema Spice - Kondapur", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 14.1, "travelMins": 27, "rating": 4.8, "reviewCount": 1603, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 5:00 PM & 6:00 – 11:00 PM", "schedule": {"default": [["12:00", "17:00"], ["18:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rayalaseema+Spice+-+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm77", "name": "Southern Spice", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 14.3, "travelMins": 27, "rating": 4.7, "reviewCount": 4271, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:00 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Southern+Spice+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm78", "name": "The GrandLine Buffet", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill", "Continental"], "pureVeg": false, "distanceKm": 13.9, "travelMins": 26, "rating": 4.7, "reviewCount": 2898, "delivery": {"available": false, "channels": []}, "hoursLabel": "Mon–Thu 12–10:30 PM; Fri–Sun 11:30 AM–10:30 PM", "schedule": {"default": [["12:00", "22:30"]], "Fri": [["11:30", "22:30"]], "Sat": [["11:30", "22:30"]], "Sun": [["11:30", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+GrandLine+Buffet+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm79", "name": "Pandaga Restaurant", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 14.4, "travelMins": 28, "rating": 4.6, "reviewCount": 9141, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 1:00 AM", "schedule": {"default": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pandaga+Restaurant+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm80", "name": "Ala Dakshinapuramlo - Kondapur", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.9, "travelMins": 26, "rating": 4.6, "reviewCount": 2810, "delivery": {"available": false, "channels": []}, "hoursLabel": "Mon–Thu 12–11 PM; Fri–Sun 11:30 AM–11 PM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["11:30", "23:00"]], "Sat": [["11:30", "23:00"]], "Sun": [["11:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Dakshinapuramlo+-+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm81", "name": "Samskruthi South Kitchen", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 14.0, "travelMins": 27, "rating": 4.6, "reviewCount": 2719, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 10:30 PM", "schedule": {"default": [["11:30", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Samskruthi+South+Kitchen+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm82", "name": "Special 9 Restaurant", "area": "Kondapur", "cuisines": ["Biryani", "South Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 14.5, "travelMins": 28, "rating": 4.5, "reviewCount": 5214, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Special+9+Restaurant+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm83", "name": "Kake Di Hatti Kondapur", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill"], "pureVeg": true, "distanceKm": 14.2, "travelMins": 27, "rating": 4.5, "reviewCount": 2027, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kake+Di+Hatti+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm84", "name": "The Night Bird Bar & Kitchen (TNB)", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill", "Asian"], "pureVeg": false, "distanceKm": 14.6, "travelMins": 29, "rating": 4.5, "reviewCount": 1457, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Night+Bird+Bar+%26+Kitchen+%28TNB%29+Kondapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm85", "name": "Sedyam Telugu Kitchen Gachibowli", "area": "Gachibowli", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.2, "travelMins": 25, "rating": 4.8, "reviewCount": 2212, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sedyam+Telugu+Kitchen+Gachibowli+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm86", "name": "Pista House Fine Dining", "area": "Gachibowli", "cuisines": ["Biryani", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 12.8, "travelMins": 24, "rating": 4.7, "reviewCount": 15911, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 1:00 AM", "schedule": {"default": [["11:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pista+House+Fine+Dining+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm87", "name": "63 Degrees Modern Regional Buffet", "area": "Gachibowli", "cuisines": ["North Indian", "South Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 13.4, "travelMins": 26, "rating": 4.7, "reviewCount": 17407, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 – 4:00 PM & 7:00 – 11:00 PM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=63+Degrees+Modern+Regional+Buffet+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm88", "name": "Tanah Kitchen & Bar", "area": "Gachibowli", "cuisines": ["South Indian", "Tandoor & Grill", "Biryani"], "pureVeg": false, "distanceKm": 13.6, "travelMins": 26, "rating": 4.7, "reviewCount": 638, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tanah+Kitchen+%26+Bar+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm89", "name": "La Vie En Rose Cafe & Bistro", "area": "Gachibowli", "cuisines": ["Cafe", "Continental", "Pizza"], "pureVeg": false, "distanceKm": 14.0, "travelMins": 27, "rating": 4.6, "reviewCount": 4075, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=La+Vie+En+Rose+Cafe+%26+Bistro+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm90", "name": "Lava Stone Fire World Grill Buffet", "area": "Gachibowli", "cuisines": ["Tandoor & Grill", "North Indian", "Continental"], "pureVeg": false, "distanceKm": 13.5, "travelMins": 26, "rating": 4.6, "reviewCount": 832, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 – 4:30 PM & 6:30 – 11:30 PM", "schedule": {"default": [["12:00", "16:30"], ["18:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lava+Stone+Fire+World+Grill+Buffet+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm91", "name": "Pakka Local Gachibowli", "area": "Gachibowli", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.1, "travelMins": 25, "rating": 4.3, "reviewCount": 9764, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakka+Local+Gachibowli+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm92", "name": "The Glass Onion", "area": "Gachibowli", "cuisines": ["Continental", "Pizza", "Asian"], "pureVeg": false, "distanceKm": 12.4, "travelMins": 24, "rating": 4.2, "reviewCount": 7263, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Glass+Onion+Gachibowli+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm93", "name": "SATYABHAMA RESTAURANT", "area": "Nallagandla", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 5.4, "travelMins": 12, "rating": 4.8, "reviewCount": 264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:00 PM", "schedule": {"default": [["11:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=SATYABHAMA+RESTAURANT+Nallagandla+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm94", "name": "Fill Up Restaurant", "area": "Tellapur", "cuisines": ["North Indian", "Tandoor & Grill", "Asian"], "pureVeg": false, "distanceKm": 4.6, "travelMins": 11, "rating": 4.8, "reviewCount": 241, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 1 PM–12 AM; Sat–Sun 12 PM–12 AM", "schedule": {"default": [["13:00", "24:00"]], "Sat": [["12:00", "24:00"]], "Sun": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fill+Up+Restaurant+Tellapur+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm95", "name": "Nove, The Italian Kitchen (Kokapet)", "area": "Kokapet", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 11.6, "travelMins": 21, "rating": 4.6, "reviewCount": 679, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 10:30 PM", "schedule": {"default": [["12:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nove%2C+The+Italian+Kitchen+%28Kokapet%29+Kokapet+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm96", "name": "Cafe Twenty One", "area": "Kokapet", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 11.8, "travelMins": 22, "rating": 4.6, "reviewCount": 823, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 8 AM–11 PM; Fri–Sun 8 AM–12 AM", "schedule": {"default": [["08:00", "23:00"]], "Fri": [["08:00", "24:00"]], "Sat": [["08:00", "24:00"]], "Sun": [["08:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cafe+Twenty+One+Kokapet+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm97", "name": "Jamming Goat 3.0 Hyderabad", "area": "Kokapet", "cuisines": ["North Indian", "Continental", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 11.9, "travelMins": 22, "rating": 4.5, "reviewCount": 1011, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jamming+Goat+3.0+Hyderabad+Kokapet+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm98", "name": "Kritaa Nagar", "area": "Financial District", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 12.6, "travelMins": 23, "rating": 4.5, "reviewCount": 3232, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Sat 11:45 AM–11:30 PM; Sun 8 AM–11:30 PM", "schedule": {"default": [["11:45", "23:30"]], "Sun": [["08:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kritaa+Nagar+Financial+District+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm99", "name": "Cravery Cafe (Financial District)", "area": "Financial District", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 12.5, "travelMins": 23, "rating": 4.5, "reviewCount": 1589, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 1:00 AM", "schedule": {"default": [["09:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cravery+Cafe+%28Financial+District%29+Financial+District+Hyderabad", "source": "curated", "custom": false},
-        {"id": "gm100", "name": "AnTeRa Courtyard", "area": "Financial District", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 12.7, "travelMins": 24, "rating": 4.4, "reviewCount": 4637, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=AnTeRa+Courtyard+Financial+District+Hyderabad", "source": "curated", "custom": false}
+        {"id": "gm31", "name": "7 Sisters - Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 22.4, "travelMins": 51, "rating": 4.9, "reviewCount": 96, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=7+Sisters+-+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm32", "name": "Ko Ko Kai - Asian Kitchen & Cafe", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 22.8, "travelMins": 52, "rating": 4.7, "reviewCount": 171, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ko+Ko+Kai+-+Asian+Kitchen+%26+Cafe+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm33", "name": "Si Nonna's", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.7, "reviewCount": 1326, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Si+Nonna%27s+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm34", "name": "Sky Salt Cafe & Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Pizza", "Continental"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.7, "reviewCount": 1997, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sky+Salt+Cafe+%26+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm35", "name": "Bisi Bisi | South Indian | Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.6, "reviewCount": 8004, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 4:00 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bisi+Bisi+%7C+South+Indian+%7C+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm36", "name": "Dokii Dokii", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 22.4, "travelMins": 51, "rating": 4.6, "reviewCount": 363, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 12–10:45 PM; Fri–Sun 12–11 PM", "schedule": {"default": [["12:00", "22:45"]], "Fri": [["12:00", "23:00"]], "Sat": [["12:00", "23:00"]], "Sun": [["12:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dokii+Dokii+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm37", "name": "Krishnapatnam (Jubilee Hills)", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 22.8, "travelMins": 52, "rating": 4.5, "reviewCount": 29364, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Krishnapatnam+%28Jubilee+Hills%29+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm38", "name": "Conçu", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.5, "reviewCount": 8313, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 12:00 AM", "schedule": {"default": [["11:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Con%C3%A7u+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm39", "name": "Mairu Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental", "Asian"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.5, "reviewCount": 2955, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 1:00 AM", "schedule": {"default": [["11:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mairu+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm40", "name": "Sobremesa by ROAST", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.5, "reviewCount": 2917, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 8:00 AM – 10:30 PM", "schedule": {"default": [["08:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sobremesa+by+ROAST+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm41", "name": "Thyme & Whisk", "area": "Jubilee Hills", "cuisines": ["North Indian", "Continental", "Cafe"], "pureVeg": true, "distanceKm": 22.4, "travelMins": 51, "rating": 4.5, "reviewCount": 2101, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thyme+%26+Whisk+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm42", "name": "Lillie’s - The Boho Cafe", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 22.8, "travelMins": 52, "rating": 4.5, "reviewCount": 1915, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 2:00 AM", "schedule": {"default": [["09:00", "26:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lillie%E2%80%99s+-+The+Boho+Cafe+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm43", "name": "Urban Nemo Cafe & Garden", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.5, "reviewCount": 1271, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 8:00 AM – 12:00 AM", "schedule": {"default": [["08:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Urban+Nemo+Cafe+%26+Garden+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm44", "name": "Amaya", "area": "Jubilee Hills", "cuisines": ["North Indian", "Asian"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.5, "reviewCount": 180, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–3:30 PM & 7–11 PM; Fri–Sat till 11:45 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:00"]], "Fri": [["12:00", "15:30"], ["19:00", "23:45"]], "Sat": [["12:00", "15:30"], ["19:00", "23:45"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Amaya+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm45", "name": "Jathara Bar & Kitchen", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.4, "reviewCount": 5680, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jathara+Bar+%26+Kitchen+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm46", "name": "Cravery Cafe (Jubilee Hills)", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 22.4, "travelMins": 51, "rating": 4.4, "reviewCount": 2453, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 1:00 AM", "schedule": {"default": [["09:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cravery+Cafe+%28Jubilee+Hills%29+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm47", "name": "The BougainVillea Hyderabad", "area": "Jubilee Hills", "cuisines": ["Continental", "Cafe", "Pizza"], "pureVeg": false, "distanceKm": 22.8, "travelMins": 52, "rating": 4.4, "reviewCount": 1912, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 11 AM–11 PM; Sat–Sun 8:30 AM–11 PM", "schedule": {"default": [["11:00", "23:00"]], "Sat": [["08:30", "23:00"]], "Sun": [["08:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+BougainVillea+Hyderabad+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm48", "name": "Noho Progressive Asian House", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.4, "reviewCount": 1184, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–4 PM & 7–11 PM; Fri–Sat till 12 AM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:00"]], "Fri": [["12:00", "16:00"], ["19:00", "24:00"]], "Sat": [["12:00", "16:00"], ["19:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Noho+Progressive+Asian+House+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm49", "name": "OSAKA - Truly Asian", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.4, "reviewCount": 587, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=OSAKA+-+Truly+Asian+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm50", "name": "Ciao Italiano", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.4, "reviewCount": 102, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 10:30 PM", "schedule": {"default": [["11:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ciao+Italiano+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm51", "name": "Olive Bistro & Bar", "area": "Jubilee Hills", "cuisines": ["Continental", "Pizza"], "pureVeg": false, "distanceKm": 22.4, "travelMins": 51, "rating": 4.3, "reviewCount": 9175, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–3:30 PM & 7–11:30 PM; Fri–Sat till 12 AM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]], "Fri": [["12:00", "15:30"], ["19:00", "24:00"]], "Sat": [["12:00", "15:30"], ["19:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Olive+Bistro+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm52", "name": "Tatva Restaurant - Jubilee Hills", "area": "Jubilee Hills", "cuisines": ["North Indian", "Continental", "Pizza"], "pureVeg": true, "distanceKm": 22.8, "travelMins": 52, "rating": 4.3, "reviewCount": 6105, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tatva+Restaurant+-+Jubilee+Hills+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm53", "name": "Flying Spaghetti Monster", "area": "Jubilee Hills", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.3, "reviewCount": 3264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Flying+Spaghetti+Monster+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm54", "name": "Tiger Lily - Cafe and Bistro", "area": "Jubilee Hills", "cuisines": ["Cafe", "Continental", "Pizza"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.3, "reviewCount": 2933, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 12 PM–1 AM; Sat–Sun 8:30 AM–1 AM", "schedule": {"default": [["12:00", "25:00"]], "Sat": [["08:30", "25:00"]], "Sun": [["08:30", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tiger+Lily+-+Cafe+and+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm55", "name": "PaPaYa - Modern Asian Bistro", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.3, "reviewCount": 980, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:45 AM – 11:30 PM", "schedule": {"default": [["11:45", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=PaPaYa+-+Modern+Asian+Bistro+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm56", "name": "Kadali Kitchen", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 22.4, "travelMins": 51, "rating": 4.3, "reviewCount": 1362, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kadali+Kitchen+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm57", "name": "Telangana Spice Kitchen Bar & Grill", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 22.8, "travelMins": 52, "rating": 4.2, "reviewCount": 10538, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 12–11:30 PM; Fri–Sun 12 PM–12 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]], "Sun": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Telangana+Spice+Kitchen+Bar+%26+Grill+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm58", "name": "Telugu Medium Kitchen & Bar", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 23.2, "travelMins": 53, "rating": 4.2, "reviewCount": 3264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Telugu+Medium+Kitchen+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm59", "name": "Chubby Cho - Fun Asian Table", "area": "Jubilee Hills", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 23.7, "travelMins": 54, "rating": 4.2, "reviewCount": 2776, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chubby+Cho+-+Fun+Asian+Table+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm60", "name": "Aidu South Indian Kitchen & Bar", "area": "Jubilee Hills", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 21.9, "travelMins": 50, "rating": 4.2, "reviewCount": 2218, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat till 11:45 PM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "23:45"]], "Sat": [["12:00", "23:45"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Aidu+South+Indian+Kitchen+%26+Bar+Jubilee+Hills+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm61", "name": "Namastae - The Indian Kitchen", "area": "Madhapur", "cuisines": ["North Indian", "Biryani", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 45, "rating": 4.8, "reviewCount": 1473, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 7–10:30 AM, 12–3:30 PM & 7–10:30 PM", "schedule": {"default": [["07:00", "10:30"], ["12:00", "15:30"], ["19:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Namastae+-+The+Indian+Kitchen+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm62", "name": "Am Aha Kitchen and Bar - Hitec City", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.2, "travelMins": 45, "rating": 4.7, "reviewCount": 2563, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:00 PM", "schedule": {"default": [["12:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Am+Aha+Kitchen+and+Bar+-+Hitec+City+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm63", "name": "The Rustic Spin", "area": "Madhapur", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 20.4, "travelMins": 47, "rating": 4.7, "reviewCount": 949, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Rustic+Spin+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm64", "name": "Windmills Craftworks [Madhapur]", "area": "Madhapur", "cuisines": ["Continental", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 20.9, "travelMins": 48, "rating": 4.7, "reviewCount": 624, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "25:00"]], "Sat": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Windmills+Craftworks+%5BMadhapur%5D+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm65", "name": "Pakka Local Hitech City", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 18.3, "travelMins": 43, "rating": 4.6, "reviewCount": 6596, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakka+Local+Hitech+City+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm66", "name": "Ouvra Telugu Kitchen", "area": "Madhapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 45, "rating": 4.6, "reviewCount": 4447, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ouvra+Telugu+Kitchen+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm67", "name": "Fursat Kitchen & Bar", "area": "Madhapur", "cuisines": ["South Indian", "North Indian", "Biryani"], "pureVeg": false, "distanceKm": 20.0, "travelMins": 46, "rating": 4.6, "reviewCount": 3258, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 11:30 AM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["11:30", "24:00"]], "Fri": [["11:30", "25:00"]], "Sat": [["11:30", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fursat+Kitchen+%26+Bar+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm68", "name": "Ala Dakshinapuramlo (HITEC City)", "area": "HITEC City", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 46, "rating": 4.5, "reviewCount": 15553, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 5:00 PM & 7:00 – 11:00 PM", "schedule": {"default": [["11:30", "17:00"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Dakshinapuramlo+%28HITEC+City%29+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm69", "name": "The Beer Cartel", "area": "HITEC City", "cuisines": ["North Indian", "Continental", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 20.1, "travelMins": 47, "rating": 4.5, "reviewCount": 1246, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12:30–11:30 PM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:30", "23:30"]], "Fri": [["12:30", "24:30"]], "Sat": [["12:30", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Beer+Cartel+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm70", "name": "Akan Brewing Co", "area": "Madhapur", "cuisines": ["Continental", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 19.1, "travelMins": 44, "rating": 4.4, "reviewCount": 5349, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 1 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "25:00"]], "Sat": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akan+Brewing+Co+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm71", "name": "House of Bagaara", "area": "Madhapur", "cuisines": ["Biryani", "South Indian", "North Indian"], "pureVeg": false, "distanceKm": 19.6, "travelMins": 45, "rating": 4.4, "reviewCount": 1432, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=House+of+Bagaara+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm72", "name": "KOKO", "area": "HITEC City", "cuisines": ["Sushi", "Asian"], "pureVeg": false, "distanceKm": 19.2, "travelMins": 45, "rating": 4.4, "reviewCount": 723, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=KOKO+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm73", "name": "Ishtaa (HITEC City)", "area": "HITEC City", "cuisines": ["South Indian", "North Indian"], "pureVeg": true, "distanceKm": 19.6, "travelMins": 46, "rating": 4.3, "reviewCount": 14627, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 7:00 AM – 3:30 PM & 6:00 – 10:30 PM", "schedule": {"default": [["07:00", "15:30"], ["18:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ishtaa+%28HITEC+City%29+HITEC+City+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm74", "name": "Exotica Hitech City", "area": "Madhapur", "cuisines": ["North Indian", "Tandoor & Grill", "Biryani"], "pureVeg": false, "distanceKm": 20.9, "travelMins": 48, "rating": 4.3, "reviewCount": 6369, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:30 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Exotica+Hitech+City+Madhapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm75", "name": "Krishnapatnam (Kondapur)", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 15.6, "travelMins": 37, "rating": 4.8, "reviewCount": 11424, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Krishnapatnam+%28Kondapur%29+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm76", "name": "Rayalaseema Spice - Kondapur", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 16.1, "travelMins": 38, "rating": 4.8, "reviewCount": 1603, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 5:00 PM & 6:00 – 11:00 PM", "schedule": {"default": [["12:00", "17:00"], ["18:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rayalaseema+Spice+-+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm77", "name": "Southern Spice", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 16.5, "travelMins": 39, "rating": 4.7, "reviewCount": 4271, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 – 3:30 PM & 7:00 – 11:00 PM", "schedule": {"default": [["12:00", "15:30"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Southern+Spice+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm78", "name": "The GrandLine Buffet", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill", "Continental"], "pureVeg": false, "distanceKm": 16.9, "travelMins": 40, "rating": 4.7, "reviewCount": 2898, "delivery": {"available": false, "channels": []}, "hoursLabel": "Mon–Thu 12–10:30 PM; Fri–Sun 11:30 AM–10:30 PM", "schedule": {"default": [["12:00", "22:30"]], "Fri": [["11:30", "22:30"]], "Sat": [["11:30", "22:30"]], "Sun": [["11:30", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+GrandLine+Buffet+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm79", "name": "Pandaga Restaurant", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 17.4, "travelMins": 41, "rating": 4.6, "reviewCount": 9141, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 1:00 AM", "schedule": {"default": [["12:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pandaga+Restaurant+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm80", "name": "Ala Dakshinapuramlo - Kondapur", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 15.6, "travelMins": 37, "rating": 4.6, "reviewCount": 2810, "delivery": {"available": false, "channels": []}, "hoursLabel": "Mon–Thu 12–11 PM; Fri–Sun 11:30 AM–11 PM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["11:30", "23:00"]], "Sat": [["11:30", "23:00"]], "Sun": [["11:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ala+Dakshinapuramlo+-+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm81", "name": "Samskruthi South Kitchen", "area": "Kondapur", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 16.1, "travelMins": 38, "rating": 4.6, "reviewCount": 2719, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 10:30 PM", "schedule": {"default": [["11:30", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Samskruthi+South+Kitchen+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm82", "name": "Special 9 Restaurant", "area": "Kondapur", "cuisines": ["Biryani", "South Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 16.5, "travelMins": 39, "rating": 4.5, "reviewCount": 5214, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Special+9+Restaurant+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm83", "name": "Kake Di Hatti Kondapur", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill"], "pureVeg": true, "distanceKm": 16.9, "travelMins": 40, "rating": 4.5, "reviewCount": 2027, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 11:00 AM – 11:00 PM", "schedule": {"default": [["11:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kake+Di+Hatti+Kondapur+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm84", "name": "The Night Bird Bar & Kitchen (TNB)", "area": "Kondapur", "cuisines": ["North Indian", "Tandoor & Grill", "Asian"], "pureVeg": false, "distanceKm": 17.4, "travelMins": 41, "rating": 4.5, "reviewCount": 1457, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12 PM–12 AM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "24:00"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Night+Bird+Bar+%26+Kitchen+%28TNB%29+Kondapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm85", "name": "Sedyam Telugu Kitchen Gachibowli", "area": "Gachibowli", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.3, "travelMins": 32, "rating": 4.8, "reviewCount": 2212, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 12:00 AM", "schedule": {"default": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sedyam+Telugu+Kitchen+Gachibowli+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm86", "name": "Pista House Fine Dining", "area": "Gachibowli", "cuisines": ["Biryani", "North Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 13.8, "travelMins": 33, "rating": 4.7, "reviewCount": 15911, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:00 AM – 1:00 AM", "schedule": {"default": [["11:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pista+House+Fine+Dining+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm87", "name": "63 Degrees Modern Regional Buffet", "area": "Gachibowli", "cuisines": ["North Indian", "South Indian", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 14.2, "travelMins": 34, "rating": 4.7, "reviewCount": 17407, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 – 4:00 PM & 7:00 – 11:00 PM", "schedule": {"default": [["12:00", "16:00"], ["19:00", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=63+Degrees+Modern+Regional+Buffet+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm88", "name": "Tanah Kitchen & Bar", "area": "Gachibowli", "cuisines": ["South Indian", "Tandoor & Grill", "Biryani"], "pureVeg": false, "distanceKm": 14.6, "travelMins": 35, "rating": 4.7, "reviewCount": 638, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:00"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tanah+Kitchen+%26+Bar+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm89", "name": "La Vie En Rose Cafe & Bistro", "area": "Gachibowli", "cuisines": ["Cafe", "Continental", "Pizza"], "pureVeg": false, "distanceKm": 15.1, "travelMins": 36, "rating": 4.6, "reviewCount": 4075, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=La+Vie+En+Rose+Cafe+%26+Bistro+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm90", "name": "Lava Stone Fire World Grill Buffet", "area": "Gachibowli", "cuisines": ["Tandoor & Grill", "North Indian", "Continental"], "pureVeg": false, "distanceKm": 13.3, "travelMins": 32, "rating": 4.6, "reviewCount": 832, "delivery": {"available": false, "channels": []}, "hoursLabel": "Daily 12:00 – 4:30 PM & 6:30 – 11:30 PM", "schedule": {"default": [["12:00", "16:30"], ["18:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lava+Stone+Fire+World+Grill+Buffet+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm91", "name": "Pakka Local Gachibowli", "area": "Gachibowli", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.8, "travelMins": 33, "rating": 4.3, "reviewCount": 9764, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:30 PM", "schedule": {"default": [["11:30", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakka+Local+Gachibowli+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm92", "name": "The Glass Onion", "area": "Gachibowli", "cuisines": ["Continental", "Pizza", "Asian"], "pureVeg": false, "distanceKm": 14.2, "travelMins": 34, "rating": 4.2, "reviewCount": 7263, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 11:30 PM", "schedule": {"default": [["12:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Glass+Onion+Gachibowli+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm93", "name": "SATYABHAMA RESTAURANT", "area": "Nallagandla", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 8.2, "travelMins": 23, "rating": 4.8, "reviewCount": 264, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 11:30 AM – 11:00 PM", "schedule": {"default": [["11:30", "23:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=SATYABHAMA+RESTAURANT+Nallagandla+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm94", "name": "Fill Up Restaurant", "area": "Tellapur", "cuisines": ["North Indian", "Tandoor & Grill", "Asian"], "pureVeg": false, "distanceKm": 5.1, "travelMins": 14, "rating": 4.8, "reviewCount": 241, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Fri 1 PM–12 AM; Sat–Sun 12 PM–12 AM", "schedule": {"default": [["13:00", "24:00"]], "Sat": [["12:00", "24:00"]], "Sun": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fill+Up+Restaurant+Tellapur+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm95", "name": "Nove, The Italian Kitchen (Kokapet)", "area": "Kokapet", "cuisines": ["Pizza", "Continental"], "pureVeg": false, "distanceKm": 13.1, "travelMins": 28, "rating": 4.6, "reviewCount": 679, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 12:00 PM – 10:30 PM", "schedule": {"default": [["12:00", "22:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nove%2C+The+Italian+Kitchen+%28Kokapet%29+Kokapet+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm96", "name": "Cafe Twenty One", "area": "Kokapet", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 13.6, "travelMins": 29, "rating": 4.6, "reviewCount": 823, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Thu 8 AM–11 PM; Fri–Sun 8 AM–12 AM", "schedule": {"default": [["08:00", "23:00"]], "Fri": [["08:00", "24:00"]], "Sat": [["08:00", "24:00"]], "Sun": [["08:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cafe+Twenty+One+Kokapet+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm97", "name": "Jamming Goat 3.0 Hyderabad", "area": "Kokapet", "cuisines": ["North Indian", "Continental", "Tandoor & Grill"], "pureVeg": false, "distanceKm": 14.0, "travelMins": 30, "rating": 4.5, "reviewCount": 1011, "delivery": {"available": false, "channels": []}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat till 12:30 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:30"]], "Sat": [["12:00", "24:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jamming+Goat+3.0+Hyderabad+Kokapet+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm98", "name": "Kritaa Nagar", "area": "Financial District", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 13.4, "travelMins": 29, "rating": 4.5, "reviewCount": 3232, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Mon–Sat 11:45 AM–11:30 PM; Sun 8 AM–11:30 PM", "schedule": {"default": [["11:45", "23:30"]], "Sun": [["08:00", "23:30"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kritaa+Nagar+Financial+District+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm99", "name": "Cravery Cafe (Financial District)", "area": "Financial District", "cuisines": ["Cafe", "Continental"], "pureVeg": false, "distanceKm": 13.9, "travelMins": 30, "rating": 4.5, "reviewCount": 1589, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Daily 9:00 AM – 1:00 AM", "schedule": {"default": [["09:00", "25:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cravery+Cafe+%28Financial+District%29+Financial+District+Hyderabad", "source": "curated", "custom": false},
+        {"id": "gm100", "name": "AnTeRa Courtyard", "area": "Financial District", "cuisines": ["South Indian", "Biryani"], "pureVeg": false, "distanceKm": 12.1, "travelMins": 26, "rating": 4.4, "reviewCount": 4637, "delivery": {"available": true, "channels": ["Swiggy", "Zomato"]}, "hoursLabel": "Sun–Thu 12–11:30 PM; Fri–Sat 12 PM–12 AM", "schedule": {"default": [["12:00", "23:30"]], "Fri": [["12:00", "24:00"]], "Sat": [["12:00", "24:00"]]}, "mapUrl": "https://www.google.com/maps/search/?api=1&query=AnTeRa+Courtyard+Financial+District+Hyderabad", "source": "curated", "custom": false}
       ];
 
 
@@ -1047,7 +1047,18 @@
         gm27: { swiggy: 'https://www.swiggy.com/city/hyderabad/haiku-manchirevula-kokapet-rest825382', menu: 'http://www.haikutheasiankitchen.com/' },
         gm28: { swiggy: 'https://www.swiggy.com/city/hyderabad/beyond-sushi-manikonda-rest1348112' },
         gm29: { swiggy: 'https://www.swiggy.com/city/hyderabad/7-sisters-kondapur-gachibowli-rest1269123' },
-        gm30: { menu: 'https://asie.co.in/' }
+        gm30: { menu: 'https://asie.co.in/' },
+        gm31: { swiggy: 'https://www.swiggy.com/city/hyderabad/7-sisters-jubilee-hills-rest1483135' },
+        gm33: { swiggy: 'https://www.swiggy.com/city/hyderabad/si-nonnas-the-original-sourdough-pizza-sri-vishnu-mithra-mansion-road-jubilee-hills-rest1266488' },
+        gm35: { swiggy: 'https://www.swiggy.com/city/hyderabad/bisi-bisi-aarka-prime-jubilee-hills-rest648258' },
+        gm37: { swiggy: 'https://www.swiggy.com/city/hyderabad/krishnapatnam-jubilee-hills-rest1358121' },
+        gm38: { swiggy: 'https://www.swiggy.com/city/hyderabad/concu-jubilee-hills-rest75855' },
+        gm41: { swiggy: 'https://www.swiggy.com/city/hyderabad/thyme-and-whisk-jubilee-hills-madhapur-rest819293' },
+        gm61: { swiggy: 'https://www.swiggy.com/city/hyderabad/namastae-the-indian-kitchen-jubilee-hills-rest1481997' },
+        gm75: { swiggy: 'https://www.swiggy.com/city/hyderabad/krishnapatnam-gachibowli-kondapur-rest1358125' },
+        gm77: { swiggy: 'https://www.swiggy.com/city/hyderabad/southern-spice-kondapur-gachibowli-kondapur-rest1190235' },
+        gm86: { swiggy: 'https://www.swiggy.com/city/hyderabad/pista-house-gachibowli-rest27666' },
+        gm95: { swiggy: 'https://www.swiggy.com/city/hyderabad/nove-the-italian-kitchen-manchirevula-kokapet-rest833901' }
       };
 
       const IS_ANDROID = /Android/i.test(navigator.userAgent || '');
@@ -1062,7 +1073,7 @@
       function getSwiggyWebUrl(r) {
         const entry = RESTAURANT_LINKS[r.id];
         if (entry && entry.swiggy) return entry.swiggy;
-        return 'https://www.swiggy.com/search?query=' + encodeURIComponent(r.name);
+        return 'https://www.swiggy.com/search?query=' + encodeURIComponent(r.name + ' ' + r.area);
       }
 
       function getZomatoWebUrl(r) {
@@ -1072,26 +1083,11 @@
       }
 
       function getSwiggyUrl(r) {
-        const webUrl = getSwiggyWebUrl(r);
-        if (IS_ANDROID) return toAndroidIntentUrl(webUrl, 'in.swiggy.android');
-        return webUrl;
+        return getSwiggyWebUrl(r);
       }
 
       function getZomatoUrl(r) {
-        const webUrl = getZomatoWebUrl(r);
-        if (IS_ANDROID) return toAndroidIntentUrl(webUrl, 'com.application.zomato');
-        return webUrl;
-      }
-
-      function getSwiggyIosScheme(r) {
-        const webUrl = getSwiggyWebUrl(r);
-        const m = webUrl.match(/rest(\d+)/i);
-        if (m && m[1]) return 'swiggy://menu?restaurant_id=' + m[1];
-        return 'swiggy://';
-      }
-
-      function getZomatoIosScheme() {
-        return 'zomato://';
+        return getZomatoWebUrl(r);
       }
 
       function getMenuUrl(r) {
@@ -1658,7 +1654,7 @@
         );
       }
 
-      const STORAGE_KEY = 'tablepick_state_v5';
+      const STORAGE_KEY = 'tablepick_state_v6';
       const PAGE_SIZE = 50;
 
       function getCurrentDayAndTime() {
@@ -1673,7 +1669,7 @@
         const nowDt = getCurrentDayAndTime();
         return {
           homeArea: DEFAULT_ORIGIN,
-          maxTravelMins: 45,
+          maxTravelMins: 60,
           minRating: 4,
           day: nowDt.day,
           time: nowDt.time,
@@ -2288,10 +2284,7 @@
 
       function makeAppLinkHtml(appType, r, label, cls, title) {
         const href = appType === 'swiggy' ? getSwiggyUrl(r) : getZomatoUrl(r);
-        const webUrl = appType === 'swiggy' ? getSwiggyWebUrl(r) : getZomatoWebUrl(r);
-        const iosScheme = appType === 'swiggy' ? getSwiggyIosScheme(r) : getZomatoIosScheme();
-        const targetAttr = IS_MOBILE ? '' : ' target="_blank" rel="noopener noreferrer"';
-        return '<a href="' + escapeHtml(href) + '"' + targetAttr + ' data-app-link="' + appType + '" data-ios-scheme="' + escapeHtml(iosScheme) + '" data-web-url="' + escapeHtml(webUrl) + '" title="' + escapeHtml(title) + '" class="' + cls + '">' + label + ' <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
+        return '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(title) + '" class="' + cls + '">' + label + ' <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
       }
 
       function renderDeliveryBadges(r) {
@@ -2405,7 +2398,7 @@
               '<p class="text-xs sm:text-sm text-stone-300 flex flex-wrap items-center gap-x-2.5 gap-y-1">' +
                 '<span>' + escapeHtml(r.area) + '</span>' +
                 '<span>·</span>' +
-                '<span>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' min drive (' + r.distanceKm + ' km)</span>' +
+                '<span title="Typical drive from Tellapur — tap Directions for live Google Maps traffic">~' + r.travelMins + ' min avg (' + r.distanceKm + ' km)</span>' +
                 '<span>·</span><span>' + escapeHtml(getDeliverySummaryText(r)) + '</span>' +
               '</p>' +
               renderReservationLine(r, true) +
@@ -2515,7 +2508,7 @@
               '</td>' +
 
               '<td class="py-3.5 px-3 align-top whitespace-nowrap">' +
-                '<div class="inline-flex items-center gap-1 text-xs font-bold text-orange-700"><i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins</div>' +
+                '<div class="inline-flex items-center gap-1 text-xs font-bold text-orange-700"><i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i><span title="Typical drive from Tellapur — tap Directions for live Google Maps traffic">~' + r.travelMins + ' min avg</span></div>' +
                 '<div class="text-[11px] text-stone-500 mt-0.5">' + r.distanceKm + ' km · ' + openTag + '</div>' +
                 (function () {
                   const crowd = getEstimatedCrowd(r, item.openNow);
@@ -2568,7 +2561,7 @@
                     (r.pureVeg ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
                   '</div>' +
                   '<div class="text-xs text-stone-600 flex flex-wrap items-center gap-2">' +
-                    '<span class="font-semibold text-orange-700">' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins · ' + r.distanceKm + ' km</span>' +
+                    '<span class="font-semibold text-orange-700" title="Typical drive from Tellapur — tap Directions for live traffic">~' + r.travelMins + ' min avg · ' + r.distanceKm + ' km</span>' +
                     '<span>· ' + escapeHtml(r.area) + '</span>' +
                   '</div>' +
                 '</div>' +
@@ -3066,26 +3059,10 @@
         });
       }
 
-      document.addEventListener('click', function (e) {
-        const link = e.target.closest('a[data-app-link]');
-        if (!link || !IS_IOS) return;
-        const scheme = link.getAttribute('data-ios-scheme');
-        const webUrl = link.getAttribute('data-web-url');
-        if (!scheme || !webUrl) return;
-        e.preventDefault();
-        const start = Date.now();
-        window.location.href = scheme;
-        setTimeout(function () {
-          if (!document.hidden && Date.now() - start < 2000) {
-            window.location.href = webUrl;
-          }
-        }, 1200);
-      });
-
       document.getElementById('resetAllBtn').addEventListener('click', function () {
         state = getDefaultState();
         visibleLimit = PAGE_SIZE;
-        showToast('Reset to Rajapushpa Greendale defaults (30 mins · ★ 4.0+).');
+        showToast('Reset to Rajapushpa Greendale defaults (60 mins · ★ 4.0+).');
         renderAll();
       });
 
