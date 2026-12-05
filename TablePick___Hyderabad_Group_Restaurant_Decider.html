@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TablePick — Hyderabad Group Restaurant Decider</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #fafaf9;
+      color: #1c1917;
+    }
+    input[type="range"] {
+      accent-color: #ea580c;
+    }
+    .score-bar-fill {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -6px rgba(28, 25, 23, 0.04);
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.25s ease forwards;
+    }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-anim {
+      animation: spinIcon 1s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-100 selection:text-orange-900">
+  <!-- Private Group Access Lock Screen -->
+  <div id="accessLockOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/95 backdrop-blur-md p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-stone-200 p-6 space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-lg font-bold text-stone-900">Private Group Plan</h2>
+        <p class="text-xs text-stone-500">Enter your group details to view &amp; vote on restaurants.</p>
+      </div>
+      <form id="unlockForm" class="space-y-3">
+        <div id="unlockIdentityWrap" class="hidden">
+          <label for="unlockIdentityInput" class="block text-xs font-semibold text-stone-700 mb-1">Your Name or Email</label>
+          <input id="unlockIdentityInput" type="text" placeholder="e.g. Rahul or rahul@gmail.com" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="unlockPasscodeInput" class="block text-xs font-semibold text-stone-700 mb-1">Group Passcode</label>
+          <input id="unlockPasscodeInput" type="password" required placeholder="Enter group passcode" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="unlockErrorMsg" class="hidden text-xs text-red-600 font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm cursor-pointer">Unlock Group Plan</button>
+      </form>
+    </div>
+  </div>
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="utensils" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-bold tracking-tight text-stone-900 leading-tight truncate">TablePick</h1>
+          <p class="text-xs text-stone-500 hidden sm:block truncate">Hyderabad Group Restaurant Decider</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="openShareModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 transition-colors cursor-pointer">
+          <i data-lucide="users-round" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Share &amp; Sync</span>
+          <span class="sm:hidden">Share</span>
+        </button>
+        <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Add Spot</span>
+        </button>
+        <button id="openWheelBtn" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 shadow-sm transition-colors cursor-pointer">
+          <i data-lucide="dices" class="w-4 h-4"></i>
+          <span>Spin to Decide</span>
+        </button>
+        <button id="resetAllBtn" type="button" title="Reset preferences &amp; votes" class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Live Hyderabad Search, Outing Settings & Friends -->
+      <aside class="lg:col-span-5 xl:col-span-4 space-y-5">
+        <!-- Live Hyderabad Directory Loader -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-orange-600"></i>
+              Hyderabad Directory
+            </h2>
+            <span id="directoryStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">22 curated</span>
+          </div>
+          <div class="space-y-2">
+            <label for="homeAreaInput" class="block text-xs font-semibold text-stone-700">Your Home Area in Hyderabad</label>
+            <div class="flex gap-2">
+              <input id="homeAreaInput" list="hyderabadAreasList" type="text" value="Jubilee Hills" placeholder="e.g. Gachibowli, Kukatpally, Secunderabad" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <datalist id="hyderabadAreasList">
+                <option value="Jubilee Hills"></option>
+                <option value="Banjara Hills"></option>
+                <option value="Gachibowli"></option>
+                <option value="HITEC City"></option>
+                <option value="Madhapur"></option>
+                <option value="Kondapur"></option>
+                <option value="Kukatpally"></option>
+                <option value="Secunderabad"></option>
+                <option value="Begumpet"></option>
+                <option value="Himayatnagar"></option>
+                <option value="Miyapur"></option>
+                <option value="Manikonda"></option>
+                <option value="Dilsukhnagar"></option>
+                <option value="Uppal"></option>
+                <option value="Ameerpet"></option>
+              </datalist>
+            </div>
+          </div>
+          <button id="fetchLiveBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 transition-colors cursor-pointer disabled:opacity-60">
+            <i id="fetchLiveIcon" data-lucide="globe" class="w-4 h-4"></i>
+            <span id="fetchLiveText">Load All Nearby Hyderabad Spots</span>
+          </button>
+          <p id="liveFetchNote" class="text-[11px] text-stone-500 leading-relaxed">Fetches real Hyderabad restaurants &amp; cafes live from OpenStreetMap around your home area, or uses 22 verified city spots offline.</p>
+        </section>
+        <!-- Outing Criteria Card -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-orange-600"></i>
+              Outing Filters
+            </h2>
+            <span id="liveCriteriaTag" class="text-xs font-medium text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">4 people · Sat 8:00 PM</span>
+          </div>
+          <!-- Number of People -->
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
+            <div>
+              <p class="text-sm font-semibold text-stone-800">Number of People</p>
+              <p class="text-xs text-stone-500">Checks group seating &amp; split cost</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="decPeopleBtn" type="button" aria-label="Decrease people" class="w-8 h-8 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">
+                <i data-lucide="minus" class="w-4 h-4"></i>
+              </button>
+              <span id="partySizeDisplay" class="w-8 text-center text-base font-bold text-stone-900">4</span>
+              <button id="incPeopleBtn" type="button" aria-label="Increase people" class="w-8 h-8 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <!-- Budget per Person -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="budgetSlider" class="text-sm font-semibold text-stone-800">Max Budget / Person</label>
+              <span id="budgetLabel" class="text-sm font-bold text-orange-600">₹1,200</span>
+            </div>
+            <input id="budgetSlider" type="range" min="200" max="2500" step="50" value="1200" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            <div class="grid grid-cols-4 gap-1.5 pt-0.5" id="budgetPresets">
+              <button type="button" data-budget="500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹500</button>
+              <button type="button" data-budget="800" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹800</button>
+              <button type="button" data-budget="1200" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">₹1,200</button>
+              <button type="button" data-budget="2500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Any</button>
+            </div>
+          </div>
+          <!-- Day & Timings -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-semibold text-stone-800">Day &amp; Timing</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select id="daySelect" aria-label="Day of week" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="Mon">Monday</option>
+                <option value="Tue">Tuesday</option>
+                <option value="Wed">Wednesday</option>
+                <option value="Thu">Thursday</option>
+                <option value="Fri">Friday</option>
+                <option value="Sat" selected>Saturday</option>
+                <option value="Sun">Sunday</option>
+              </select>
+              <input id="timeInput" type="time" value="20:00" aria-label="Dining time" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 pt-0.5" id="mealPresets">
+              <button type="button" data-time="09:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Breakfast</button>
+              <button type="button" data-time="13:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Lunch</button>
+              <button type="button" data-time="20:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-orange-500 bg-orange-50 text-orange-700 transition-colors cursor-pointer">Dinner</button>
+              <button type="button" data-time="23:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Late</button>
+            </div>
+          </div>
+          <!-- Distance from Home -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="distanceSlider" class="text-sm font-semibold text-stone-800">Max Distance from Home</label>
+              <span id="distanceLabel" class="text-sm font-bold text-orange-600">5.0 km</span>
+            </div>
+            <input id="distanceSlider" type="range" min="1" max="15" step="0.5" value="5" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-stone-400 font-medium">
+              <span>1 km</span>
+              <span>8 km</span>
+              <span>15 km</span>
+            </div>
+          </div>
+          <!-- Strict Filter Toggles -->
+          <div class="space-y-2.5 pt-2 border-t border-stone-100">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs sm:text-sm text-stone-700 font-medium">Only show places open at this time</span>
+              <input id="hideClosedCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs sm:text-sm text-stone-700 font-medium">Strictly within budget &amp; distance</span>
+              <input id="strictFiltersCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
+            </label>
+          </div>
+        </section>
+        <!-- Friends & Food Preferences Card -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
+              <i data-lucide="users" class="w-4 h-4 text-orange-600"></i>
+              Friends &amp; Cravings
+            </h2>
+            <button id="addFriendBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 transition-colors cursor-pointer">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              Add Friend
+            </button>
+          </div>
+          <p class="text-xs text-stone-500">Pick each friend's cravings and diet. Use <strong>Share &amp; Sync</strong> above so friends can add their own picks and merge votes.</p>
+          <div id="friendsContainer" class="space-y-3"></div>
+        </section>
+      </aside>
+      <!-- Right Column: Top Pick, Search/Filter Bar & Ranked List -->
+      <section class="lg:col-span-7 xl:col-span-8 space-y-4">
+        <!-- Winner Spotlight Banner -->
+        <div id="topPickBanner" class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+          <!-- Populated dynamically -->
+        </div>
+        <!-- Search & Locality Filter Bar -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-6 relative">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="searchInput" type="text" placeholder="Search name, cuisine, or street..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <select id="areaFilterSelect" aria-label="Filter by area" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-medium text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="ALL">All Areas</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <select id="sortSelect" aria-label="Sort restaurants" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="score">Best Group Match</option>
+                <option value="distance">Closest to Home</option>
+                <option value="price">Budget (Low–High)</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="resultsCountBadge" class="text-xs sm:text-sm font-bold text-stone-800">22 spots ranked</span>
+              <span id="vegStatusPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pure Veg Priority</span>
+              <span id="cravingsSummaryPill" class="text-xs text-stone-500"></span>
+            </div>
+            <div class="flex items-center gap-1.5" id="sourceFilterGroup">
+              <button type="button" data-source="all" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-900 text-white cursor-pointer">All</button>
+              <button type="button" data-source="curated" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Curated</button>
+              <button type="button" data-source="live" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Live OSM</button>
+            </div>
+          </div>
+        </div>
+        <!-- Restaurant Cards List -->
+        <div id="restaurantList" class="space-y-3.5"></div>
+        <!-- Load More Pagination Button -->
+        <div id="loadMoreWrap" class="hidden text-center pt-2">
+          <button id="loadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 shadow-xs transition-colors cursor-pointer">
+            Show More Restaurants
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- Multi-User Share & Sync Modal -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/55 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <i data-lucide="users-round" class="w-5 h-5 text-indigo-600"></i>
+          Multi-User Group Share
+        </h3>
+        <button id="closeShareModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 flex items-center justify-center text-stone-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <!-- Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-stone-100">
+        <button id="shareTabSend" type="button" class="py-2 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-xs cursor-pointer">Share With Friends</button>
+        <button id="shareTabMerge" type="button" class="py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer">Import / Merge Code</button>
+        <button id="shareTabLock" type="button" class="py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer">Access Lock</button>
+      </div>
+
+      <!-- Tab 1: Send -->
+      <div id="shareSendPanel" class="space-y-3.5">
+        <p class="text-xs text-stone-600 leading-relaxed">Copy a direct link (once hosted on Netlify Drop, GitHub Pages, or Vercel) or share the Group Session Code on WhatsApp so friends can add their cravings &amp; merge votes.</p>
+        <div>
+          <label for="hostedBaseUrlInput" class="block text-xs font-semibold text-stone-700 mb-1">Hosted App URL (auto-detected when hosted)</label>
+          <input id="hostedBaseUrlInput" type="url" placeholder="https://your-app.netlify.app" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="generatedSessionCode" class="block text-xs font-semibold text-stone-700 mb-1">Group Session Code</label>
+          <textarea id="generatedSessionCode" readonly rows="2" class="w-full rounded-xl border border-stone-200 bg-stone-50 p-2.5 text-xs font-mono text-stone-700 focus:outline-none"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button id="copyDirectLinkBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs cursor-pointer">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i>
+            Copy Direct Link
+          </button>
+          <button id="copySessionCodeBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy Session Code
+          </button>
+          <button id="copyWhatsappShareBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs cursor-pointer">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            Copy WhatsApp Message
+          </button>
+        </div>
+      </div>
+      <!-- Tab 2: Import / Merge -->
+      <div id="shareMergePanel" class="hidden space-y-3.5">
+        <p class="text-xs text-stone-600 leading-relaxed">Paste a friend's Session Code (or shared link) below. Choose <strong>Merge</strong> to combine their friends &amp; votes with yours, or <strong>Replace</strong> to load their exact setup.</p>
+        <div>
+          <label for="importSessionInput" class="block text-xs font-semibold text-stone-700 mb-1">Paste Friend's Session Code</label>
+          <textarea id="importSessionInput" rows="3" placeholder="Paste code starting with TP1:..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <p id="importErrorMsg" class="hidden text-xs text-red-600 mt-1">Invalid session code. Please paste the full code starting with TP1:</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="mergeSessionBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs cursor-pointer">
+            <i data-lucide="git-merge" class="w-4 h-4"></i>
+            Merge Friend's Picks
+          </button>
+          <button id="replaceSessionBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Replace Current Plan
+          </button>
+        </div>
+      </div>
+      <!-- Tab 3: Access Lock -->
+      <div id="shareLockPanel" class="hidden space-y-3.5">
+        <p class="text-xs text-stone-600 leading-relaxed">Restrict your shared link to your friend group with a passcode and optional allowed names/emails list. For strict server-verified email login, pair your hosted file with Cloudflare Access (free).</p>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-stone-800">Enable Group Access Lock</span>
+          <input id="lockEnabledCheckbox" type="checkbox" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer" />
+        </label>
+        <div>
+          <label for="lockPasscodeInput" class="block text-xs font-semibold text-stone-700 mb-1">Group Passcode *</label>
+          <input id="lockPasscodeInput" type="text" placeholder="e.g. HYD-SQUAD-2026" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="lockAllowedListInput" class="block text-xs font-semibold text-stone-700 mb-1">Allowed Friends (optional, comma-separated names or emails)</label>
+          <input id="lockAllowedListInput" type="text" placeholder="e.g. Rahul, Priya, sneha@gmail.com" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="lockConfigError" class="hidden text-xs text-red-600 font-medium">Enter a passcode to enable the access lock.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="saveLockBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Save Access Lock
+          </button>
+          <button id="previewLockBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 cursor-pointer">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            Test Lock Screen
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Add Custom Restaurant Modal -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-stone-900">Add a Restaurant</h3>
+        <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 flex items-center justify-center text-stone-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="addSpotForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="spotName" class="block text-xs font-semibold text-stone-700 mb-1">Restaurant Name *</label>
+            <input id="spotName" type="text" required placeholder="e.g. Chutneys" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label for="spotArea" class="block text-xs font-semibold text-stone-700 mb-1">Area / Neighborhood *</label>
+            <input id="spotArea" type="text" required placeholder="e.g. Gachibowli" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+        <div>
+          <span class="block text-xs font-semibold text-stone-700 mb-1.5">Cuisines (select at least one) *</span>
+          <div id="modalCuisineOptions" class="flex flex-wrap gap-1.5"></div>
+          <p id="cuisineError" class="hidden text-xs text-red-600 mt-1">Please select at least one cuisine.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="spotDistance" class="block text-xs font-semibold text-stone-700 mb-1">Distance (km) *</label>
+            <input id="spotDistance" type="number" min="0.1" max="50" step="0.1" value="2.5" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label for="spotCost" class="block text-xs font-semibold text-stone-700 mb-1">Cost for Two (₹) *</label>
+            <input id="spotCost" type="number" min="100" max="20000" step="50" value="1000" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="spotMaxGroup" class="block text-xs font-semibold text-stone-700 mb-1">Max Group Size *</label>
+            <input id="spotMaxGroup" type="number" min="2" max="50" value="10" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="spotOpen" class="block text-xs font-semibold text-stone-700 mb-1">Opens At *</label>
+            <input id="spotOpen" type="time" value="11:00" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label for="spotClose" class="block text-xs font-semibold text-stone-700 mb-1">Closes At *</label>
+            <input id="spotClose" type="time" value="23:00" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer pt-1">
+          <input id="spotPureVeg" type="checkbox" class="w-4 h-4 rounded accent-emerald-600" />
+          <span class="text-sm font-medium text-stone-700">Pure Vegetarian restaurant</span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
+          <button id="cancelAddModalBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 shadow-sm cursor-pointer">Save Spot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Spin the Wheel Modal -->
+  <div id="wheelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 p-6 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <i data-lucide="dices" class="w-5 h-5 text-orange-600"></i>
+          Spin to Decide
+        </h3>
+        <button id="closeWheelModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 flex items-center justify-center text-stone-500 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="wheelSubtitle" class="text-xs text-stone-500">Spinning among your top matching non-vetoed restaurants.</p>
+      <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+        <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-stone-900 drop-shadow-sm"></div>
+        <canvas id="wheelCanvas" width="288" height="288" class="w-full h-full rounded-full shadow-md"></canvas>
+      </div>
+      <div id="wheelResultBox" class="hidden rounded-xl bg-orange-50 border border-orange-200 p-3.5 text-left space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Winner Picked</p>
+            <p id="wheelWinnerName" class="text-base font-bold text-stone-900 truncate"></p>
+            <p id="wheelWinnerMeta" class="text-xs text-stone-600"></p>
+          </div>
+          <button id="copyWheelInviteBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy Invite
+          </button>
+        </div>
+      </div>
+      <button id="spinNowBtn" type="button" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 shadow-sm transition-colors cursor-pointer disabled:opacity-50">
+        Spin the Wheel
+      </button>
+    </div>
+  </div>
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastMessage">Copied!</span>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      const ALL_CUISINES = [
+        'South Indian',
+        'North Indian',
+        'Biryani',
+        'Asian',
+        'Continental',
+        'Cafe',
+        'Pizza',
+        'Middle Eastern'
+      ];
+      // 22 verified Hyderabad restaurants across Jubilee Hills, Banjara Hills, Gachibowli, HITEC City, Financial District, Kokapet, Himayatnagar, Basheer Bagh, Punjagutta
+      const DEFAULT_RESTAURANTS = [
+        {
+          id: 'r1', name: "Naani's Pure Veg", area: 'Jubilee Hills',
+          cuisines: ['South Indian'], pureVeg: true, distanceKm: 1.2, costForTwo: 600, rating: 4.3, maxGroupSize: 8,
+          hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r2', name: 'Tiger Lily - Cafe and Bistro', area: 'Jubilee Hills',
+          cuisines: ['Continental', 'Cafe'], pureVeg: false, distanceKm: 0.5, costForTwo: 2500, rating: 4.3, maxGroupSize: 12,
+          hoursLabel: 'Mon–Fri 12 PM – 1 AM · Sat–Sun 8:30 AM – 1 AM',
+          schedule: { default: [['12:00', '01:00']], Sat: [['08:30', '01:00']], Sun: [['08:30', '01:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r3', name: 'Krishnapatnam', area: 'Jubilee Hills',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 0.6, costForTwo: 1000, rating: 4.5, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r4', name: 'Ko Ko Kai - Asian Kitchen & Cafe', area: 'Jubilee Hills',
+          cuisines: ['Asian', 'Cafe'], pureVeg: false, distanceKm: 2.1, costForTwo: 1200, rating: 4.7, maxGroupSize: 10,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r5', name: 'Animal Park Mandi House', area: 'Jubilee Hills',
+          cuisines: ['Middle Eastern', 'Biryani'], pureVeg: false, distanceKm: 0.3, costForTwo: 900, rating: 4.6, maxGroupSize: 12,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r6', name: 'Pakka Local', area: 'Banjara Hills',
+          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 3.7, costForTwo: 1400, rating: 4.3, maxGroupSize: 16,
+          hoursLabel: 'Daily 11:00 AM – 11:30 PM', schedule: { default: [['11:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r7', name: 'Mirosa Cafe & Kitchen', area: 'Himayatnagar',
+          cuisines: ['Pizza', 'Continental', 'Cafe'], pureVeg: false, distanceKm: 1.1, costForTwo: 1300, rating: 4.5, maxGroupSize: 14,
+          hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r8', name: 'Ishtaa - Vegetarian Cuisine', area: 'Basheer Bagh',
+          cuisines: ['South Indian', 'North Indian'], pureVeg: true, distanceKm: 0.8, costForTwo: 1100, rating: 4.6, maxGroupSize: 16,
+          hoursLabel: 'Daily 7:00 AM – 3:30 PM & 6:00 PM – 10:30 PM', schedule: { default: [['07:00', '15:30'], ['18:00', '22:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r9', name: 'Qaffeine - Bistro & Coffee', area: 'Banjara Hills',
+          cuisines: ['Continental', 'Cafe'], pureVeg: false, distanceKm: 3.8, costForTwo: 800, rating: 4.8, maxGroupSize: 10,
+          hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r10', name: 'Seventh Heaven Rooftop Bar', area: 'Punjagutta',
+          cuisines: ['North Indian', 'South Indian'], pureVeg: false, distanceKm: 3.5, costForTwo: 1900, rating: 4.5, maxGroupSize: 18,
+          hoursLabel: 'Sun–Thu 11:30 AM – 12 AM · Fri–Sat 11:30 AM – 1 AM',
+          schedule: { default: [['11:30', '00:00']], Fri: [['11:30', '01:00']], Sat: [['11:30', '01:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r11', name: 'La Vie En Rose Cafe & Bistro', area: 'Gachibowli',
+          cuisines: ['Cafe', 'Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 0.7, costForTwo: 800, rating: 4.6, maxGroupSize: 12,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r12', name: 'Heart Cup Coffee', area: 'Gachibowli',
+          cuisines: ['Cafe', 'Continental', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 1.0, costForTwo: 1600, rating: 4.2, maxGroupSize: 16,
+          hoursLabel: 'Daily 12:00 PM – 1:00 AM', schedule: { default: [['12:00', '01:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r13', name: 'Taamara Restaurant', area: 'Gachibowli',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 2.2, costForTwo: 1000, rating: 4.5, maxGroupSize: 12,
+          hoursLabel: 'Daily 12:30 PM – 3:30 PM & 7:30 PM – 10:45 PM', schedule: { default: [['12:30', '15:30'], ['19:30', '22:45']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r14', name: 'Murugan Kitchen', area: 'Gachibowli',
+          cuisines: ['South Indian'], pureVeg: false, distanceKm: 2.5, costForTwo: 1200, rating: 4.3, maxGroupSize: 10,
+          hoursLabel: 'Daily 12:00 PM – 4:00 PM & 7:00 PM – 11:00 PM', schedule: { default: [['12:00', '16:00'], ['19:00', '23:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r15', name: 'Lava Stone Fire World', area: 'Gachibowli',
+          cuisines: ['North Indian'], pureVeg: false, distanceKm: 2.2, costForTwo: 2600, rating: 4.6, maxGroupSize: 18,
+          hoursLabel: 'Daily 12:00 PM – 4:30 PM & 6:30 PM – 11:30 PM', schedule: { default: [['12:00', '16:30'], ['18:30', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r16', name: 'Hotel Shadab (Gachibowli)', area: 'Gachibowli',
+          cuisines: ['North Indian', 'Biryani'], pureVeg: false, distanceKm: 2.0, costForTwo: 1000, rating: 4.1, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r17', name: 'AnTeRa Kitchen and Bar', area: 'Gachibowli',
+          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 2.0, costForTwo: 1700, rating: 4.4, maxGroupSize: 16,
+          hoursLabel: 'Sun–Thu 12 PM – 12 AM · Fri–Sat 12 PM – 1 AM',
+          schedule: { default: [['12:00', '00:00']], Fri: [['12:00', '01:00']], Sat: [['12:00', '01:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r18', name: 'The Glass Onion', area: 'Gachibowli',
+          cuisines: ['Pizza', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 1.0, costForTwo: 2100, rating: 4.2, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r19', name: 'Moai Kitchen', area: 'Financial District',
+          cuisines: ['Continental', 'North Indian'], pureVeg: false, distanceKm: 3.5, costForTwo: 3700, rating: 4.7, maxGroupSize: 16,
+          hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r20', name: 'Radio Bar', area: 'HITEC City',
+          cuisines: ['North Indian', 'Continental'], pureVeg: false, distanceKm: 3.8, costForTwo: 2500, rating: 4.5, maxGroupSize: 18,
+          hoursLabel: 'Mon–Fri 12 PM – 12:30 AM · Sat–Sun 12 PM – 1 AM',
+          schedule: { default: [['12:00', '00:30']], Sat: [['12:00', '01:00']], Sun: [['12:00', '01:00']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r21', name: 'Kyma', area: 'HITEC City',
+          cuisines: ['Middle Eastern', 'Asian'], pureVeg: false, distanceKm: 3.4, costForTwo: 2300, rating: 4.2, maxGroupSize: 14,
+          hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] }, source: 'curated', custom: false
+        },
+        {
+          id: 'r22', name: 'Telusa Telugu Kitchen and Bar', area: 'Kokapet',
+          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.5, costForTwo: 1800, rating: 4.6, maxGroupSize: 16,
+          hoursLabel: 'Mon–Thu 12 PM – 11 PM · Fri–Sun 12 PM – 11:30 PM',
+          schedule: { default: [['12:00', '23:00']], Fri: [['12:00', '23:30']], Sat: [['12:00', '23:30']], Sun: [['12:00', '23:30']] }, source: 'curated', custom: false
+        }
+      ];
+      const DEFAULT_FRIENDS = [
+        { id: 'f1', name: 'You', diet: 'Any', cuisines: ['Biryani', 'Asian'] },
+        { id: 'f2', name: 'Friend 2', diet: 'Any', cuisines: ['South Indian', 'Cafe'] },
+        { id: 'f3', name: 'Friend 3', diet: 'Any', cuisines: ['North Indian', 'Continental'] }
+      ];
+      const STORAGE_KEY = 'tablepick_state_v2';
+      const PAGE_SIZE = 24;
+      function getDefaultState() {
+        return {
+          homeArea: 'Jubilee Hills',
+          partySize: 4,
+          maxBudgetPerPerson: 1200,
+          day: 'Sat',
+          time: '20:00',
+          maxDistanceKm: 5.0,
+          hideClosed: false,
+          strictFilters: false,
+          searchQuery: '',
+          areaFilter: 'ALL',
+          sourceFilter: 'all',
+          sortBy: 'score',
+          friends: JSON.parse(JSON.stringify(DEFAULT_FRIENDS)),
+          customRestaurants: [],
+          votes: {},
+          vetoes: {},
+          hostedBaseUrl: '',
+          accessLock: { enabled: false, passHash: '', allowed: [] }
+        };
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(getDefaultState(), parsed);
+        } catch (e) {
+          return getDefaultState();
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+      let state = loadState();
+      let liveRestaurants = [];
+      let visibleLimit = PAGE_SIZE;
+      let isFetchingLive = false;
+      let toastTimer = null;
+      // Wheel state
+      let wheelCandidates = [];
+      let wheelAngle = 0;
+      let wheelAnimId = null;
+      let isSpinning = false;
+      let lastWheelWinner = null;
+      function getAllRestaurants() {
+        return state.customRestaurants.concat(DEFAULT_RESTAURANTS, liveRestaurants);
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function toMinutes(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return 0;
+        const parts = hhmm.split(':');
+        return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+      }
+      function formatTime12h(hhmm) {
+        if (!hhmm || !hhmm.includes(':')) return '';
+        const parts = hhmm.split(':');
+        let h = parseInt(parts[0], 10) || 0;
+        const m = parts[1];
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return h + ':' + m + ' ' + ampm;
+      }
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+      }
+      function parseOsmCuisines(rawCuisine, amenity) {
+        const found = [];
+        const text = (rawCuisine || '').toLowerCase();
+        if (text.includes('south_indian') || text.includes('andhra') || text.includes('telugu') || text.includes('dosa') || text.includes('idli')) found.push('South Indian');
+        if (text.includes('north_indian') || text.includes('punjabi') || text.includes('mughlai') || text.includes('indian') || text.includes('kebab')) found.push('North Indian');
+        if (text.includes('biryani') || text.includes('hyderabadi')) found.push('Biryani');
+        if (text.includes('chinese') || text.includes('asian') || text.includes('thai') || text.includes('japanese') || text.includes('korean') || text.includes('noodle') || text.includes('sushi')) found.push('Asian');
+        if (text.includes('continental') || text.includes('american') || text.includes('burger') || text.includes('steak') || text.includes('european')) found.push('Continental');
+        if (text.includes('cafe') || text.includes('coffee') || text.includes('bakery') || text.includes('tea') || amenity === 'cafe') found.push('Cafe');
+        if (text.includes('pizza') || text.includes('italian') || text.includes('pasta')) found.push('Pizza');
+        if (text.includes('arab') || text.includes('mandi') || text.includes('lebanese') || text.includes('middle_eastern') || text.includes('shawarma') || text.includes('turkish')) found.push('Middle Eastern');
+        if (found.length === 0) {
+          if (amenity === 'fast_food') found.push('Continental');
+          else found.push('North Indian');
+        }
+        return Array.from(new Set(found));
+      }
+      function parseOsmHours(oh) {
+        if (!oh) return { schedule: null, label: 'Hours not listed on OSM' };
+        if (oh.trim() === '24/7') return { schedule: { default: [['00:00', '23:59']] }, label: 'Open 24/7' };
+        const match = oh.match(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/);
+        if (match) {
+          const open = match[1].padStart(5, '0');
+          const close = match[2].padStart(5, '0');
+          return { schedule: { default: [[open, close]] }, label: oh };
+        }
+        return { schedule: null, label: oh };
+      }
+      async function fetchLiveHyderabadRestaurants() {
+        if (isFetchingLive) return;
+        isFetchingLive = true;
+        const btn = document.getElementById('fetchLiveBtn');
+        const icon = document.getElementById('fetchLiveIcon');
+        const text = document.getElementById('fetchLiveText');
+        const note = document.getElementById('liveFetchNote');
+        btn.disabled = true;
+        icon.classList.add('spin-anim');
+        text.textContent = 'Searching Hyderabad...';
+        note.textContent = 'Locating ' + state.homeArea + ' and querying OpenStreetMap restaurants...';
+        try {
+          // 1. Geocode the user's Hyderabad home area via Nominatim (fallback to verified Hyderabad center 17.3850, 78.4867)
+          let centerLat = 17.3850;
+          let centerLon = 78.4867;
+          const areaQuery = (state.homeArea || 'Hyderabad').trim();
+          try {
+            const geoCtrl = new AbortController();
+            const geoTimer = setTimeout(function () { geoCtrl.abort(); }, 7000);
+            const geoUrl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
+              encodeURIComponent(areaQuery + ', Hyderabad, Telangana, India');
+            const geoRes = await fetch(geoUrl, { signal: geoCtrl.signal });
+            clearTimeout(geoTimer);
+            if (geoRes.ok) {
+              const geoData = await geoRes.json();
+              if (Array.isArray(geoData) && geoData.length > 0) {
+                centerLat = parseFloat(geoData[0].lat);
+                centerLon = parseFloat(geoData[0].lon);
+              }
+            }
+          } catch (geoErr) {
+            // Fall back to Hyderabad center
+          }
+          // 2. Query Overpass API for restaurants, cafes, fast food around home area
+          const radiusMeters = Math.min(12000, Math.max(2500, Math.round(state.maxDistanceKm * 1000)));
+          const overpassQuery =
+            '[out:json][timeout:18];(' +
+            'node["amenity"~"restaurant|cafe|fast_food"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
+            'way["amenity"~"restaurant|cafe|fast_food"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
+            ');out center 250;';
+          const endpoints = [
+            'https://overpass-api.de/api/interpreter',
+            'https://overpass.kumi.systems/api/interpreter'
+          ];
+          let data = null;
+          for (let i = 0; i < endpoints.length; i++) {
+            try {
+              const ctrl = new AbortController();
+              const timer = setTimeout(function () { ctrl.abort(); }, 15000);
+              const res = await fetch(endpoints[i], {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'data=' + encodeURIComponent(overpassQuery),
+                signal: ctrl.signal
+              });
+              clearTimeout(timer);
+              if (res.ok) {
+                data = await res.json();
+                if (data && Array.isArray(data.elements)) break;
+              }
+            } catch (epErr) {
+              // Try next endpoint
+            }
+          }
+          if (!data || !Array.isArray(data.elements) || data.elements.length === 0) {
+            throw new Error('No live spots returned');
+          }
+          const existingNames = new Set(
+            DEFAULT_RESTAURANTS.concat(state.customRestaurants).map(function (r) {
+              return r.name.toLowerCase();
+            })
+          );
+          const seen = new Set();
+          const mapped = [];
+          data.elements.forEach(function (el) {
+            const tags = el.tags || {};
+            const name = (tags.name || '').trim();
+            if (!name) return;
+            const key = name.toLowerCase();
+            if (existingNames.has(key) || seen.has(key)) return;
+            seen.add(key);
+            const lat = el.lat || (el.center && el.center.lat);
+            const lon = el.lon || (el.center && el.center.lon);
+            if (!lat || !lon) return;
+            const dist = haversineKm(centerLat, centerLon, lat, lon);
+            const area = tags['addr:suburb'] || tags['addr:neighbourhood'] || tags['addr:street'] || areaQuery;
+            const parsedHours = parseOsmHours(tags.opening_hours);
+            const isPureVeg = tags['diet:vegetarian'] === 'only' ||
+              tags['diet:vegan'] === 'only' ||
+              name.toLowerCase().includes('pure veg') ||
+              name.toLowerCase().includes('udupi') ||
+              name.toLowerCase().includes('tiffin');
+            const cap = parseInt(tags.capacity, 10);
+            mapped.push({
+              id: 'osm_' + el.id,
+              name: name,
+              area: area,
+              cuisines: parseOsmCuisines(tags.cuisine, tags.amenity),
+              pureVeg: isPureVeg,
+              distanceKm: dist,
+              costForTwo: null,
+              rating: null,
+              maxGroupSize: !isNaN(cap) && cap >= 2 ? cap : 10,
+              hoursLabel: parsedHours.label,
+              schedule: parsedHours.schedule,
+              source: 'live',
+              custom: false
+            });
+          });
+          liveRestaurants = mapped;
+          visibleLimit = PAGE_SIZE;
+          note.textContent = 'Loaded ' + mapped.length + ' live restaurants within ' + (radiusMeters / 1000).toFixed(1) + ' km of ' + areaQuery + ' via OpenStreetMap.';
+          showToast('Loaded ' + mapped.length + ' live spots near ' + areaQuery + '!');
+        } catch (err) {
+          note.textContent = 'Live OpenStreetMap server is busy or unreachable right now. Showing ' + DEFAULT_RESTAURANTS.length + ' verified Hyderabad spots — you can retry anytime or add your own.';
+          showToast('Live directory unavailable; using built-in Hyderabad spots.');
+        } finally {
+          isFetchingLive = false;
+          btn.disabled = false;
+          icon.classList.remove('spin-anim');
+          text.textContent = liveRestaurants.length > 0 ? 'Refresh Live Hyderabad Spots' : 'Load All Nearby Hyderabad Spots';
+          renderAll();
+        }
+      }
+      function isOpenAt(restaurant, day, timeStr) {
+        if (!restaurant.schedule) return null; // Unknown hours (OSM spot without opening_hours tag)
+        const mins = toMinutes(timeStr);
+        const windows = restaurant.schedule[day] || restaurant.schedule.default || [['11:00', '23:00']];
+        for (let i = 0; i < windows.length; i++) {
+          const start = toMinutes(windows[i][0]);
+          const end = toMinutes(windows[i][1]);
+          if (end > start) {
+            if (mins >= start && mins <= end) return true;
+          } else {
+            if (mins >= start || mins <= end) return true;
+          }
+        }
+        return false;
+      }
+      function scoreRestaurant(r) {
+        const needsPureVeg = state.friends.some(function (f) { return f.diet === 'Pure Veg'; });
+        const activeFriends = state.friends.filter(function (f) { return f.cuisines.length > 0; });
+        // 1. Food & Diet (30 pts)
+        let dietPts = 12;
+        let dietWarning = false;
+        if (needsPureVeg) {
+          if (r.pureVeg) {
+            dietPts = 12;
+          } else if (r.cuisines.includes('Middle Eastern')) {
+            dietPts = 0;
+            dietWarning = true;
+          } else {
+            dietPts = 6;
+          }
+        }
+        let matchedFriendsCount = 0;
+        let cuisinePts = 18;
+        if (activeFriends.length > 0) {
+          activeFriends.forEach(function (f) {
+            const hasMatch = f.cuisines.some(function (c) { return r.cuisines.includes(c); });
+            if (hasMatch) matchedFriendsCount++;
+          });
+          cuisinePts = Math.round((matchedFriendsCount / activeFriends.length) * 18);
+        } else {
+          matchedFriendsCount = state.friends.length;
+        }
+        const foodScore = dietPts + cuisinePts;
+        // 2. Distance (20 pts)
+        let distanceScore = 20;
+        if (r.distanceKm <= state.maxDistanceKm) {
+          distanceScore = 20;
+        } else {
+          const over = r.distanceKm - state.maxDistanceKm;
+          distanceScore = Math.max(0, Math.round(20 * (1 - over / 6)));
+        }
+        // 3. Timing (20 pts)
+        const openNow = isOpenAt(r, state.day, state.time);
+        const timingScore = openNow === true ? 20 : openNow === null ? 12 : 0;
+        // 4. Budget (15 pts)
+        const perPerson = r.costForTwo ? Math.round(r.costForTwo / 2) : null;
+        let budgetScore = 15;
+        let withinBudget = true;
+        if (perPerson !== null && state.maxBudgetPerPerson < 2500) {
+          if (perPerson <= state.maxBudgetPerPerson) {
+            budgetScore = 15;
+          } else {
+            withinBudget = false;
+            const overBudget = perPerson - state.maxBudgetPerPerson;
+            budgetScore = Math.max(0, Math.round(15 * (1 - overBudget / 800)));
+          }
+        } else if (perPerson === null) {
+          budgetScore = 10;
+        }
+        // 5. Group Size (15 pts)
+        let groupScore = 15;
+        let groupFitLabel = 'Fits ' + state.partySize;
+        if (state.partySize > r.maxGroupSize + 2) {
+          groupScore = 0;
+          groupFitLabel = 'Tight for ' + state.partySize + ' (max ~' + r.maxGroupSize + ')';
+        } else if (state.partySize > r.maxGroupSize) {
+          groupScore = 6;
+          groupFitLabel = 'Call ahead for ' + state.partySize;
+        }
+        const votes = state.votes[r.id] || 0;
+        const vetoed = Boolean(state.vetoes[r.id]);
+        const rawScore = Math.min(100, foodScore + distanceScore + timingScore + budgetScore + groupScore + votes * 3);
+        return {
+          restaurant: r,
+          score: rawScore,
+          foodScore: foodScore,
+          distanceScore: distanceScore,
+          timingScore: timingScore,
+          budgetScore: budgetScore,
+          groupScore: groupScore,
+          openNow: openNow,
+          withinBudget: withinBudget,
+          dietWarning: dietWarning,
+          matchedFriendsCount: matchedFriendsCount,
+          activeFriendsCount: activeFriends.length || state.friends.length,
+          groupFitLabel: groupFitLabel,
+          perPerson: perPerson,
+          votes: votes,
+          vetoed: vetoed
+        };
+      }
+      function getRankedResults() {
+        const all = getAllRestaurants();
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        let scored = all.map(scoreRestaurant);
+        if (state.sourceFilter === 'curated') {
+          scored = scored.filter(function (i) { return i.restaurant.source === 'curated' || i.restaurant.custom; });
+        } else if (state.sourceFilter === 'live') {
+          scored = scored.filter(function (i) { return i.restaurant.source === 'live'; });
+        }
+        if (state.areaFilter && state.areaFilter !== 'ALL') {
+          scored = scored.filter(function (i) { return i.restaurant.area === state.areaFilter; });
+        }
+        if (q) {
+          scored = scored.filter(function (i) {
+            const r = i.restaurant;
+            return r.name.toLowerCase().includes(q) ||
+              r.area.toLowerCase().includes(q) ||
+              r.cuisines.some(function (c) { return c.toLowerCase().includes(q); });
+          });
+        }
+        if (state.hideClosed) {
+          scored = scored.filter(function (i) { return i.openNow === true; });
+        }
+        if (state.strictFilters) {
+          scored = scored.filter(function (i) {
+            const distOk = i.restaurant.distanceKm <= state.maxDistanceKm;
+            const budgetOk = i.withinBudget;
+            return distOk && budgetOk;
+          });
+        }
+        scored.sort(function (a, b) {
+          if (a.vetoed !== b.vetoed) return a.vetoed ? 1 : -1;
+          if (state.sortBy === 'distance') {
+            return a.restaurant.distanceKm - b.restaurant.distanceKm;
+          }
+          if (state.sortBy === 'price') {
+            const pa = a.perPerson === null ? 99999 : a.perPerson;
+            const pb = b.perPerson === null ? 99999 : b.perPerson;
+            return pa - pb;
+          }
+          if (state.sortBy === 'rating') {
+            return (b.restaurant.rating || 0) - (a.restaurant.rating || 0);
+          }
+          if (b.score !== a.score) return b.score - a.score;
+          return a.restaurant.distanceKm - b.restaurant.distanceKm;
+        });
+        return scored;
+      }
+      // Multi-User Session Encoding & Merging
+      function simpleHash(str) {
+        let h = 2166136261;
+        const clean = String(str || '').trim().toLowerCase();
+        for (let i = 0; i < clean.length; i++) {
+          h ^= clean.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+      function getDirectShareUrl(code) {
+        const customBase = (state.hostedBaseUrl || '').trim().replace(/#.*$/, '');
+        if (customBase && /^https?:\/\//i.test(customBase)) {
+          return customBase + '#session=' + encodeURIComponent(code);
+        }
+        try {
+          if (window.location && /^https?:$/i.test(window.location.protocol) && window.location.hostname && !window.location.hostname.includes('googleusercontent')) {
+            return window.location.origin + window.location.pathname + '#session=' + encodeURIComponent(code);
+          }
+        } catch (e) {}
+        return '';
+      }
+      function encodeSessionCode() {
+        const payload = {
+          h: state.homeArea,
+          p: state.partySize,
+          b: state.maxBudgetPerPerson,
+          d: state.day,
+          t: state.time,
+          m: state.maxDistanceKm,
+          f: state.friends,
+          v: state.votes,
+          x: state.vetoes,
+          c: state.customRestaurants,
+          lk: state.accessLock && state.accessLock.enabled ? state.accessLock : null
+        };
+        const json = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(json);
+        let binary = '';
+        bytes.forEach(function (b) { binary += String.fromCharCode(b); });
+        return 'TP1:' + btoa(binary);
+      }
+      function decodeSessionCode(raw) {
+        if (!raw) return null;
+        let trimmed = raw.trim();
+        const hashIdx = trimmed.indexOf('TP1:');
+        if (hashIdx >= 0) {
+          trimmed = trimmed.slice(hashIdx + 4).split(/\s/)[0];
+        } else {
+          return null;
+        }
+        try {
+          const binary = atob(trimmed);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          const json = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(json);
+          if (!parsed || !Array.isArray(parsed.f)) return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+      function applySharedSession(parsed, mode) {
+        if (mode === 'replace') {
+          state.homeArea = parsed.h || state.homeArea;
+          state.partySize = parsed.p || state.partySize;
+          state.maxBudgetPerPerson = parsed.b || state.maxBudgetPerPerson;
+          state.day = parsed.d || state.day;
+          state.time = parsed.t || state.time;
+          state.maxDistanceKm = parsed.m || state.maxDistanceKm;
+          state.friends = parsed.f;
+          state.votes = parsed.v || {};
+          state.vetoes = parsed.x || {};
+          state.customRestaurants = Array.isArray(parsed.c) ? parsed.c : [];
+          if (parsed.lk && parsed.lk.enabled && parsed.lk.passHash) {
+            state.accessLock = parsed.lk;
+          }
+          showToast('Loaded shared group session!');
+        } else {
+          // Merge mode: combine friends, custom spots, votes & vetoes
+          const existingFriendNames = new Set(state.friends.map(function (f) { return f.name.toLowerCase().trim(); }));
+          let addedFriends = 0;
+          parsed.f.forEach(function (nf) {
+            if (!existingFriendNames.has((nf.name || '').toLowerCase().trim())) {
+              state.friends.push({
+                id: 'f_m_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: nf.name,
+                diet: nf.diet || 'Any',
+                cuisines: Array.isArray(nf.cuisines) ? nf.cuisines : []
+              });
+              addedFriends++;
+            }
+          });
+          if (state.friends.length > state.partySize) {
+            state.partySize = Math.min(20, state.friends.length);
+          }
+          if (Array.isArray(parsed.c)) {
+            const existingIds = new Set(state.customRestaurants.map(function (r) { return r.id; }));
+            parsed.c.forEach(function (cr) {
+              if (!existingIds.has(cr.id)) state.customRestaurants.push(cr);
+            });
+          }
+          Object.keys(parsed.v || {}).forEach(function (id) {
+            state.votes[id] = (state.votes[id] || 0) + (parsed.v[id] || 0);
+          });
+          Object.keys(parsed.x || {}).forEach(function (id) {
+            if (parsed.x[id]) state.vetoes[id] = true;
+          });
+          showToast('Merged picks! Added ' + addedFriends + ' new friend(s) & combined votes.');
+        }
+        renderAll();
+      }
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex', 'toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex', 'toast-enter');
+        }, 2800);
+      }
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Could not copy automatically.');
+        }
+      }
+      function copyInviteText(item) {
+        const r = item.restaurant;
+        const costLine = item.perPerson ? '~₹' + item.perPerson + '/person (₹' + r.costForTwo + ' for two)' : 'Check menu for pricing';
+        const text = [
+          '🍽️ Restaurant Plan: ' + r.name + ' (' + r.area + ')',
+          '📅 When: ' + state.day + ' at ' + formatTime12h(state.time),
+          '👥 Group: ' + state.partySize + ' people',
+          '📍 Distance: ' + r.distanceKm + ' km from ' + state.homeArea,
+          '💰 Budget: ' + costLine,
+          '⭐ Match Score: ' + item.score + '% — ' + r.cuisines.join(', ')
+        ].join('\n');
+        copyText(text, 'Invite copied for ' + r.name + '!');
+      }
+      function updateAreaDropdown() {
+        const select = document.getElementById('areaFilterSelect');
+        const current = state.areaFilter;
+        const areas = Array.from(new Set(getAllRestaurants().map(function (r) { return r.area; }))).sort();
+        select.innerHTML = '<option value="ALL">All Areas (' + areas.length + ')</option>' +
+          areas.map(function (a) {
+            return '<option value="' + escapeHtml(a) + '"' + (a === current ? ' selected' : '') + '>' + escapeHtml(a) + '</option>';
+          }).join('');
+      }
+      function renderFriends() {
+        const container = document.getElementById('friendsContainer');
+        container.innerHTML = state.friends.map(function (friend, idx) {
+          const isVeg = friend.diet === 'Pure Veg';
+          const cuisineChips = ALL_CUISINES.map(function (c) {
+            const active = friend.cuisines.includes(c);
+            return '<button type="button" data-action="toggle-cuisine" data-friend-id="' + friend.id + '" data-cuisine="' + escapeHtml(c) + '" class="px-2 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ' +
+              (active
+                ? 'bg-orange-600 text-white border-orange-600 shadow-xs'
+                : 'bg-white text-stone-600 border-stone-200 hover:border-orange-300 hover:text-orange-700') +
+              '">' + escapeHtml(c) + '</button>';
+          }).join('');
+          return (
+            '<div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2 min-w-0 flex-1">' +
+                  '<span class="w-6 h-6 rounded-full bg-orange-100 text-orange-700 text-xs font-bold flex items-center justify-center shrink-0">' + (idx + 1) + '</span>' +
+                  '<input type="text" data-action="rename-friend" data-friend-id="' + friend.id + '" value="' + escapeHtml(friend.name) + '" aria-label="Friend name" class="w-full bg-transparent text-sm font-semibold text-stone-800 border-b border-transparent focus:border-orange-400 focus:outline-none py-0.5 truncate" />' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" data-action="toggle-diet" data-friend-id="' + friend.id + '" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ' +
+                    (isVeg
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-stone-600 border-stone-200 hover:border-emerald-400') +
+                    '">' + (isVeg ? 'Pure Veg' : 'Any Diet') + '</button>' +
+                  (state.friends.length > 1
+                    ? '<button type="button" data-action="remove-friend" data-friend-id="' + friend.id + '" title="Remove friend" class="w-6 h-6 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-1.5">' + cuisineChips + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+      function renderTopPick(ranked) {
+        const banner = document.getElementById('topPickBanner');
+        const winner = ranked.find(function (item) { return !item.vetoed; });
+        if (!winner) {
+          banner.innerHTML =
+            '<div class="text-center py-4 space-y-2">' +
+              '<p class="text-sm font-semibold text-amber-300">No matching spots for these filters</p>' +
+              '<p class="text-xs text-stone-300">Try widening your budget, distance, or search query, or unchecking strict filters.</p>' +
+            '</div>';
+          return;
+        }
+        const r = winner.restaurant;
+        const openBadge = winner.openNow === true
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300">Open at ' + formatTime12h(state.time) + '</span>'
+          : winner.openNow === false
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300">Closed at ' + formatTime12h(state.time) + '</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-600 text-stone-200">Check Hours</span>';
+        banner.innerHTML =
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+            '<div class="space-y-2 min-w-0">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">' +
+                  '<i data-lucide="sparkles" class="w-3 h-3"></i> Top Group Pick' +
+                '</span>' +
+                openBadge +
+                (r.pureVeg ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600 text-white">Pure Veg</span>' : '') +
+              '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate">' + escapeHtml(r.name) + '</h2>' +
+              '<p class="text-xs sm:text-sm text-stone-300 flex flex-wrap items-center gap-x-3 gap-y-1">' +
+                '<span>' + escapeHtml(r.area) + ' · ' + r.distanceKm + ' km</span>' +
+                '<span>·</span>' +
+                '<span>' + (winner.perPerson ? '~₹' + winner.perPerson + '/person' : 'Price N/A') + '</span>' +
+                '<span>·</span>' +
+                '<span>' + escapeHtml(r.cuisines.join(', ')) + '</span>' +
+              '</p>' +
+            '</div>' +
+            '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0">' +
+              '<div class="text-left sm:text-right">' +
+                '<div class="text-3xl font-black text-amber-400 leading-none">' + winner.score + '%</div>' +
+                '<div class="text-[11px] text-stone-400 font-medium mt-0.5">Group Match</div>' +
+              '</div>' +
+              '<button id="copyTopInviteBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-stone-900 hover:bg-stone-100 shadow-sm transition-colors cursor-pointer">' +
+                '<i data-lucide="share-2" class="w-3.5 h-3.5"></i>' +
+                'Copy Invite' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        const copyBtn = document.getElementById('copyTopInviteBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            copyInviteText(winner);
+          });
+        }
+      }
+      function renderRestaurants(ranked) {
+        const listEl = document.getElementById('restaurantList');
+        const countBadge = document.getElementById('resultsCountBadge');
+        const vegPill = document.getElementById('vegStatusPill');
+        const cravingsPill = document.getElementById('cravingsSummaryPill');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const needsPureVeg = state.friends.some(function (f) { return f.diet === 'Pure Veg'; });
+        vegPill.classList.toggle('hidden', !needsPureVeg);
+        const allWanted = [];
+        state.friends.forEach(function (f) {
+          f.cuisines.forEach(function (c) {
+            if (!allWanted.includes(c)) allWanted.push(c);
+          });
+        });
+        cravingsPill.textContent = allWanted.length > 0
+          ? 'Craving: ' + allWanted.slice(0, 3).join(', ') + (allWanted.length > 3 ? ' +' + (allWanted.length - 3) : '')
+          : 'All cuisines';
+        countBadge.textContent = ranked.length + (ranked.length === 1 ? ' spot matched' : ' spots matched');
+        if (ranked.length === 0) {
+          listEl.innerHTML =
+            '<div class="bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-2">' +
+              '<p class="text-sm font-semibold text-stone-800">No restaurants match your current filters</p>' +
+              '<p class="text-xs text-stone-500">Try clearing the search box, raising your budget/distance slider, or loading live spots for another Hyderabad area.</p>' +
+            '</div>';
+          loadMoreWrap.classList.add('hidden');
+          return;
+        }
+        const slice = ranked.slice(0, visibleLimit);
+        listEl.innerHTML = slice.map(function (item, idx) {
+          const r = item.restaurant;
+          const scoreColor = item.score >= 80
+            ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+            : item.score >= 55
+              ? 'text-amber-700 bg-amber-50 border-amber-200'
+              : 'text-stone-600 bg-stone-100 border-stone-200';
+          const barColor = item.score >= 80 ? 'bg-emerald-500' : item.score >= 55 ? 'bg-amber-500' : 'bg-stone-400';
+          const distWithin = r.distanceKm <= state.maxDistanceKm;
+          const openTag = item.openNow === true
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Open at ' + formatTime12h(state.time) + '</span>'
+            : item.openNow === false
+              ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Closed at ' + formatTime12h(state.time) + '</span>'
+              : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-600"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Hours not listed</span>';
+          return (
+            '<article class="card-hover bg-white rounded-2xl border ' +
+              (item.vetoed ? 'border-stone-200 opacity-55 bg-stone-50' : idx === 0 ? 'border-orange-300 ring-1 ring-orange-100' : 'border-stone-200') +
+              ' p-4 sm:p-5 space-y-3">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="min-w-0 space-y-1.5">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="text-xs font-bold text-stone-400">#' + (idx + 1) + '</span>' +
+                    '<h3 class="text-base sm:text-lg font-bold text-stone-900 truncate">' + escapeHtml(r.name) + '</h3>' +
+                    (r.source === 'live' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Live OSM</span>' : '') +
+                    (r.pureVeg ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
+                    (item.dietWarning ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-100 text-red-700">Non-Veg Heavy</span>' : '') +
+                    (item.vetoed ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-stone-200 text-stone-700">Vetoed</span>' : '') +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">' +
+                    '<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-stone-400"></i>' + escapeHtml(r.area) + ' · <strong class="' + (distWithin ? 'text-stone-800' : 'text-red-600') + '">' + r.distanceKm + ' km</strong></span>' +
+                    (r.rating ? '<span class="inline-flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>' + r.rating.toFixed(1) + '</span>' : '') +
+                    (item.perPerson
+                      ? '<span class="inline-flex items-center gap-1"><i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-stone-400"></i><strong class="' + (item.withinBudget ? 'text-stone-800' : 'text-red-600') + '">~₹' + item.perPerson + '/person</strong> (₹' + r.costForTwo + ' for two)</span>'
+                      : '<span class="inline-flex items-center gap-1 text-stone-400"><i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>Price not listed</span>') +
+                  '</div>' +
+                '</div>' +
+                '<div class="shrink-0 flex flex-col items-end gap-1">' +
+                  '<div class="px-2.5 py-1 rounded-xl border text-sm font-extrabold ' + scoreColor + '">' + item.score + '%</div>' +
+                  '<div class="w-16 h-1.5 rounded-full bg-stone-100 overflow-hidden">' +
+                    '<div class="score-bar-fill h-full rounded-full ' + barColor + '" style="width:' + item.score + '%"></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                openTag +
+                '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium ' +
+                  (item.groupScore === 15 ? 'bg-stone-100 text-stone-700' : item.groupScore > 0 ? 'bg-amber-50 text-amber-800' : 'bg-red-50 text-red-700') + '">' +
+                  '<i data-lucide="users" class="w-3.5 h-3.5"></i>' + escapeHtml(item.groupFitLabel) +
+                '</span>' +
+                r.cuisines.map(function (c) {
+                  return '<span class="px-2 py-1 rounded-lg text-xs font-medium bg-orange-50 text-orange-800">' + escapeHtml(c) + '</span>';
+                }).join('') +
+              '</div>' +
+              '<div class="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5">' +
+                '<div class="text-[11px] text-stone-500 flex flex-wrap items-center gap-x-3 gap-y-1">' +
+                  '<span>Food: <strong class="text-stone-700">' + item.foodScore + '/30</strong></span>' +
+                  '<span>Dist: <strong class="text-stone-700">' + item.distanceScore + '/20</strong></span>' +
+                  '<span>Budget: <strong class="text-stone-700">' + item.budgetScore + '/15</strong></span>' +
+                  '<span>Hours: <strong class="text-stone-700">' + escapeHtml(r.hoursLabel) + '</strong></span>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" data-action="upvote" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
+                    (item.votes > 0 ? 'bg-orange-50 border-orange-300 text-orange-700' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50') + '">' +
+                    '<i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>' +
+                    '<span>Vote' + (item.votes > 0 ? ' (' + item.votes + ')' : '') + '</span>' +
+                  '</button>' +
+                  '<button type="button" data-action="veto" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
+                    (item.vetoed ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200') + '">' +
+                    '<i data-lucide="ban" class="w-3.5 h-3.5"></i>' +
+                    '<span>' + (item.vetoed ? 'Un-veto' : 'Veto') + '</span>' +
+                  '</button>' +
+                  (r.custom
+                    ? '<button type="button" data-action="delete-spot" data-id="' + r.id + '" title="Delete custom spot" class="p-1.5 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+        if (ranked.length > visibleLimit) {
+          loadMoreWrap.classList.remove('hidden');
+          loadMoreBtn.textContent = 'Show More (' + (ranked.length - visibleLimit) + ' remaining)';
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+      function syncControls() {
+        document.getElementById('homeAreaInput').value = state.homeArea;
+        document.getElementById('partySizeDisplay').textContent = state.partySize;
+        document.getElementById('budgetSlider').value = state.maxBudgetPerPerson;
+        document.getElementById('budgetLabel').textContent = state.maxBudgetPerPerson >= 2500 ? 'Any' : '₹' + state.maxBudgetPerPerson.toLocaleString('en-IN');
+        document.getElementById('daySelect').value = state.day;
+        document.getElementById('timeInput').value = state.time;
+        document.getElementById('distanceSlider').value = state.maxDistanceKm;
+        document.getElementById('distanceLabel').textContent = Number(state.maxDistanceKm).toFixed(1) + ' km';
+        document.getElementById('hideClosedCheckbox').checked = state.hideClosed;
+        document.getElementById('strictFiltersCheckbox').checked = state.strictFilters;
+        document.getElementById('searchInput').value = state.searchQuery;
+        document.getElementById('sortSelect').value = state.sortBy;
+        document.getElementById('liveCriteriaTag').textContent =
+          state.partySize + (state.partySize === 1 ? ' person' : ' people') + ' · ' + state.day + ' ' + formatTime12h(state.time);
+        const totalLoaded = getAllRestaurants().length;
+        const dirBadge = document.getElementById('directoryStatusBadge');
+        dirBadge.textContent = liveRestaurants.length > 0
+          ? totalLoaded + ' spots (' + liveRestaurants.length + ' live)'
+          : totalLoaded + ' curated';
+        document.querySelectorAll('.meal-preset-btn').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-time') === state.time;
+          btn.className = 'meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ' +
+            (isActive
+              ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold'
+              : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50');
+        });
+        document.querySelectorAll('.budget-preset-btn').forEach(function (btn) {
+          const val = parseInt(btn.getAttribute('data-budget'), 10);
+          const isActive = val === state.maxBudgetPerPerson;
+          btn.className = 'budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ' +
+            (isActive
+              ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold'
+              : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300');
+        });
+        document.querySelectorAll('.source-pill').forEach(function (btn) {
+          const active = btn.getAttribute('data-source') === state.sourceFilter;
+          btn.className = 'source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ' +
+            (active ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200');
+        });
+      }
+      function renderAll() {
+        syncControls();
+        updateAreaDropdown();
+        renderFriends();
+        const ranked = getRankedResults();
+        renderTopPick(ranked);
+        renderRestaurants(ranked);
+        saveState();
+        if (window.lucide && window.lucide.createIcons) {
+          window.lucide.createIcons();
+        }
+      }
+      // Spin Wheel Drawing & Animation
+      const WHEEL_COLORS = ['#ea580c', '#0d9488', '#d97706', '#4f46e5', '#e11d48', '#059669'];
+      function drawWheel() {
+        const canvas = document.getElementById('wheelCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = Math.min(cx, cy) - 6;
+        ctx.clearRect(0, 0, w, h);
+        if (wheelCandidates.length === 0) {
+          ctx.fillStyle = '#e7e5e4';
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#57534e';
+          ctx.font = 'bold 14px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('No spots to spin', cx, cy);
+          return;
+        }
+        const sliceAngle = (Math.PI * 2) / wheelCandidates.length;
+        wheelCandidates.forEach(function (item, i) {
+          const start = wheelAngle + i * sliceAngle - Math.PI / 2;
+          const end = start + sliceAngle;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, start, end);
+          ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(start + sliceAngle / 2);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 12px Inter, sans-serif';
+          const label = item.restaurant.name.length > 16
+            ? item.restaurant.name.slice(0, 15) + '…'
+            : item.restaurant.name;
+          ctx.fillText(label, radius - 14, 4);
+          ctx.restore();
+        });
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.fillStyle = '#1c1917';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      function openWheelModal() {
+        const ranked = getRankedResults().filter(function (item) { return !item.vetoed; });
+        const openOnes = ranked.filter(function (item) { return item.openNow !== false; });
+        wheelCandidates = (openOnes.length >= 2 ? openOnes : ranked).slice(0, 6);
+        const subtitle = document.getElementById('wheelSubtitle');
+        const spinBtn = document.getElementById('spinNowBtn');
+        const resultBox = document.getElementById('wheelResultBox');
+        resultBox.classList.add('hidden');
+        lastWheelWinner = null;
+        if (wheelCandidates.length === 0) {
+          subtitle.textContent = 'No eligible restaurants available. Adjust your filters first.';
+          spinBtn.disabled = true;
+        } else {
+          subtitle.textContent = 'Spinning among your top ' + wheelCandidates.length + ' matching spots.';
+          spinBtn.disabled = false;
+        }
+        const modal = document.getElementById('wheelModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        drawWheel();
+      }
+      function spinWheel() {
+        if (isSpinning || wheelCandidates.length === 0) return;
+        if (wheelAnimId) cancelAnimationFrame(wheelAnimId);
+        isSpinning = true;
+        const spinBtn = document.getElementById('spinNowBtn');
+        spinBtn.disabled = true;
+        spinBtn.textContent = 'Spinning...';
+        document.getElementById('wheelResultBox').classList.add('hidden');
+        const startAngle = wheelAngle;
+        const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
+        const duration = 3200;
+        const startTime = performance.now();
+        function animate(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          wheelAngle = startAngle + extraSpins * eased;
+          drawWheel();
+          if (t < 1) {
+            wheelAnimId = requestAnimationFrame(animate);
+          } else {
+            wheelAnimId = null;
+            isSpinning = false;
+            spinBtn.disabled = false;
+            spinBtn.textContent = 'Spin Again';
+            const sliceAngle = (Math.PI * 2) / wheelCandidates.length;
+            const normalized = ((2 * Math.PI - (wheelAngle % (Math.PI * 2))) + 2 * Math.PI) % (Math.PI * 2);
+            const winnerIdx = Math.floor(normalized / sliceAngle) % wheelCandidates.length;
+            lastWheelWinner = wheelCandidates[winnerIdx];
+            if (lastWheelWinner) {
+              const r = lastWheelWinner.restaurant;
+              document.getElementById('wheelWinnerName').textContent = r.name;
+              document.getElementById('wheelWinnerMeta').textContent =
+                r.area + ' · ' + r.distanceKm + ' km · ' +
+                (lastWheelWinner.perPerson ? '~₹' + lastWheelWinner.perPerson + '/person · ' : '') +
+                lastWheelWinner.score + '% match';
+              document.getElementById('wheelResultBox').classList.remove('hidden');
+              if (typeof window.confetti === 'function') {
+                window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
+              }
+            }
+          }
+        }
+        wheelAnimId = requestAnimationFrame(animate);
+      }
+      // Access Lock helpers
+      function isSessionUnlocked() {
+        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return true;
+        try {
+          return sessionStorage.getItem('tablepick_unlocked_' + state.accessLock.passHash) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+      function markSessionUnlocked() {
+        if (!state.accessLock || !state.accessLock.passHash) return;
+        try {
+          sessionStorage.setItem('tablepick_unlocked_' + state.accessLock.passHash, '1');
+        } catch (e) {}
+      }
+      function showAccessLockIfNeeded(forceShow) {
+        const overlay = document.getElementById('accessLockOverlay');
+        if (!forceShow && isSessionUnlocked()) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          return;
+        }
+        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return;
+        const hasAllowed = Array.isArray(state.accessLock.allowed) && state.accessLock.allowed.length > 0;
+        document.getElementById('unlockIdentityWrap').classList.toggle('hidden', !hasAllowed);
+        document.getElementById('unlockErrorMsg').classList.add('hidden');
+        document.getElementById('unlockPasscodeInput').value = '';
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      }
+      // Share Modal helpers
+      function openShareModal() {
+        document.getElementById('generatedSessionCode').value = encodeSessionCode();
+        document.getElementById('hostedBaseUrlInput').value = state.hostedBaseUrl || (function () {
+          try {
+            if (window.location && /^https?:$/i.test(window.location.protocol) && !window.location.hostname.includes('googleusercontent')) {
+              return window.location.origin + window.location.pathname;
+            }
+          } catch (e) {}
+          return '';
+        })();
+        document.getElementById('lockEnabledCheckbox').checked = Boolean(state.accessLock && state.accessLock.enabled);
+        document.getElementById('lockAllowedListInput').value = (state.accessLock && Array.isArray(state.accessLock.allowed)) ? state.accessLock.allowed.join(', ') : '';
+        document.getElementById('lockConfigError').classList.add('hidden');
+        document.getElementById('importErrorMsg').classList.add('hidden');
+        setShareTab('send');
+        const modal = document.getElementById('shareModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeShareModal() {
+        const modal = document.getElementById('shareModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function setShareTab(tab) {
+        const tabs = {
+          send: [document.getElementById('shareTabSend'), document.getElementById('shareSendPanel')],
+          merge: [document.getElementById('shareTabMerge'), document.getElementById('shareMergePanel')],
+          lock: [document.getElementById('shareTabLock'), document.getElementById('shareLockPanel')]
+        };
+        Object.keys(tabs).forEach(function (k) {
+          const active = k === tab;
+          tabs[k][0].className = active
+            ? 'py-2 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-xs cursor-pointer'
+            : 'py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer';
+          tabs[k][1].classList.toggle('hidden', !active);
+        });
+      }
+      function buildModalCuisineCheckboxes() {
+        const container = document.getElementById('modalCuisineOptions');
+        container.innerHTML = ALL_CUISINES.map(function (c) {
+          return (
+            '<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer hover:border-orange-300">' +
+              '<input type="checkbox" name="modalCuisine" value="' + escapeHtml(c) + '" class="accent-orange-600 rounded" />' +
+              '<span>' + escapeHtml(c) + '</span>' +
+            '</label>'
+          );
+        }).join('');
+      }
+      function closeAddModal() {
+        const modal = document.getElementById('addModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.getElementById('cuisineError').classList.add('hidden');
+      }
+      function closeWheelModal() {
+        if (wheelAnimId) {
+          cancelAnimationFrame(wheelAnimId);
+          wheelAnimId = null;
+        }
+        isSpinning = false;
+        const modal = document.getElementById('wheelModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      // Event Listeners
+      document.getElementById('homeAreaInput').addEventListener('change', function (e) {
+        state.homeArea = e.target.value.trim() || 'Jubilee Hills';
+        saveState();
+      });
+      document.getElementById('fetchLiveBtn').addEventListener('click', function () {
+        state.homeArea = document.getElementById('homeAreaInput').value.trim() || 'Jubilee Hills';
+        saveState();
+        fetchLiveHyderabadRestaurants();
+      });
+      document.getElementById('decPeopleBtn').addEventListener('click', function () {
+        state.partySize = Math.max(1, state.partySize - 1);
+        renderAll();
+      });
+      document.getElementById('incPeopleBtn').addEventListener('click', function () {
+        state.partySize = Math.min(20, state.partySize + 1);
+        renderAll();
+      });
+      document.getElementById('budgetSlider').addEventListener('input', function (e) {
+        state.maxBudgetPerPerson = parseInt(e.target.value, 10);
+        renderAll();
+      });
+      document.getElementById('budgetPresets').addEventListener('click', function (e) {
+        const btn = e.target.closest('.budget-preset-btn');
+        if (!btn) return;
+        state.maxBudgetPerPerson = parseInt(btn.getAttribute('data-budget'), 10);
+        renderAll();
+      });
+      document.getElementById('daySelect').addEventListener('change', function (e) {
+        state.day = e.target.value;
+        renderAll();
+      });
+      document.getElementById('timeInput').addEventListener('input', function (e) {
+        if (e.target.value) {
+          state.time = e.target.value;
+          renderAll();
+        }
+      });
+      document.getElementById('mealPresets').addEventListener('click', function (e) {
+        const btn = e.target.closest('.meal-preset-btn');
+        if (!btn) return;
+        state.time = btn.getAttribute('data-time');
+        renderAll();
+      });
+      document.getElementById('distanceSlider').addEventListener('input', function (e) {
+        state.maxDistanceKm = parseFloat(e.target.value);
+        renderAll();
+      });
+      document.getElementById('hideClosedCheckbox').addEventListener('change', function (e) {
+        state.hideClosed = e.target.checked;
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('strictFiltersCheckbox').addEventListener('change', function (e) {
+        state.strictFilters = e.target.checked;
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('areaFilterSelect').addEventListener('change', function (e) {
+        state.areaFilter = e.target.value;
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('sortSelect').addEventListener('change', function (e) {
+        state.sortBy = e.target.value;
+        renderAll();
+      });
+      document.getElementById('sourceFilterGroup').addEventListener('click', function (e) {
+        const btn = e.target.closest('.source-pill');
+        if (!btn) return;
+        state.sourceFilter = btn.getAttribute('data-source');
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('loadMoreBtn').addEventListener('click', function () {
+        visibleLimit += PAGE_SIZE;
+        renderAll();
+      });
+      document.getElementById('addFriendBtn').addEventListener('click', function () {
+        const nextNum = state.friends.length + 1;
+        state.friends.push({
+          id: 'f' + Date.now(),
+          name: 'Friend ' + nextNum,
+          diet: 'Any',
+          cuisines: []
+        });
+        if (state.friends.length > state.partySize) {
+          state.partySize = Math.min(20, state.friends.length);
+        }
+        renderAll();
+      });
+      document.getElementById('friendsContainer').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const fid = btn.getAttribute('data-friend-id');
+        const friend = state.friends.find(function (f) { return f.id === fid; });
+        if (!friend) return;
+        if (action === 'toggle-cuisine') {
+          const cuisine = btn.getAttribute('data-cuisine');
+          const idx = friend.cuisines.indexOf(cuisine);
+          if (idx >= 0) friend.cuisines.splice(idx, 1);
+          else friend.cuisines.push(cuisine);
+          renderAll();
+        } else if (action === 'toggle-diet') {
+          friend.diet = friend.diet === 'Pure Veg' ? 'Any' : 'Pure Veg';
+          renderAll();
+        } else if (action === 'remove-friend' && state.friends.length > 1) {
+          state.friends = state.friends.filter(function (f) { return f.id !== fid; });
+          renderAll();
+        }
+      });
+      document.getElementById('friendsContainer').addEventListener('input', function (e) {
+        if (e.target.getAttribute('data-action') !== 'rename-friend') return;
+        const fid = e.target.getAttribute('data-friend-id');
+        const friend = state.friends.find(function (f) { return f.id === fid; });
+        if (friend) {
+          friend.name = e.target.value;
+          saveState();
+        }
+      });
+      document.getElementById('restaurantList').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'upvote') {
+          const cur = state.votes[id] || 0;
+          state.votes[id] = cur >= state.partySize ? 0 : cur + 1;
+          renderAll();
+        } else if (action === 'veto') {
+          state.vetoes[id] = !state.vetoes[id];
+          renderAll();
+        } else if (action === 'delete-spot') {
+          state.customRestaurants = state.customRestaurants.filter(function (r) { return r.id !== id; });
+          delete state.votes[id];
+          delete state.vetoes[id];
+          showToast('Removed custom spot.');
+          renderAll();
+        }
+      });
+      // Share Modal Events
+      document.getElementById('openShareModalBtn').addEventListener('click', openShareModal);
+      document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
+      document.getElementById('shareTabSend').addEventListener('click', function () { setShareTab('send'); });
+      document.getElementById('shareTabMerge').addEventListener('click', function () { setShareTab('merge'); });
+      document.getElementById('shareTabLock').addEventListener('click', function () { setShareTab('lock'); });
+      document.getElementById('hostedBaseUrlInput').addEventListener('input', function (e) {
+        state.hostedBaseUrl = e.target.value.trim();
+        saveState();
+      });
+      document.getElementById('copyDirectLinkBtn').addEventListener('click', function () {
+        const code = encodeSessionCode();
+        const url = getDirectShareUrl(code);
+        if (url) {
+          copyText(url, 'Direct shareable link copied!');
+        } else {
+          copyText('#session=' + encodeURIComponent(code), 'Session hash copied! Host tablepick.html & enter its URL above for a clickable link.');
+        }
+      });
+      document.getElementById('copySessionCodeBtn').addEventListener('click', function () {
+        copyText(encodeSessionCode(), 'Session code copied! Share it with your friends.');
+      });
+      document.getElementById('copyWhatsappShareBtn').addEventListener('click', function () {
+        const ranked = getRankedResults();
+        const top = ranked.find(function (i) { return !i.vetoed; });
+        const code = encodeSessionCode();
+        const directUrl = getDirectShareUrl(code);
+        const msg = [
+          '🍽️ Help pick our Hyderabad restaurant on TablePick!',
+          '📅 ' + state.day + ' at ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people · 💰 Budget: ' + (state.maxBudgetPerPerson >= 2500 ? 'Any' : '₹' + state.maxBudgetPerPerson + '/person'),
+          top ? '🏆 Current Top Pick: ' + top.restaurant.name + ' (' + top.score + '% match)' : '',
+          '',
+          directUrl ? '🔗 Open directly: ' + directUrl : 'Paste this code in TablePick → Share & Sync → Import / Merge:\n' + code
+        ].filter(Boolean).join('\n');
+        copyText(msg, 'WhatsApp invite copied!');
+      });
+      document.getElementById('saveLockBtn').addEventListener('click', function () {
+        const enabled = document.getElementById('lockEnabledCheckbox').checked;
+        const passRaw = document.getElementById('lockPasscodeInput').value.trim();
+        const allowedRaw = document.getElementById('lockAllowedListInput').value;
+        const err = document.getElementById('lockConfigError');
+        if (enabled && !passRaw && !(state.accessLock && state.accessLock.passHash)) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        const allowedArr = allowedRaw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        state.accessLock = {
+          enabled: enabled,
+          passHash: passRaw ? simpleHash(passRaw) : (state.accessLock ? state.accessLock.passHash : ''),
+          allowed: allowedArr
+        };
+        if (enabled) markSessionUnlocked();
+        saveState();
+        document.getElementById('generatedSessionCode').value = encodeSessionCode();
+        showToast(enabled ? 'Access lock saved & included in share links!' : 'Access lock disabled.');
+      });
+      document.getElementById('previewLockBtn').addEventListener('click', function () {
+        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) {
+          showToast('Enable and save an access lock first.');
+          return;
+        }
+        closeShareModal();
+        showAccessLockIfNeeded(true);
+      });
+      document.getElementById('unlockForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const errEl = document.getElementById('unlockErrorMsg');
+        const passVal = document.getElementById('unlockPasscodeInput').value.trim();
+        const idVal = document.getElementById('unlockIdentityInput').value.trim().toLowerCase();
+        const allowed = (state.accessLock && Array.isArray(state.accessLock.allowed)) ? state.accessLock.allowed : [];
+        if (allowed.length > 0) {
+          const match = allowed.some(function (a) { return a.toLowerCase() === idVal; });
+          if (!match) {
+            errEl.textContent = "That name/email is not on this group's invite list.";
+            errEl.classList.remove('hidden');
+            return;
+          }
+        }
+        if (simpleHash(passVal) !== state.accessLock.passHash) {
+          errEl.textContent = 'Incorrect group passcode. Please try again.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        markSessionUnlocked();
+        const overlay = document.getElementById('accessLockOverlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        showToast('Welcome! Group plan unlocked.');
+      });
+      document.getElementById('mergeSessionBtn').addEventListener('click', function () {
+        const raw = document.getElementById('importSessionInput').value;
+        const parsed = decodeSessionCode(raw);
+        const err = document.getElementById('importErrorMsg');
+        if (!parsed) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        applySharedSession(parsed, 'merge');
+        document.getElementById('importSessionInput').value = '';
+        closeShareModal();
+      });
+      document.getElementById('replaceSessionBtn').addEventListener('click', function () {
+        const raw = document.getElementById('importSessionInput').value;
+        const parsed = decodeSessionCode(raw);
+        const err = document.getElementById('importErrorMsg');
+        if (!parsed) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        applySharedSession(parsed, 'replace');
+        document.getElementById('importSessionInput').value = '';
+        closeShareModal();
+      });
+      // Add Spot Modal Events
+      document.getElementById('openAddModalBtn').addEventListener('click', function () {
+        const modal = document.getElementById('addModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('addSpotForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const checkedCuisines = Array.from(document.querySelectorAll('input[name="modalCuisine"]:checked'))
+          .map(function (el) { return el.value; });
+        const errEl = document.getElementById('cuisineError');
+        if (checkedCuisines.length === 0) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        const openTime = document.getElementById('spotOpen').value || '11:00';
+        const closeTime = document.getElementById('spotClose').value || '23:00';
+        const newSpot = {
+          id: 'custom_' + Date.now(),
+          name: document.getElementById('spotName').value.trim(),
+          area: document.getElementById('spotArea').value.trim(),
+          cuisines: checkedCuisines,
+          pureVeg: document.getElementById('spotPureVeg').checked,
+          distanceKm: parseFloat(document.getElementById('spotDistance').value) || 2.0,
+          costForTwo: parseInt(document.getElementById('spotCost').value, 10) || 1000,
+          rating: 4.5,
+          maxGroupSize: parseInt(document.getElementById('spotMaxGroup').value, 10) || 10,
+          hoursLabel: 'Daily ' + formatTime12h(openTime) + ' – ' + formatTime12h(closeTime),
+          schedule: { default: [[openTime, closeTime]] },
+          source: 'curated',
+          custom: true
+        };
+        state.customRestaurants.unshift(newSpot);
+        document.getElementById('addSpotForm').reset();
+        closeAddModal();
+        showToast('Added ' + newSpot.name + '!');
+        renderAll();
+      });
+      // Wheel & Reset Events
+      document.getElementById('openWheelBtn').addEventListener('click', openWheelModal);
+      document.getElementById('closeWheelModalBtn').addEventListener('click', closeWheelModal);
+      document.getElementById('spinNowBtn').addEventListener('click', spinWheel);
+      document.getElementById('copyWheelInviteBtn').addEventListener('click', function () {
+        if (lastWheelWinner) copyInviteText(lastWheelWinner);
+      });
+      document.getElementById('resetAllBtn').addEventListener('click', function () {
+        state = getDefaultState();
+        visibleLimit = PAGE_SIZE;
+        showToast('Reset to default group settings.');
+        renderAll();
+      });
+      // Backdrop modal close
+      document.getElementById('shareModal').addEventListener('click', function (e) {
+        if (e.target === this) closeShareModal();
+      });
+      document.getElementById('addModal').addEventListener('click', function (e) {
+        if (e.target === this) closeAddModal();
+      });
+      document.getElementById('wheelModal').addEventListener('click', function (e) {
+        if (e.target === this) closeWheelModal();
+      });
+      // Check URL hash for shared session on startup
+      try {
+        if (window.location.hash && window.location.hash.includes('TP1:')) {
+          const parsedHash = decodeSessionCode(decodeURIComponent(window.location.hash));
+          if (parsedHash) applySharedSession(parsedHash, 'replace');
+        }
+      } catch (e) {
+        // Ignore hash parse errors
+      }
+      // Init
+      buildModalCuisineCheckboxes();
+      renderAll();
+      showAccessLockIfNeeded(false);
+    })();
+  </script>
+</body>
+</html>
