@@ -16,9 +16,6 @@
     input[type="range"] {
       accent-color: #ea580c;
     }
-    .score-bar-fill {
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
     .card-hover {
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
@@ -67,6 +64,7 @@
       </form>
     </div>
   </div>
+
   <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -76,9 +74,10 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-lg font-bold tracking-tight text-stone-900 leading-tight truncate">TablePick</h1>
-          <p class="text-xs text-stone-500 hidden sm:block truncate">Hyderabad Group Restaurant Decider</p>
+          <p class="text-xs text-stone-500 hidden sm:block truncate">Tellapur &amp; West Hyderabad · Ranked by Rating</p>
         </div>
       </div>
+
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="openShareModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 transition-colors cursor-pointer">
           <i data-lucide="users-round" class="w-4 h-4"></i>
@@ -93,61 +92,107 @@
           <i data-lucide="dices" class="w-4 h-4"></i>
           <span>Spin to Decide</span>
         </button>
-        <button id="resetAllBtn" type="button" title="Reset preferences &amp; votes" class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors cursor-pointer">
+        <button id="resetAllBtn" type="button" title="Reset filters &amp; votes" class="inline-flex items-center justify-center w-9 h-9 rounded-xl text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors cursor-pointer">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
   </header>
+
   <!-- Main Workspace -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left Column: Live Hyderabad Search, Outing Settings & Friends -->
+
+      <!-- Left Column: Location, Travel Time, Cuisines & Outing Filters -->
       <aside class="lg:col-span-5 xl:col-span-4 space-y-5">
-        <!-- Live Hyderabad Directory Loader -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3.5">
+
+        <!-- Starting Location & Travel Time Card -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
-              <i data-lucide="compass" class="w-4 h-4 text-orange-600"></i>
-              Hyderabad Directory
+              <i data-lucide="navigation" class="w-4 h-4 text-orange-600"></i>
+              Location &amp; Travel
             </h2>
-            <span id="directoryStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">22 curated</span>
+            <span id="directoryStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">24 Maps spots</span>
           </div>
-          <div class="space-y-2">
-            <label for="homeAreaInput" class="block text-xs font-semibold text-stone-700">Your Home Area in Hyderabad</label>
+
+          <!-- Home Location + GPS -->
+          <div class="space-y-1.5">
+            <label for="homeAreaInput" class="block text-xs font-semibold text-stone-700">Starting Location</label>
             <div class="flex gap-2">
-              <input id="homeAreaInput" list="hyderabadAreasList" type="text" value="Jubilee Hills" placeholder="e.g. Gachibowli, Kukatpally, Secunderabad" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <input id="homeAreaInput" list="hyderabadAreasList" type="text" value="Rajapushpa Greendale, Tellapur, Hyderabad" placeholder="Enter your location" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
               <button id="useGpsBtn" type="button" title="Use my current GPS location" class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 border border-orange-200 transition-colors cursor-pointer disabled:opacity-60">
                 <i id="gpsIcon" data-lucide="locate-fixed" class="w-4 h-4"></i>
                 <span>GPS</span>
               </button>
               <datalist id="hyderabadAreasList">
-                <option value="Jubilee Hills"></option>
-                <option value="Banjara Hills"></option>
-                <option value="Gachibowli"></option>
-                <option value="HITEC City"></option>
-                <option value="Madhapur"></option>
-                <option value="Kondapur"></option>
-                <option value="Kukatpally"></option>
-                <option value="Secunderabad"></option>
-                <option value="Begumpet"></option>
-                <option value="Himayatnagar"></option>
-                <option value="Miyapur"></option>
-                <option value="Manikonda"></option>
-                <option value="Dilsukhnagar"></option>
-                <option value="Uppal"></option>
-                <option value="Ameerpet"></option>
+                <option value="Rajapushpa Greendale, Tellapur, Hyderabad"></option>
+                <option value="Tellapur, Hyderabad"></option>
+                <option value="Nallagandla, Hyderabad"></option>
+                <option value="Financial District, Hyderabad"></option>
+                <option value="Kokapet, Hyderabad"></option>
+                <option value="Gachibowli, Hyderabad"></option>
+                <option value="Kondapur, Hyderabad"></option>
+                <option value="Jubilee Hills, Hyderabad"></option>
+                <option value="Banjara Hills, Hyderabad"></option>
               </datalist>
             </div>
           </div>
+
+          <!-- Max Travel Time -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <label for="travelTimeSlider" class="text-sm font-semibold text-stone-800">Max Travel Time</label>
+              <span id="travelTimeLabel" class="text-sm font-bold text-orange-600">30 mins</span>
+            </div>
+            <input id="travelTimeSlider" type="range" min="10" max="60" step="5" value="30" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            <div class="grid grid-cols-4 gap-1.5" id="travelTimePresets">
+              <button type="button" data-mins="15" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">15 min</button>
+              <button type="button" data-mins="30" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">30 min</button>
+              <button type="button" data-mins="45" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">45 min</button>
+              <button type="button" data-mins="60" class="travel-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">60 min</button>
+            </div>
+          </div>
+
+          <!-- Max Distance from Home -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <label for="distanceSlider" class="text-sm font-semibold text-stone-800">Max Distance</label>
+              <span id="distanceLabel" class="text-sm font-bold text-orange-600">15.0 km</span>
+            </div>
+            <input id="distanceSlider" type="range" min="2" max="25" step="1" value="15" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-stone-400 font-medium">
+              <span>2 km</span>
+              <span>15 km</span>
+              <span>25 km</span>
+            </div>
+          </div>
+
           <button id="fetchLiveBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 transition-colors cursor-pointer disabled:opacity-60">
             <i id="fetchLiveIcon" data-lucide="globe" class="w-4 h-4"></i>
-            <span id="fetchLiveText">Load All Nearby Hyderabad Spots</span>
+            <span id="fetchLiveText">Load More Live Spots Nearby</span>
           </button>
-          <p id="liveFetchNote" class="text-[11px] text-stone-500 leading-relaxed">Fetches real Hyderabad restaurants &amp; cafes live from OpenStreetMap around your home area, or uses 22 verified city spots offline.</p>
+          <p id="liveFetchNote" class="text-[11px] text-stone-500 leading-relaxed">Pre-loaded with 24 Google Maps-rated spots around Rajapushpa Greendale, Tellapur with verified driving times &amp; map links.</p>
         </section>
-        <!-- Outing Criteria Card -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-5">
+
+        <!-- Cuisine Options Card -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
+              <i data-lucide="chef-hat" class="w-4 h-4 text-orange-600"></i>
+              Cuisine Options
+            </h2>
+            <button id="clearCuisinesBtn" type="button" class="text-xs font-semibold text-orange-600 hover:text-orange-700 cursor-pointer">Clear</button>
+          </div>
+          <div id="cuisineOptionsGrid" class="flex flex-wrap gap-2"></div>
+          <label class="flex items-center justify-between pt-2 border-t border-stone-100 cursor-pointer">
+            <span class="text-sm text-stone-700 font-medium">Pure Veg Only</span>
+            <input id="pureVegCheckbox" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+          </label>
+        </section>
+
+        <!-- Outing Filters Card -->
+        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
               <i data-lucide="sliders-horizontal" class="w-4 h-4 text-orange-600"></i>
@@ -155,11 +200,12 @@
             </h2>
             <span id="liveCriteriaTag" class="text-xs font-medium text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">4 people · Sat 8:00 PM</span>
           </div>
+
           <!-- Number of People -->
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-stone-50 border border-stone-200/80">
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200/80">
             <div>
               <p class="text-sm font-semibold text-stone-800">Number of People</p>
-              <p class="text-xs text-stone-500">Checks group seating &amp; split cost</p>
+              <p class="text-xs text-stone-500">Filters group-friendly seating</p>
             </div>
             <div class="flex items-center gap-2">
               <button id="decPeopleBtn" type="button" aria-label="Decrease people" class="w-8 h-8 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 flex items-center justify-center text-stone-700 font-bold cursor-pointer">
@@ -171,24 +217,26 @@
               </button>
             </div>
           </div>
+
           <!-- Budget per Person -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <label for="budgetSlider" class="text-sm font-semibold text-stone-800">Max Budget / Person</label>
-              <span id="budgetLabel" class="text-sm font-bold text-orange-600">₹1,200</span>
+              <span id="budgetLabel" class="text-sm font-bold text-orange-600">Any</span>
             </div>
-            <input id="budgetSlider" type="range" min="200" max="2500" step="50" value="1200" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-            <div class="grid grid-cols-4 gap-1.5 pt-0.5" id="budgetPresets">
+            <input id="budgetSlider" type="range" min="200" max="2500" step="50" value="2500" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            <div class="grid grid-cols-4 gap-1.5" id="budgetPresets">
               <button type="button" data-budget="500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹500</button>
               <button type="button" data-budget="800" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹800</button>
-              <button type="button" data-budget="1200" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">₹1,200</button>
-              <button type="button" data-budget="2500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Any</button>
+              <button type="button" data-budget="1200" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">₹1,200</button>
+              <button type="button" data-budget="2500" class="budget-preset-btn px-2 py-1 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">Any</button>
             </div>
           </div>
+
           <!-- Day & Timings -->
-          <div class="space-y-2.5">
+          <div class="space-y-2">
             <label class="block text-sm font-semibold text-stone-800">Day &amp; Timing</label>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 gap-2">
               <select id="daySelect" aria-label="Day of week" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <option value="Mon">Monday</option>
                 <option value="Tue">Tuesday</option>
@@ -200,96 +248,60 @@
               </select>
               <input id="timeInput" type="time" value="20:00" aria-label="Dining time" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
             </div>
-            <div class="grid grid-cols-4 gap-1.5 pt-0.5" id="mealPresets">
-              <button type="button" data-time="09:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Breakfast</button>
-              <button type="button" data-time="13:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Lunch</button>
-              <button type="button" data-time="20:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-orange-500 bg-orange-50 text-orange-700 transition-colors cursor-pointer">Dinner</button>
-              <button type="button" data-time="23:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50 transition-colors cursor-pointer">Late</button>
+            <div class="grid grid-cols-4 gap-1.5" id="mealPresets">
+              <button type="button" data-time="09:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Breakfast</button>
+              <button type="button" data-time="13:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Lunch</button>
+              <button type="button" data-time="20:00" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">Dinner</button>
+              <button type="button" data-time="23:30" class="meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 cursor-pointer">Late</button>
             </div>
           </div>
-          <!-- Distance from Home -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="distanceSlider" class="text-sm font-semibold text-stone-800">Max Distance from Home</label>
-              <span id="distanceLabel" class="text-sm font-bold text-orange-600">5.0 km</span>
-            </div>
-            <input id="distanceSlider" type="range" min="1" max="15" step="0.5" value="5" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-            <div class="flex justify-between text-[11px] text-stone-400 font-medium">
-              <span>1 km</span>
-              <span>8 km</span>
-              <span>15 km</span>
-            </div>
-          </div>
-          <!-- Strict Filter Toggles -->
-          <div class="space-y-2.5 pt-2 border-t border-stone-100">
-            <label class="flex items-center justify-between cursor-pointer">
-              <span class="text-xs sm:text-sm text-stone-700 font-medium">Only show places open at this time</span>
-              <input id="hideClosedCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
-            </label>
-            <label class="flex items-center justify-between cursor-pointer">
-              <span class="text-xs sm:text-sm text-stone-700 font-medium">Strictly within budget &amp; distance</span>
-              <input id="strictFiltersCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
-            </label>
-          </div>
-        </section>
-        <!-- Friends & Food Preferences Card -->
-        <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
-              <i data-lucide="users" class="w-4 h-4 text-orange-600"></i>
-              Friends &amp; Cravings
-            </h2>
-            <button id="addFriendBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 transition-colors cursor-pointer">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-              Add Friend
-            </button>
-          </div>
-          <p class="text-xs text-stone-500">Pick each friend's cravings and diet. Use <strong>Share &amp; Sync</strong> above so friends can add their own picks and merge votes.</p>
-          <div id="friendsContainer" class="space-y-3"></div>
+
+          <label class="flex items-center justify-between pt-2 border-t border-stone-100 cursor-pointer">
+            <span class="text-xs sm:text-sm text-stone-700 font-medium">Only show places open at this time</span>
+            <input id="hideClosedCheckbox" type="checkbox" class="w-4 h-4 rounded accent-orange-600 cursor-pointer" />
+          </label>
         </section>
       </aside>
-      <!-- Right Column: Top Pick, Search/Filter Bar & Ranked List -->
+
+      <!-- Right Column: Top Rated Spotlight, Search/Filter Bar & Rating-Sorted List -->
       <section class="lg:col-span-7 xl:col-span-8 space-y-4">
-        <!-- Winner Spotlight Banner -->
-        <div id="topPickBanner" class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
-          <!-- Populated dynamically -->
-        </div>
-        <!-- Search & Locality Filter Bar -->
+
+        <!-- #1 Highest Rated Banner -->
+        <div id="topPickBanner" class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden"></div>
+
+        <!-- Search & Filter Bar -->
         <div class="bg-white rounded-2xl border border-stone-200 p-3.5 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-6 relative">
+            <div class="sm:col-span-7 relative">
               <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="searchInput" type="text" placeholder="Search name, cuisine, or street..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <input id="searchInput" type="text" placeholder="Search restaurant name, area, or dish..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 bg-stone-50 text-sm text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
             </div>
-            <div class="sm:col-span-3">
+            <div class="sm:col-span-5">
               <select id="areaFilterSelect" aria-label="Filter by area" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-medium text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
                 <option value="ALL">All Areas</option>
               </select>
             </div>
-            <div class="sm:col-span-3">
-              <select id="sortSelect" aria-label="Sort restaurants" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500">
-                <option value="score">Best Group Match</option>
-                <option value="distance">Closest to Home</option>
-                <option value="price">Budget (Low–High)</option>
-                <option value="rating">Highest Rated</option>
-              </select>
-            </div>
           </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-100">
             <div class="flex items-center gap-2 flex-wrap">
-              <span id="resultsCountBadge" class="text-xs sm:text-sm font-bold text-stone-800">22 spots ranked</span>
-              <span id="vegStatusPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pure Veg Priority</span>
-              <span id="cravingsSummaryPill" class="text-xs text-stone-500"></span>
+              <span id="resultsCountBadge" class="text-xs sm:text-sm font-bold text-stone-800">0 spots within 30 mins</span>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                <i data-lucide="star" class="w-3 h-3 text-amber-500"></i> Ranked by Rating
+              </span>
+              <span id="vegStatusPill" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Pure Veg Only</span>
             </div>
             <div class="flex items-center gap-1.5" id="sourceFilterGroup">
               <button type="button" data-source="all" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-900 text-white cursor-pointer">All</button>
-              <button type="button" data-source="curated" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Curated</button>
+              <button type="button" data-source="curated" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Google Maps</button>
               <button type="button" data-source="live" class="source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Live OSM</button>
             </div>
           </div>
         </div>
+
         <!-- Restaurant Cards List -->
         <div id="restaurantList" class="space-y-3.5"></div>
+
         <!-- Load More Pagination Button -->
         <div id="loadMoreWrap" class="hidden text-center pt-2">
           <button id="loadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 shadow-xs transition-colors cursor-pointer">
@@ -299,6 +311,7 @@
       </section>
     </div>
   </main>
+
   <!-- Multi-User Share & Sync Modal -->
   <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/55 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-4">
@@ -311,18 +324,19 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <!-- Tabs -->
+
       <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-stone-100">
         <button id="shareTabSend" type="button" class="py-2 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-xs cursor-pointer">Share With Friends</button>
         <button id="shareTabMerge" type="button" class="py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer">Import / Merge Code</button>
         <button id="shareTabLock" type="button" class="py-2 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer">Access Lock</button>
       </div>
+
       <!-- Tab 1: Send -->
       <div id="shareSendPanel" class="space-y-3.5">
-        <p class="text-xs text-stone-600 leading-relaxed">Copy a direct link (once hosted on Netlify Drop, GitHub Pages, or Vercel) or share the Group Session Code on WhatsApp so friends can add their cravings &amp; merge votes.</p>
+        <p class="text-xs text-stone-600 leading-relaxed">Copy a direct link or WhatsApp invite so friends load your exact filters, travel time, and votes.</p>
         <div>
-          <label for="hostedBaseUrlInput" class="block text-xs font-semibold text-stone-700 mb-1">Hosted App URL (auto-detected when hosted)</label>
-          <input id="hostedBaseUrlInput" type="url" placeholder="https://your-app.netlify.app" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="hostedBaseUrlInput" class="block text-xs font-semibold text-stone-700 mb-1">Hosted App URL (auto-detected on GitHub Pages)</label>
+          <input id="hostedBaseUrlInput" type="url" placeholder="https://your-username.github.io/repo/TablePick___Hyderabad_Group_Restaurant_Decider.html" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label for="generatedSessionCode" class="block text-xs font-semibold text-stone-700 mb-1">Group Session Code</label>
@@ -343,13 +357,14 @@
           </button>
         </div>
       </div>
+
       <!-- Tab 2: Import / Merge -->
       <div id="shareMergePanel" class="hidden space-y-3.5">
-        <p class="text-xs text-stone-600 leading-relaxed">Paste a friend's Session Code (or shared link) below. Choose <strong>Merge</strong> to combine their friends &amp; votes with yours, or <strong>Replace</strong> to load their exact setup.</p>
+        <p class="text-xs text-stone-600 leading-relaxed">Paste a friend's Session Code (or shared link) below to merge their votes &amp; spots with yours or replace your setup.</p>
         <div>
           <label for="importSessionInput" class="block text-xs font-semibold text-stone-700 mb-1">Paste Friend's Session Code</label>
-          <textarea id="importSessionInput" rows="3" placeholder="Paste code starting with TP1:..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <p id="importErrorMsg" class="hidden text-xs text-red-600 mt-1">Invalid session code. Please paste the full code starting with TP1:</p>
+          <textarea id="importSessionInput" rows="3" placeholder="Paste code starting with TP2:..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-xs font-mono text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <p id="importErrorMsg" class="hidden text-xs text-red-600 mt-1">Invalid session code. Please paste the full code starting with TP2:</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="mergeSessionBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs cursor-pointer">
@@ -362,16 +377,17 @@
           </button>
         </div>
       </div>
+
       <!-- Tab 3: Access Lock -->
       <div id="shareLockPanel" class="hidden space-y-3.5">
-        <p class="text-xs text-stone-600 leading-relaxed">Restrict your shared link to your friend group with a passcode and optional allowed names/emails list. For strict server-verified email login, pair your hosted file with Cloudflare Access (free).</p>
+        <p class="text-xs text-stone-600 leading-relaxed">Restrict your shared link to your friend group with a passcode and optional allowed names/emails list.</p>
         <label class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer">
           <span class="text-xs sm:text-sm font-semibold text-stone-800">Enable Group Access Lock</span>
           <input id="lockEnabledCheckbox" type="checkbox" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer" />
         </label>
         <div>
           <label for="lockPasscodeInput" class="block text-xs font-semibold text-stone-700 mb-1">Group Passcode *</label>
-          <input id="lockPasscodeInput" type="text" placeholder="e.g. HYD-SQUAD-2026" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="lockPasscodeInput" type="text" placeholder="e.g. TELLAPUR2026" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label for="lockAllowedListInput" class="block text-xs font-semibold text-stone-700 mb-1">Allowed Friends (optional, comma-separated names or emails)</label>
@@ -391,6 +407,7 @@
       </div>
     </div>
   </div>
+
   <!-- Add Custom Restaurant Modal -->
   <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200 p-6 space-y-4">
@@ -400,6 +417,7 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
+
       <form id="addSpotForm" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -408,28 +426,35 @@
           </div>
           <div>
             <label for="spotArea" class="block text-xs font-semibold text-stone-700 mb-1">Area / Neighborhood *</label>
-            <input id="spotArea" type="text" required placeholder="e.g. Gachibowli" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <input id="spotArea" type="text" required placeholder="e.g. Nallagandla" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
         </div>
+
         <div>
           <span class="block text-xs font-semibold text-stone-700 mb-1.5">Cuisines (select at least one) *</span>
           <div id="modalCuisineOptions" class="flex flex-wrap gap-1.5"></div>
           <p id="cuisineError" class="hidden text-xs text-red-600 mt-1">Please select at least one cuisine.</p>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="spotTravelMins" class="block text-xs font-semibold text-stone-700 mb-1">Drive (mins) *</label>
+            <input id="spotTravelMins" type="number" min="1" max="120" value="15" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
           <div>
             <label for="spotDistance" class="block text-xs font-semibold text-stone-700 mb-1">Distance (km) *</label>
-            <input id="spotDistance" type="number" min="0.1" max="50" step="0.1" value="2.5" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <input id="spotDistance" type="number" min="0.1" max="50" step="0.1" value="5.0" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
           <div>
-            <label for="spotCost" class="block text-xs font-semibold text-stone-700 mb-1">Cost for Two (₹) *</label>
-            <input id="spotCost" type="number" min="100" max="20000" step="50" value="1000" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <label for="spotRating" class="block text-xs font-semibold text-stone-700 mb-1">Rating (1–5) *</label>
+            <input id="spotRating" type="number" min="1" max="5" step="0.1" value="4.5" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label for="spotMaxGroup" class="block text-xs font-semibold text-stone-700 mb-1">Max Group Size *</label>
-            <input id="spotMaxGroup" type="number" min="2" max="50" value="10" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          <div>
+            <label for="spotCost" class="block text-xs font-semibold text-stone-700 mb-1">₹ / Person *</label>
+            <input id="spotCost" type="number" min="100" max="10000" step="50" value="500" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
         </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="spotOpen" class="block text-xs font-semibold text-stone-700 mb-1">Opens At *</label>
@@ -440,10 +465,17 @@
             <input id="spotClose" type="time" value="23:00" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
           </div>
         </div>
+
+        <div>
+          <label for="spotMapUrl" class="block text-xs font-semibold text-stone-700 mb-1">Google Maps Link (optional)</label>
+          <input id="spotMapUrl" type="url" placeholder="https://maps.google.com/..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+
         <label class="flex items-center gap-2 cursor-pointer pt-1">
           <input id="spotPureVeg" type="checkbox" class="w-4 h-4 rounded accent-emerald-600" />
           <span class="text-sm font-medium text-stone-700">Pure Vegetarian restaurant</span>
         </label>
+
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
           <button id="cancelAddModalBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 cursor-pointer">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 shadow-sm cursor-pointer">Save Spot</button>
@@ -451,6 +483,7 @@
       </form>
     </div>
   </div>
+
   <!-- Spin the Wheel Modal -->
   <div id="wheelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 p-6 text-center space-y-4">
@@ -463,11 +496,13 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p id="wheelSubtitle" class="text-xs text-stone-500">Spinning among your top matching non-vetoed restaurants.</p>
+      <p id="wheelSubtitle" class="text-xs text-stone-500">Spinning among your top-rated matching restaurants.</p>
+
       <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
         <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-stone-900 drop-shadow-sm"></div>
         <canvas id="wheelCanvas" width="288" height="288" class="w-full h-full rounded-full shadow-md"></canvas>
       </div>
+
       <div id="wheelResultBox" class="hidden rounded-xl bg-orange-50 border border-orange-200 p-3.5 text-left space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -481,19 +516,27 @@
           </button>
         </div>
       </div>
+
       <button id="spinNowBtn" type="button" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 shadow-sm transition-colors cursor-pointer disabled:opacity-50">
         Spin the Wheel
       </button>
     </div>
   </div>
+
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toastMessage">Copied!</span>
   </div>
+
   <script>
     (function () {
       'use strict';
+
+      // Verified Google Maps coordinates for Rajapushpa Greendale, Tellapur, Hyderabad
+      const DEFAULT_ORIGIN = 'Rajapushpa Greendale, Tellapur, Hyderabad';
+      const DEFAULT_COORDS = { lat: 17.452215, lon: 78.2748118 };
+
       const ALL_CUISINES = [
         'South Indian',
         'North Indian',
@@ -502,150 +545,218 @@
         'Continental',
         'Cafe',
         'Pizza',
-        'Middle Eastern'
+        'Tandoor & Grill'
       ];
-      // 22 verified Hyderabad restaurants across Jubilee Hills, Banjara Hills, Gachibowli, HITEC City, Financial District, Kokapet, Himayatnagar, Basheer Bagh, Punjagutta
+
+      // 24 Google Maps-verified restaurants around Rajapushpa Greendale, Tellapur (Tellapur, Nallagandla, Financial District, Kokapet, Kondapur, Gachibowli)
+      // Driving distances & travel times verified via Google Maps Directions from Rajapushpa Greendale, Tellapur
       const DEFAULT_RESTAURANTS = [
+        // Tellapur / Osman Nagar (~10-12 mins, ~3.5-4.5 km)
         {
-          id: 'r1', name: "Naani's Pure Veg", area: 'Jubilee Hills',
-          cuisines: ['South Indian'], pureVeg: true, distanceKm: 1.2, costForTwo: 600, rating: 4.3, maxGroupSize: 8,
-          hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] }, source: 'curated', custom: false
+          id: 'gm1', name: 'Telugu Kitchen Classics', area: 'Tellapur / Gopanpally',
+          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.2, travelMins: 11,
+          perPerson: 350, rating: 4.8, reviewCount: 1010, maxGroupSize: 12,
+          hoursLabel: 'Daily 7:00 AM – 10:30 PM', schedule: { default: [['07:00', '22:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=12849895439991667408', source: 'curated', custom: false
         },
         {
-          id: 'r2', name: 'Tiger Lily - Cafe and Bistro', area: 'Jubilee Hills',
-          cuisines: ['Continental', 'Cafe'], pureVeg: false, distanceKm: 0.5, costForTwo: 2500, rating: 4.3, maxGroupSize: 12,
-          hoursLabel: 'Mon–Fri 12 PM – 1 AM · Sat–Sun 8:30 AM – 1 AM',
-          schedule: { default: [['12:00', '01:00']], Sat: [['08:30', '01:00']], Sun: [['08:30', '01:00']] }, source: 'curated', custom: false
+          id: 'gm2', name: 'Mana Ruchi Cafe and Restaurant', area: 'Tellapur',
+          cuisines: ['Biryani', 'South Indian', 'Cafe'], pureVeg: false, distanceKm: 3.5, travelMins: 9,
+          perPerson: 350, rating: 4.8, reviewCount: 212, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=11851737075956371449', source: 'curated', custom: false
         },
         {
-          id: 'r3', name: 'Krishnapatnam', area: 'Jubilee Hills',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 0.6, costForTwo: 1000, rating: 4.5, maxGroupSize: 14,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+          id: 'gm3', name: 'THE MOON CAFE & RESTAURANT', area: 'Tellapur',
+          cuisines: ['Biryani', 'North Indian', 'Cafe'], pureVeg: false, distanceKm: 4.1, travelMins: 11,
+          perPerson: 600, rating: 4.6, reviewCount: 225, maxGroupSize: 14,
+          hoursLabel: 'Sun–Fri 9 AM – 11 PM · Sat 9 AM – 11:30 PM',
+          schedule: { default: [['09:00', '23:00']], Sat: [['09:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=14533756052017616256', source: 'curated', custom: false
         },
         {
-          id: 'r4', name: 'Ko Ko Kai - Asian Kitchen & Cafe', area: 'Jubilee Hills',
-          cuisines: ['Asian', 'Cafe'], pureVeg: false, distanceKm: 2.1, costForTwo: 1200, rating: 4.7, maxGroupSize: 10,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+          id: 'gm4', name: 'Pista House Tellapur', area: 'Tellapur',
+          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 3.9, travelMins: 10,
+          perPerson: 500, rating: 4.5, reviewCount: 1537, maxGroupSize: 16,
+          hoursLabel: 'Daily 5:00 AM – 12:00 AM', schedule: { default: [['05:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=18017159181154248189', source: 'curated', custom: false
         },
         {
-          id: 'r5', name: 'Animal Park Mandi House', area: 'Jubilee Hills',
-          cuisines: ['Middle Eastern', 'Biryani'], pureVeg: false, distanceKm: 0.3, costForTwo: 900, rating: 4.6, maxGroupSize: 12,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
+          id: 'gm5', name: 'AURUM 24', area: 'Osman Nagar / Tellapur',
+          cuisines: ['Asian', 'Continental', 'North Indian', 'Pizza'], pureVeg: false, distanceKm: 3.2, travelMins: 9,
+          perPerson: 800, rating: 4.4, reviewCount: 832, maxGroupSize: 18,
+          hoursLabel: 'Mon–Thu 11 AM – 11 PM · Fri–Sun 11 AM – 11:30 PM',
+          schedule: { default: [['11:00', '23:00']], Fri: [['11:00', '23:30']], Sat: [['11:00', '23:30']], Sun: [['11:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=4800114356630390750', source: 'curated', custom: false
+        },
+
+        // Nallagandla / Gopanpally (~20-22 mins, ~8.8-9.5 km)
+        {
+          id: 'gm6', name: 'Karachi Kitchen And Grill', area: 'Nallagandla',
+          cuisines: ['Pizza', 'Cafe', 'Biryani', 'North Indian'], pureVeg: false, distanceKm: 9.1, travelMins: 21,
+          perPerson: 550, rating: 4.7, reviewCount: 924, maxGroupSize: 14,
+          hoursLabel: 'Daily 8:00 AM – 11:00 PM', schedule: { default: [['08:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=16652617762306070961', source: 'curated', custom: false
         },
         {
-          id: 'r6', name: 'Pakka Local', area: 'Banjara Hills',
-          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 3.7, costForTwo: 1400, rating: 4.3, maxGroupSize: 16,
-          hoursLabel: 'Daily 11:00 AM – 11:30 PM', schedule: { default: [['11:00', '23:30']] }, source: 'curated', custom: false
+          id: 'gm7', name: 'Krishna Godavari Flavours - KGF', area: 'Nallagandla',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 9.3, travelMins: 21,
+          perPerson: 700, rating: 4.6, reviewCount: 1580, maxGroupSize: 16,
+          hoursLabel: 'Mon–Thu 11 AM – 11:30 PM · Fri–Sun 11 AM – 12 AM',
+          schedule: { default: [['11:00', '23:30']], Fri: [['11:00', '00:00']], Sat: [['11:00', '00:00']], Sun: [['11:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=2112404944323251446', source: 'curated', custom: false
         },
         {
-          id: 'r7', name: 'Mirosa Cafe & Kitchen', area: 'Himayatnagar',
-          cuisines: ['Pizza', 'Continental', 'Cafe'], pureVeg: false, distanceKm: 1.1, costForTwo: 1300, rating: 4.5, maxGroupSize: 14,
-          hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] }, source: 'curated', custom: false
+          id: 'gm8', name: 'etc Restaurant (Essence of Telangana)', area: 'Nallagandla',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 8.9, travelMins: 20,
+          perPerson: 350, rating: 4.6, reviewCount: 428, maxGroupSize: 12,
+          hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=9056342477584997893', source: 'curated', custom: false
         },
         {
-          id: 'r8', name: 'Ishtaa - Vegetarian Cuisine', area: 'Basheer Bagh',
-          cuisines: ['South Indian', 'North Indian'], pureVeg: true, distanceKm: 0.8, costForTwo: 1100, rating: 4.6, maxGroupSize: 16,
-          hoursLabel: 'Daily 7:00 AM – 3:30 PM & 6:00 PM – 10:30 PM', schedule: { default: [['07:00', '15:30'], ['18:00', '22:30']] }, source: 'curated', custom: false
+          id: 'gm9', name: 'Nidhi Ki Rasoi Se...', area: 'Nallagandla',
+          cuisines: ['North Indian', 'South Indian', 'Asian'], pureVeg: true, distanceKm: 9.0, travelMins: 21,
+          perPerson: 500, rating: 4.4, reviewCount: 3306, maxGroupSize: 16,
+          hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=5612620465865932594', source: 'curated', custom: false
         },
         {
-          id: 'r9', name: 'Qaffeine - Bistro & Coffee', area: 'Banjara Hills',
-          cuisines: ['Continental', 'Cafe'], pureVeg: false, distanceKm: 3.8, costForTwo: 800, rating: 4.8, maxGroupSize: 10,
-          hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] }, source: 'curated', custom: false
+          id: 'gm10', name: 'Salvia Fine Dine (Pure Veg)', area: 'Nallagandla',
+          cuisines: ['North Indian', 'Biryani', 'Tandoor & Grill'], pureVeg: true, distanceKm: 9.2, travelMins: 22,
+          perPerson: 550, rating: 4.3, reviewCount: 1678, maxGroupSize: 16,
+          hoursLabel: 'Daily 11:00 AM – 11:00 PM', schedule: { default: [['11:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=5660707538524369345', source: 'curated', custom: false
         },
+
+        // Financial District & Kokapet (~23-25 mins via ORR Service Rd, ~12.5-14 km)
         {
-          id: 'r10', name: 'Seventh Heaven Rooftop Bar', area: 'Punjagutta',
-          cuisines: ['North Indian', 'South Indian'], pureVeg: false, distanceKm: 3.5, costForTwo: 1900, rating: 4.5, maxGroupSize: 18,
-          hoursLabel: 'Sun–Thu 11:30 AM – 12 AM · Fri–Sat 11:30 AM – 1 AM',
-          schedule: { default: [['11:30', '00:00']], Fri: [['11:30', '01:00']], Sat: [['11:30', '01:00']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r11', name: 'La Vie En Rose Cafe & Bistro', area: 'Gachibowli',
-          cuisines: ['Cafe', 'Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 0.7, costForTwo: 800, rating: 4.6, maxGroupSize: 12,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r12', name: 'Heart Cup Coffee', area: 'Gachibowli',
-          cuisines: ['Cafe', 'Continental', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 1.0, costForTwo: 1600, rating: 4.2, maxGroupSize: 16,
-          hoursLabel: 'Daily 12:00 PM – 1:00 AM', schedule: { default: [['12:00', '01:00']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r13', name: 'Taamara Restaurant', area: 'Gachibowli',
-          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 2.2, costForTwo: 1000, rating: 4.5, maxGroupSize: 12,
-          hoursLabel: 'Daily 12:30 PM – 3:30 PM & 7:30 PM – 10:45 PM', schedule: { default: [['12:30', '15:30'], ['19:30', '22:45']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r14', name: 'Murugan Kitchen', area: 'Gachibowli',
-          cuisines: ['South Indian'], pureVeg: false, distanceKm: 2.5, costForTwo: 1200, rating: 4.3, maxGroupSize: 10,
-          hoursLabel: 'Daily 12:00 PM – 4:00 PM & 7:00 PM – 11:00 PM', schedule: { default: [['12:00', '16:00'], ['19:00', '23:00']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r15', name: 'Lava Stone Fire World', area: 'Gachibowli',
-          cuisines: ['North Indian'], pureVeg: false, distanceKm: 2.2, costForTwo: 2600, rating: 4.6, maxGroupSize: 18,
-          hoursLabel: 'Daily 12:00 PM – 4:30 PM & 6:30 PM – 11:30 PM', schedule: { default: [['12:00', '16:30'], ['18:30', '23:30']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r16', name: 'Hotel Shadab (Gachibowli)', area: 'Gachibowli',
-          cuisines: ['North Indian', 'Biryani'], pureVeg: false, distanceKm: 2.0, costForTwo: 1000, rating: 4.1, maxGroupSize: 14,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r17', name: 'AnTeRa Kitchen and Bar', area: 'Gachibowli',
-          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 2.0, costForTwo: 1700, rating: 4.4, maxGroupSize: 16,
-          hoursLabel: 'Sun–Thu 12 PM – 12 AM · Fri–Sat 12 PM – 1 AM',
-          schedule: { default: [['12:00', '00:00']], Fri: [['12:00', '01:00']], Sat: [['12:00', '01:00']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r18', name: 'The Glass Onion', area: 'Gachibowli',
-          cuisines: ['Pizza', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 1.0, costForTwo: 2100, rating: 4.2, maxGroupSize: 14,
-          hoursLabel: 'Daily 12:00 PM – 11:30 PM', schedule: { default: [['12:00', '23:30']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r19', name: 'Moai Kitchen', area: 'Financial District',
-          cuisines: ['Continental', 'North Indian'], pureVeg: false, distanceKm: 3.5, costForTwo: 3700, rating: 4.7, maxGroupSize: 16,
+          id: 'gm11', name: 'Red Rhino Craft Beer & Taproom', area: 'Financial District',
+          cuisines: ['Continental', 'Pizza', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.8, travelMins: 23,
+          perPerson: 1200, rating: 4.8, reviewCount: 1126, maxGroupSize: 20,
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
-          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] }, source: 'curated', custom: false
+          schedule: { default: [['12:00', '23:30']], Fri: [['11:00', '00:30']], Sat: [['12:00', '00:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=10945136829139141672', source: 'curated', custom: false
         },
         {
-          id: 'r20', name: 'Radio Bar', area: 'HITEC City',
-          cuisines: ['North Indian', 'Continental'], pureVeg: false, distanceKm: 3.8, costForTwo: 2500, rating: 4.5, maxGroupSize: 18,
-          hoursLabel: 'Mon–Fri 12 PM – 12:30 AM · Sat–Sun 12 PM – 1 AM',
-          schedule: { default: [['12:00', '00:30']], Sat: [['12:00', '01:00']], Sun: [['12:00', '01:00']] }, source: 'curated', custom: false
-        },
-        {
-          id: 'r21', name: 'Kyma', area: 'HITEC City',
-          cuisines: ['Middle Eastern', 'Asian'], pureVeg: false, distanceKm: 3.4, costForTwo: 2300, rating: 4.2, maxGroupSize: 14,
+          id: 'gm12', name: 'Moai Kitchen', area: 'Financial District',
+          cuisines: ['Asian', 'Continental', 'North Indian'], pureVeg: false, distanceKm: 13.1, travelMins: 24,
+          perPerson: 1850, rating: 4.7, reviewCount: 5200, maxGroupSize: 16,
           hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
-          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] }, source: 'curated', custom: false
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=18124922948207008531', source: 'curated', custom: false
         },
         {
-          id: 'r22', name: 'Telusa Telugu Kitchen and Bar', area: 'Kokapet',
-          cuisines: ['South Indian', 'North Indian'], pureVeg: false, distanceKm: 4.5, costForTwo: 1800, rating: 4.6, maxGroupSize: 16,
+          id: 'gm13', name: 'Telusa Telugu Kitchen and Bar', area: 'Kokapet',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.8, travelMins: 24,
+          perPerson: 900, rating: 4.6, reviewCount: 8453, maxGroupSize: 18,
           hoursLabel: 'Mon–Thu 12 PM – 11 PM · Fri–Sun 12 PM – 11:30 PM',
-          schedule: { default: [['12:00', '23:00']], Fri: [['12:00', '23:30']], Sat: [['12:00', '23:30']], Sun: [['12:00', '23:30']] }, source: 'curated', custom: false
+          schedule: { default: [['12:00', '23:00']], Fri: [['12:00', '23:30']], Sat: [['12:00', '23:30']], Sun: [['12:00', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=15584916137685766968', source: 'curated', custom: false
+        },
+        {
+          id: 'gm14', name: 'ITLU A Veg Diner', area: 'Financial District',
+          cuisines: ['South Indian'], pureVeg: true, distanceKm: 12.8, travelMins: 23,
+          perPerson: 500, rating: 4.6, reviewCount: 2554, maxGroupSize: 16,
+          hoursLabel: 'Daily 7:30 AM – 11:00 PM', schedule: { default: [['07:30', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=11367692050579278203', source: 'curated', custom: false
+        },
+        {
+          id: 'gm15', name: 'Ahwana Kitchen & Bar', area: 'Kokapet',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 13.6, travelMins: 24,
+          perPerson: 850, rating: 4.6, reviewCount: 2183, maxGroupSize: 16,
+          hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12 AM',
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:00']], Sat: [['12:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=14290482680498618989', source: 'curated', custom: false
+        },
+        {
+          id: 'gm16', name: 'Mamalola Penthouse', area: 'Financial District',
+          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.9, travelMins: 24,
+          perPerson: 1500, rating: 4.5, reviewCount: 3866, maxGroupSize: 20,
+          hoursLabel: 'Sun–Thu 12 PM – 12 AM · Fri–Sat 12 PM – 12:30 AM',
+          schedule: { default: [['12:00', '00:00']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=11711307490784747713', source: 'curated', custom: false
+        },
+        {
+          id: 'gm17', name: 'Palanadu Ruchulu', area: 'Financial District',
+          cuisines: ['South Indian', 'Biryani'], pureVeg: false, distanceKm: 12.5, travelMins: 23,
+          perPerson: 500, rating: 4.5, reviewCount: 3230, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 4:00 PM & 7:00 PM – 11:00 PM',
+          schedule: { default: [['12:00', '16:00'], ['19:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=3948301954433117937', source: 'curated', custom: false
+        },
+        {
+          id: 'gm18', name: 'Native Bar & Kitchen', area: 'Financial District',
+          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 13.2, travelMins: 25,
+          perPerson: 1200, rating: 4.5, reviewCount: 1238, maxGroupSize: 18,
+          hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=4686100638475222342', source: 'curated', custom: false
+        },
+        {
+          id: 'gm19', name: 'Tabula Rasa (Financial District)', area: 'Financial District',
+          cuisines: ['North Indian', 'Continental', 'Tandoor & Grill'], pureVeg: false, distanceKm: 12.7, travelMins: 24,
+          perPerson: 1500, rating: 4.3, reviewCount: 2863, maxGroupSize: 20,
+          hoursLabel: 'Sun–Thu 12 PM – 11:30 PM · Fri–Sat 12 PM – 12:30 AM',
+          schedule: { default: [['12:00', '23:30']], Fri: [['12:00', '00:30']], Sat: [['12:00', '00:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=6828202392245226864', source: 'curated', custom: false
+        },
+        {
+          id: 'gm20', name: "The Nawaab's Restaurant", area: 'Financial District',
+          cuisines: ['Biryani', 'North Indian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.4, travelMins: 22,
+          perPerson: 650, rating: 4.2, reviewCount: 2667, maxGroupSize: 16,
+          hoursLabel: 'Daily 12:00 PM – 12:00 AM', schedule: { default: [['12:00', '00:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=13387415992599433794', source: 'curated', custom: false
+        },
+
+        // Kondapur & Gachibowli (31–38 mins — appear when Max Travel Time is raised above 30 mins)
+        {
+          id: 'gm21', name: 'Beyond Food Flavours', area: 'Kondapur',
+          cuisines: ['Biryani', 'North Indian', 'Asian'], pureVeg: false, distanceKm: 11.8, travelMins: 31,
+          perPerson: 550, rating: 4.9, reviewCount: 508, maxGroupSize: 12,
+          hoursLabel: 'Daily 11:30 AM – 3:30 PM & 5:30 PM – 11:30 PM',
+          schedule: { default: [['11:30', '15:30'], ['17:30', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=5850105068810256532', source: 'curated', custom: false
+        },
+        {
+          id: 'gm22', name: 'Central House', area: 'Kondapur',
+          cuisines: ['North Indian', 'Continental', 'Asian', 'Tandoor & Grill'], pureVeg: false, distanceKm: 11.6, travelMins: 31,
+          perPerson: 700, rating: 4.8, reviewCount: 144, maxGroupSize: 14,
+          hoursLabel: 'Daily 12:00 PM – 11:00 PM', schedule: { default: [['12:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=5326640498332769785', source: 'curated', custom: false
+        },
+        {
+          id: 'gm23', name: 'Vegero Veg Multicuisine', area: 'Gachibowli',
+          cuisines: ['North Indian', 'Asian', 'Continental'], pureVeg: true, distanceKm: 14.8, travelMins: 36,
+          perPerson: 750, rating: 4.7, reviewCount: 456, maxGroupSize: 14,
+          hoursLabel: 'Daily 11:30 AM – 11:30 PM', schedule: { default: [['11:30', '23:30']] },
+          mapUrl: 'https://maps.google.com/maps?cid=14221600110711562215', source: 'curated', custom: false
+        },
+        {
+          id: 'gm24', name: "Naani's Pure Veg, Gachibowli", area: 'Gachibowli',
+          cuisines: ['South Indian', 'North Indian', 'Biryani'], pureVeg: true, distanceKm: 14.9, travelMins: 36,
+          perPerson: 450, rating: 4.4, reviewCount: 3663, maxGroupSize: 14,
+          hoursLabel: 'Daily 7:00 AM – 11:00 PM', schedule: { default: [['07:00', '23:00']] },
+          mapUrl: 'https://maps.google.com/maps?cid=12589166528348390177', source: 'curated', custom: false
         }
       ];
-      const DEFAULT_FRIENDS = [
-        { id: 'f1', name: 'You', diet: 'Any', cuisines: ['Biryani', 'Asian'] },
-        { id: 'f2', name: 'Friend 2', diet: 'Any', cuisines: ['South Indian', 'Cafe'] },
-        { id: 'f3', name: 'Friend 3', diet: 'Any', cuisines: ['North Indian', 'Continental'] }
-      ];
-      const STORAGE_KEY = 'tablepick_state_v2';
+
+      const STORAGE_KEY = 'tablepick_state_v3';
       const PAGE_SIZE = 24;
+
       function getDefaultState() {
         return {
-          homeArea: 'Jubilee Hills',
+          homeArea: DEFAULT_ORIGIN,
+          maxTravelMins: 30,
+          maxDistanceKm: 15,
           partySize: 4,
-          maxBudgetPerPerson: 1200,
+          maxBudgetPerPerson: 2500,
           day: 'Sat',
           time: '20:00',
-          maxDistanceKm: 5.0,
+          selectedCuisines: [],
+          pureVegOnly: false,
           hideClosed: false,
-          strictFilters: false,
           searchQuery: '',
           areaFilter: 'ALL',
           sourceFilter: 'all',
-          sortBy: 'score',
-          friends: JSON.parse(JSON.stringify(DEFAULT_FRIENDS)),
           customRestaurants: [],
           votes: {},
           vetoes: {},
@@ -653,6 +764,7 @@
           accessLock: { enabled: false, passHash: '', allowed: [] }
         };
       }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -663,28 +775,31 @@
           return getDefaultState();
         }
       }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Ignore storage quota or sandbox restrictions
-        }
+        } catch (e) {}
       }
+
       let state = loadState();
       let liveRestaurants = [];
       let visibleLimit = PAGE_SIZE;
       let isFetchingLive = false;
       let userCoords = null;
       let toastTimer = null;
+
       // Wheel state
       let wheelCandidates = [];
       let wheelAngle = 0;
       let wheelAnimId = null;
       let isSpinning = false;
       let lastWheelWinner = null;
+
       function getAllRestaurants() {
         return state.customRestaurants.concat(DEFAULT_RESTAURANTS, liveRestaurants);
       }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -693,11 +808,13 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
+
       function toMinutes(hhmm) {
         if (!hhmm || !hhmm.includes(':')) return 0;
         const parts = hhmm.split(':');
         return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
       }
+
       function formatTime12h(hhmm) {
         if (!hhmm || !hhmm.includes(':')) return '';
         const parts = hhmm.split(':');
@@ -708,6 +825,7 @@
         if (h === 0) h = 12;
         return h + ':' + m + ' ' + ampm;
       }
+
       function haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371;
         const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -717,55 +835,71 @@
           Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
       }
+
+      function estimateDriveMins(distKm) {
+        // Urban Hyderabad road factor (~1.35x straight-line, ~25 km/h average + 3 min buffer)
+        return Math.max(4, Math.round(distKm * 2.4 + 3));
+      }
+
+      function getDirectionsUrl(r) {
+        const origin = encodeURIComponent(state.homeArea || DEFAULT_ORIGIN);
+        const dest = encodeURIComponent(r.name + ', ' + r.area + ', Hyderabad');
+        return 'https://www.google.com/maps/dir/?api=1&origin=' + origin + '&destination=' + dest + '&travelmode=driving';
+      }
+
+      function getMapPlaceUrl(r) {
+        if (r.mapUrl) return r.mapUrl;
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.name + ', ' + r.area + ', Hyderabad');
+      }
+
       function parseOsmCuisines(rawCuisine, amenity) {
         const found = [];
         const text = (rawCuisine || '').toLowerCase();
         if (text.includes('south_indian') || text.includes('andhra') || text.includes('telugu') || text.includes('dosa') || text.includes('idli')) found.push('South Indian');
-        if (text.includes('north_indian') || text.includes('punjabi') || text.includes('mughlai') || text.includes('indian') || text.includes('kebab')) found.push('North Indian');
+        if (text.includes('north_indian') || text.includes('punjabi') || text.includes('mughlai') || text.includes('indian')) found.push('North Indian');
         if (text.includes('biryani') || text.includes('hyderabadi')) found.push('Biryani');
         if (text.includes('chinese') || text.includes('asian') || text.includes('thai') || text.includes('japanese') || text.includes('korean') || text.includes('noodle') || text.includes('sushi')) found.push('Asian');
         if (text.includes('continental') || text.includes('american') || text.includes('burger') || text.includes('steak') || text.includes('european')) found.push('Continental');
         if (text.includes('cafe') || text.includes('coffee') || text.includes('bakery') || text.includes('tea') || amenity === 'cafe') found.push('Cafe');
         if (text.includes('pizza') || text.includes('italian') || text.includes('pasta')) found.push('Pizza');
-        if (text.includes('arab') || text.includes('mandi') || text.includes('lebanese') || text.includes('middle_eastern') || text.includes('shawarma') || text.includes('turkish')) found.push('Middle Eastern');
-        if (found.length === 0) {
-          if (amenity === 'fast_food') found.push('Continental');
-          else found.push('North Indian');
-        }
+        if (text.includes('kebab') || text.includes('grill') || text.includes('bbq') || text.includes('tandoor') || text.includes('mandi') || text.includes('arab')) found.push('Tandoor & Grill');
+        if (found.length === 0) found.push('North Indian');
         return Array.from(new Set(found));
       }
+
       function parseOsmHours(oh) {
         if (!oh) return { schedule: null, label: 'Hours not listed on OSM' };
         if (oh.trim() === '24/7') return { schedule: { default: [['00:00', '23:59']] }, label: 'Open 24/7' };
         const match = oh.match(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/);
         if (match) {
-          const open = match[1].padStart(5, '0');
-          const close = match[2].padStart(5, '0');
-          return { schedule: { default: [[open, close]] }, label: oh };
+          return { schedule: { default: [[match[1].padStart(5, '0'), match[2].padStart(5, '0')]] }, label: oh };
         }
         return { schedule: null, label: oh };
       }
-      async function fetchLiveHyderabadRestaurants(overrideCoords) {
+
+      async function fetchLiveNearbyRestaurants(overrideCoords) {
         if (isFetchingLive) return;
         isFetchingLive = true;
         const btn = document.getElementById('fetchLiveBtn');
         const icon = document.getElementById('fetchLiveIcon');
         const text = document.getElementById('fetchLiveText');
         const note = document.getElementById('liveFetchNote');
+
         btn.disabled = true;
         icon.classList.add('spin-anim');
-        text.textContent = 'Searching Hyderabad...';
-        note.textContent = 'Locating ' + state.homeArea + ' and querying OpenStreetMap restaurants...';
+        text.textContent = 'Loading Nearby Spots...';
+        note.textContent = 'Fetching live restaurants near ' + state.homeArea + '...';
+
         try {
-          // 1. Use exact GPS coordinates if available; otherwise geocode the Hyderabad home area via Nominatim
-          let centerLat = 17.3850;
-          let centerLon = 78.4867;
-          const areaQuery = (state.homeArea || 'Hyderabad').trim();
+          let centerLat = DEFAULT_COORDS.lat;
+          let centerLon = DEFAULT_COORDS.lon;
+          const areaQuery = (state.homeArea || DEFAULT_ORIGIN).trim();
           const activeCoords = overrideCoords || userCoords;
+
           if (activeCoords && typeof activeCoords.lat === 'number' && typeof activeCoords.lon === 'number') {
             centerLat = activeCoords.lat;
             centerLon = activeCoords.lon;
-          } else {
+          } else if (areaQuery.toLowerCase() !== DEFAULT_ORIGIN.toLowerCase()) {
             try {
               const geoCtrl = new AbortController();
               const geoTimer = setTimeout(function () { geoCtrl.abort(); }, 7000);
@@ -780,12 +914,10 @@
                   centerLon = parseFloat(geoData[0].lon);
                 }
               }
-            } catch (geoErr) {
-              // Fall back to Hyderabad center
-            }
+            } catch (e) {}
           }
-          // 2. Query fast exact-match Overpass API (GET avoids CORS preflight) across multiple mirrors
-          const radiusMeters = Math.min(8000, Math.max(2000, Math.round(state.maxDistanceKm * 1000)));
+
+          const radiusMeters = Math.min(12000, Math.max(2500, Math.round(state.maxDistanceKm * 1000)));
           const overpassQuery =
             '[out:json][timeout:15];(' +
             'node["amenity"="restaurant"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
@@ -796,10 +928,9 @@
             'https://lz4.overpass-api.de/api/interpreter',
             'https://overpass.private.coffee/api/interpreter'
           ];
+
           const existingNames = new Set(
-            DEFAULT_RESTAURANTS.concat(state.customRestaurants).map(function (r) {
-              return r.name.toLowerCase();
-            })
+            DEFAULT_RESTAURANTS.concat(state.customRestaurants).map(function (r) { return r.name.toLowerCase(); })
           );
           const seen = new Set();
           const mapped = [];
@@ -809,8 +940,7 @@
             try {
               const ctrl = new AbortController();
               const timer = setTimeout(function () { ctrl.abort(); }, 12000);
-              const url = endpoints[i] + '?data=' + encodeURIComponent(overpassQuery);
-              const res = await fetch(url, { signal: ctrl.signal });
+              const res = await fetch(endpoints[i] + '?data=' + encodeURIComponent(overpassQuery), { signal: ctrl.signal });
               clearTimeout(timer);
               if (res.ok) {
                 const parsed = await res.json();
@@ -819,9 +949,7 @@
                   break;
                 }
               }
-            } catch (epErr) {
-              // Try next mirror
-            }
+            } catch (e) {}
           }
 
           if (data && Array.isArray(data.elements)) {
@@ -843,7 +971,6 @@
                 name.toLowerCase().includes('pure veg') ||
                 name.toLowerCase().includes('udupi') ||
                 name.toLowerCase().includes('tiffin');
-              const cap = parseInt(tags.capacity, 10);
               mapped.push({
                 id: 'osm_' + el.id,
                 name: name,
@@ -851,18 +978,22 @@
                 cuisines: parseOsmCuisines(tags.cuisine, tags.amenity),
                 pureVeg: isPureVeg,
                 distanceKm: dist,
-                costForTwo: null,
+                travelMins: estimateDriveMins(dist),
+                travelEstimated: true,
+                perPerson: null,
                 rating: null,
-                maxGroupSize: !isNaN(cap) && cap >= 2 ? cap : 10,
+                reviewCount: 0,
+                maxGroupSize: 10,
                 hoursLabel: parsedHours.label,
                 schedule: parsedHours.schedule,
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + lat + ',' + lon),
                 source: 'live',
                 custom: false
               });
             });
           }
 
-          // 3. Fast Photon (OpenStreetMap) fallback if Overpass mirrors were busy or rate-limited
+          // Photon backup if Overpass mirrors were busy
           if (mapped.length === 0) {
             const photonQueries = ['restaurant', 'biryani', 'cafe'];
             for (let qIdx = 0; qIdx < photonQueries.length; qIdx++) {
@@ -882,7 +1013,7 @@
                   const name = (props.name || '').trim();
                   if (!name || !coords || coords.length < 2) return;
                   const dist = haversineKm(centerLat, centerLon, coords[1], coords[0]);
-                  if (dist > Math.max(15, state.maxDistanceKm + 3)) return;
+                  if (dist > state.maxDistanceKm) return;
                   const key = name.toLowerCase();
                   if (existingNames.has(key) || seen.has(key)) return;
                   seen.add(key);
@@ -897,43 +1028,44 @@
                     cuisines: parseOsmCuisines(photonQueries[qIdx] + ' ' + name, props.osm_value || 'restaurant'),
                     pureVeg: isPureVeg,
                     distanceKm: dist,
-                    costForTwo: null,
+                    travelMins: estimateDriveMins(dist),
+                    travelEstimated: true,
+                    perPerson: null,
                     rating: null,
+                    reviewCount: 0,
                     maxGroupSize: 10,
                     hoursLabel: 'Hours not listed on OSM',
                     schedule: null,
+                    mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + coords[1] + ',' + coords[0]),
                     source: 'live',
                     custom: false
                   });
                 });
-              } catch (pErr) {
-                // Continue to next keyword
-              }
+              } catch (e) {}
             }
           }
 
-          if (mapped.length === 0) {
-            throw new Error('No live spots returned');
-          }
+          if (mapped.length === 0) throw new Error('No live spots returned');
+
           liveRestaurants = mapped;
-          state.sourceFilter = 'live';
           state.areaFilter = 'ALL';
           visibleLimit = PAGE_SIZE;
-          note.textContent = 'Showing ' + mapped.length + ' live restaurants near ' + areaQuery + ' (switch to All or Curated anytime).';
-          showToast('Updated list with ' + mapped.length + ' live spots near ' + areaQuery + '!');
+          note.textContent = 'Added ' + mapped.length + ' live spots near ' + areaQuery + ' alongside 24 Google Maps-rated restaurants.';
+          showToast('Loaded ' + mapped.length + ' live spots near ' + areaQuery + '!');
         } catch (err) {
-          note.textContent = 'Live OpenStreetMap server is busy or unreachable right now. Showing ' + DEFAULT_RESTAURANTS.length + ' verified Hyderabad spots — you can retry anytime or add your own.';
-          showToast('Live directory unavailable; using built-in Hyderabad spots.');
+          note.textContent = 'Live OpenStreetMap directory busy right now. Showing 24 Google Maps-rated spots around Tellapur & West Hyderabad.';
+          showToast('Live directory busy; showing Google Maps-rated spots.');
         } finally {
           isFetchingLive = false;
           btn.disabled = false;
           icon.classList.remove('spin-anim');
-          text.textContent = liveRestaurants.length > 0 ? 'Refresh Live Hyderabad Spots' : 'Load All Nearby Hyderabad Spots';
+          text.textContent = liveRestaurants.length > 0 ? 'Refresh Live Spots Nearby' : 'Load More Live Spots Nearby';
           renderAll();
         }
       }
+
       function isOpenAt(restaurant, day, timeStr) {
-        if (!restaurant.schedule) return null; // Unknown hours (OSM spot without opening_hours tag)
+        if (!restaurant.schedule) return null;
         const mins = toMinutes(timeStr);
         const windows = restaurant.schedule[day] || restaurant.schedule.default || [['11:00', '23:00']];
         for (let i = 0; i < windows.length; i++) {
@@ -947,141 +1079,92 @@
         }
         return false;
       }
-      function scoreRestaurant(r) {
-        const needsPureVeg = state.friends.some(function (f) { return f.diet === 'Pure Veg'; });
-        const activeFriends = state.friends.filter(function (f) { return f.cuisines.length > 0; });
-        // 1. Food & Diet (30 pts)
-        let dietPts = 12;
-        let dietWarning = false;
-        if (needsPureVeg) {
-          if (r.pureVeg) {
-            dietPts = 12;
-          } else if (r.cuisines.includes('Middle Eastern')) {
-            dietPts = 0;
-            dietWarning = true;
-          } else {
-            dietPts = 6;
-          }
-        }
-        let matchedFriendsCount = 0;
-        let cuisinePts = 18;
-        if (activeFriends.length > 0) {
-          activeFriends.forEach(function (f) {
-            const hasMatch = f.cuisines.some(function (c) { return r.cuisines.includes(c); });
-            if (hasMatch) matchedFriendsCount++;
-          });
-          cuisinePts = Math.round((matchedFriendsCount / activeFriends.length) * 18);
-        } else {
-          matchedFriendsCount = state.friends.length;
-        }
-        const foodScore = dietPts + cuisinePts;
-        // 2. Distance (20 pts) — closer spots score higher
-        let distanceScore = 20;
-        if (r.distanceKm <= state.maxDistanceKm) {
-          distanceScore = Math.round(14 + 6 * (1 - r.distanceKm / Math.max(1, state.maxDistanceKm)));
-        } else {
-          const over = r.distanceKm - state.maxDistanceKm;
-          distanceScore = Math.max(0, Math.round(14 * (1 - over / 6)));
-        }
-        // 3. Timing (20 pts)
-        const openNow = isOpenAt(r, state.day, state.time);
-        const timingScore = openNow === true ? 20 : openNow === null ? 12 : 0;
-        // 4. Budget (15 pts)
-        const perPerson = r.costForTwo ? Math.round(r.costForTwo / 2) : null;
-        let budgetScore = 15;
-        let withinBudget = true;
-        if (perPerson !== null && state.maxBudgetPerPerson < 2500) {
-          if (perPerson <= state.maxBudgetPerPerson) {
-            budgetScore = 15;
-          } else {
-            withinBudget = false;
-            const overBudget = perPerson - state.maxBudgetPerPerson;
-            budgetScore = Math.max(0, Math.round(15 * (1 - overBudget / 800)));
-          }
-        } else if (perPerson === null) {
-          budgetScore = 10;
-        }
-        // 5. Group Size (15 pts)
-        let groupScore = 15;
-        let groupFitLabel = 'Fits ' + state.partySize;
-        if (state.partySize > r.maxGroupSize + 2) {
-          groupScore = 0;
-          groupFitLabel = 'Tight for ' + state.partySize + ' (max ~' + r.maxGroupSize + ')';
-        } else if (state.partySize > r.maxGroupSize) {
-          groupScore = 6;
-          groupFitLabel = 'Call ahead for ' + state.partySize;
-        }
-        const votes = state.votes[r.id] || 0;
-        const vetoed = Boolean(state.vetoes[r.id]);
-        const rawScore = Math.min(100, foodScore + distanceScore + timingScore + budgetScore + groupScore + votes * 3);
-        return {
-          restaurant: r,
-          score: rawScore,
-          foodScore: foodScore,
-          distanceScore: distanceScore,
-          timingScore: timingScore,
-          budgetScore: budgetScore,
-          groupScore: groupScore,
-          openNow: openNow,
-          withinBudget: withinBudget,
-          dietWarning: dietWarning,
-          matchedFriendsCount: matchedFriendsCount,
-          activeFriendsCount: activeFriends.length || state.friends.length,
-          groupFitLabel: groupFitLabel,
-          perPerson: perPerson,
-          votes: votes,
-          vetoed: vetoed
-        };
-      }
-      function getRankedResults() {
+
+      function getFilteredAndRanked() {
         const all = getAllRestaurants();
         const q = (state.searchQuery || '').trim().toLowerCase();
-        let scored = all.map(scoreRestaurant);
+
+        let items = all.map(function (r) {
+          return {
+            restaurant: r,
+            openNow: isOpenAt(r, state.day, state.time),
+            votes: state.votes[r.id] || 0,
+            vetoed: Boolean(state.vetoes[r.id])
+          };
+        });
+
+        // Strict travel time & distance filter
+        items = items.filter(function (i) {
+          return i.restaurant.travelMins <= state.maxTravelMins && i.restaurant.distanceKm <= state.maxDistanceKm;
+        });
+
+        // Source filter
         if (state.sourceFilter === 'curated') {
-          scored = scored.filter(function (i) { return i.restaurant.source === 'curated' || i.restaurant.custom; });
+          items = items.filter(function (i) { return i.restaurant.source === 'curated' || i.restaurant.custom; });
         } else if (state.sourceFilter === 'live') {
-          scored = scored.filter(function (i) { return i.restaurant.source === 'live'; });
+          items = items.filter(function (i) { return i.restaurant.source === 'live'; });
         }
+
+        // Pure Veg filter
+        if (state.pureVegOnly) {
+          items = items.filter(function (i) { return i.restaurant.pureVeg; });
+        }
+
+        // Cuisine options filter (if any selected, restaurant must match at least one)
+        if (state.selectedCuisines.length > 0) {
+          items = items.filter(function (i) {
+            return i.restaurant.cuisines.some(function (c) { return state.selectedCuisines.includes(c); });
+          });
+        }
+
+        // Budget filter
+        if (state.maxBudgetPerPerson < 2500) {
+          items = items.filter(function (i) {
+            return i.restaurant.perPerson === null || i.restaurant.perPerson <= state.maxBudgetPerPerson;
+          });
+        }
+
+        // Group size filter
+        items = items.filter(function (i) {
+          return state.partySize <= (i.restaurant.maxGroupSize || 14) + 2;
+        });
+
+        // Open now filter
+        if (state.hideClosed) {
+          items = items.filter(function (i) { return i.openNow === true; });
+        }
+
+        // Area filter
         if (state.areaFilter && state.areaFilter !== 'ALL') {
-          scored = scored.filter(function (i) { return i.restaurant.area === state.areaFilter; });
+          items = items.filter(function (i) { return i.restaurant.area === state.areaFilter; });
         }
+
+        // Search query
         if (q) {
-          scored = scored.filter(function (i) {
+          items = items.filter(function (i) {
             const r = i.restaurant;
             return r.name.toLowerCase().includes(q) ||
               r.area.toLowerCase().includes(q) ||
               r.cuisines.some(function (c) { return c.toLowerCase().includes(q); });
           });
         }
-        if (state.hideClosed) {
-          scored = scored.filter(function (i) { return i.openNow === true; });
-        }
-        if (state.strictFilters) {
-          scored = scored.filter(function (i) {
-            const distOk = i.restaurant.distanceKm <= state.maxDistanceKm;
-            const budgetOk = i.withinBudget;
-            return distOk && budgetOk;
-          });
-        }
-        scored.sort(function (a, b) {
+
+        // Rank ONLY in the order of rating (highest rating first; vetoed at bottom; review count as tie-breaker)
+        items.sort(function (a, b) {
           if (a.vetoed !== b.vetoed) return a.vetoed ? 1 : -1;
-          if (state.sortBy === 'distance') {
-            return a.restaurant.distanceKm - b.restaurant.distanceKm;
-          }
-          if (state.sortBy === 'price') {
-            const pa = a.perPerson === null ? 99999 : a.perPerson;
-            const pb = b.perPerson === null ? 99999 : b.perPerson;
-            return pa - pb;
-          }
-          if (state.sortBy === 'rating') {
-            return (b.restaurant.rating || 0) - (a.restaurant.rating || 0);
-          }
-          if (b.score !== a.score) return b.score - a.score;
-          return a.restaurant.distanceKm - b.restaurant.distanceKm;
+          const ra = a.restaurant.rating || 0;
+          const rb = b.restaurant.rating || 0;
+          if (rb !== ra) return rb - ra;
+          const ca = a.restaurant.reviewCount || 0;
+          const cb = b.restaurant.reviewCount || 0;
+          if (cb !== ca) return cb - ca;
+          return a.restaurant.travelMins - b.restaurant.travelMins;
         });
-        return scored;
+
+        return items;
       }
-      // Multi-User Session Encoding & Merging
+
+      // Access Lock & Multi-User Share
       function simpleHash(str) {
         let h = 2166136261;
         const clean = String(str || '').trim().toLowerCase();
@@ -1091,6 +1174,7 @@
         }
         return (h >>> 0).toString(36);
       }
+
       function getDirectShareUrl(code) {
         const customBase = (state.hostedBaseUrl || '').trim().replace(/#.*$/, '');
         if (customBase && /^https?:\/\//i.test(customBase)) {
@@ -1103,15 +1187,18 @@
         } catch (e) {}
         return '';
       }
+
       function encodeSessionCode() {
         const payload = {
           h: state.homeArea,
+          tm: state.maxTravelMins,
+          m: state.maxDistanceKm,
           p: state.partySize,
           b: state.maxBudgetPerPerson,
           d: state.day,
           t: state.time,
-          m: state.maxDistanceKm,
-          f: state.friends,
+          cu: state.selectedCuisines,
+          pv: state.pureVegOnly,
           v: state.votes,
           x: state.vetoes,
           c: state.customRestaurants,
@@ -1121,14 +1208,15 @@
         const bytes = new TextEncoder().encode(json);
         let binary = '';
         bytes.forEach(function (b) { binary += String.fromCharCode(b); });
-        return 'TP1:' + btoa(binary);
+        return 'TP2:' + btoa(binary);
       }
+
       function decodeSessionCode(raw) {
         if (!raw) return null;
         let trimmed = raw.trim();
-        const hashIdx = trimmed.indexOf('TP1:');
-        if (hashIdx >= 0) {
-          trimmed = trimmed.slice(hashIdx + 4).split(/\s/)[0];
+        const idx = trimmed.indexOf('TP2:');
+        if (idx >= 0) {
+          trimmed = trimmed.slice(idx + 4).split(/\s/)[0];
         } else {
           return null;
         }
@@ -1136,48 +1224,36 @@
           const binary = atob(trimmed);
           const bytes = new Uint8Array(binary.length);
           for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-          const json = new TextDecoder().decode(bytes);
-          const parsed = JSON.parse(json);
-          if (!parsed || !Array.isArray(parsed.f)) return null;
-          return parsed;
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          return parsed && typeof parsed === 'object' ? parsed : null;
         } catch (e) {
           return null;
         }
       }
+
       function applySharedSession(parsed, mode) {
         if (mode === 'replace') {
-          state.homeArea = parsed.h || state.homeArea;
-          state.partySize = parsed.p || state.partySize;
-          state.maxBudgetPerPerson = parsed.b || state.maxBudgetPerPerson;
-          state.day = parsed.d || state.day;
-          state.time = parsed.t || state.time;
-          state.maxDistanceKm = parsed.m || state.maxDistanceKm;
-          state.friends = parsed.f;
+          if (parsed.h) state.homeArea = parsed.h;
+          if (parsed.tm) state.maxTravelMins = parsed.tm;
+          if (parsed.m) state.maxDistanceKm = parsed.m;
+          if (parsed.p) state.partySize = parsed.p;
+          if (parsed.b) state.maxBudgetPerPerson = parsed.b;
+          if (parsed.d) state.day = parsed.d;
+          if (parsed.t) state.time = parsed.t;
+          if (Array.isArray(parsed.cu)) state.selectedCuisines = parsed.cu;
+          state.pureVegOnly = Boolean(parsed.pv);
           state.votes = parsed.v || {};
           state.vetoes = parsed.x || {};
           state.customRestaurants = Array.isArray(parsed.c) ? parsed.c : [];
-          if (parsed.lk && parsed.lk.enabled && parsed.lk.passHash) {
-            state.accessLock = parsed.lk;
-          }
-          showToast('Loaded shared group session!');
+          if (parsed.lk && parsed.lk.enabled && parsed.lk.passHash) state.accessLock = parsed.lk;
+          showToast('Loaded shared group plan!');
         } else {
-          // Merge mode: combine friends, custom spots, votes & vetoes
-          const existingFriendNames = new Set(state.friends.map(function (f) { return f.name.toLowerCase().trim(); }));
-          let addedFriends = 0;
-          parsed.f.forEach(function (nf) {
-            if (!existingFriendNames.has((nf.name || '').toLowerCase().trim())) {
-              state.friends.push({
-                id: 'f_m_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                name: nf.name,
-                diet: nf.diet || 'Any',
-                cuisines: Array.isArray(nf.cuisines) ? nf.cuisines : []
-              });
-              addedFriends++;
-            }
-          });
-          if (state.friends.length > state.partySize) {
-            state.partySize = Math.min(20, state.friends.length);
+          if (Array.isArray(parsed.cu)) {
+            parsed.cu.forEach(function (c) {
+              if (!state.selectedCuisines.includes(c)) state.selectedCuisines.push(c);
+            });
           }
+          if (parsed.pv) state.pureVegOnly = true;
           if (Array.isArray(parsed.c)) {
             const existingIds = new Set(state.customRestaurants.map(function (r) { return r.id; }));
             parsed.c.forEach(function (cr) {
@@ -1190,10 +1266,44 @@
           Object.keys(parsed.x || {}).forEach(function (id) {
             if (parsed.x[id]) state.vetoes[id] = true;
           });
-          showToast('Merged picks! Added ' + addedFriends + ' new friend(s) & combined votes.');
+          showToast('Merged friend\'s votes & cuisines!');
         }
         renderAll();
       }
+
+      function isSessionUnlocked() {
+        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return true;
+        try {
+          return sessionStorage.getItem('tablepick_unlocked_' + state.accessLock.passHash) === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function markSessionUnlocked() {
+        if (!state.accessLock || !state.accessLock.passHash) return;
+        try {
+          sessionStorage.setItem('tablepick_unlocked_' + state.accessLock.passHash, '1');
+        } catch (e) {}
+      }
+
+      function showAccessLockIfNeeded(forceShow) {
+        const overlay = document.getElementById('accessLockOverlay');
+        if (!forceShow && isSessionUnlocked()) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          return;
+        }
+        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return;
+        const hasAllowed = Array.isArray(state.accessLock.allowed) && state.accessLock.allowed.length > 0;
+        document.getElementById('unlockIdentityWrap').classList.toggle('hidden', !hasAllowed);
+        document.getElementById('unlockErrorMsg').classList.add('hidden');
+        document.getElementById('unlockPasscodeInput').value = '';
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      }
+
       function showToast(msg) {
         const toast = document.getElementById('toast');
         document.getElementById('toastMessage').textContent = msg;
@@ -1205,6 +1315,7 @@
           toast.classList.remove('flex', 'toast-enter');
         }, 2800);
       }
+
       function copyText(text, successMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
@@ -1216,6 +1327,7 @@
           fallbackCopy(text, successMsg);
         }
       }
+
       function fallbackCopy(text, successMsg) {
         try {
           const ta = document.createElement('textarea');
@@ -1231,19 +1343,32 @@
           showToast('Could not copy automatically.');
         }
       }
+
       function copyInviteText(item) {
         const r = item.restaurant;
-        const costLine = item.perPerson ? '~₹' + item.perPerson + '/person (₹' + r.costForTwo + ' for two)' : 'Check menu for pricing';
         const text = [
           '🍽️ Restaurant Plan: ' + r.name + ' (' + r.area + ')',
-          '📅 When: ' + state.day + ' at ' + formatTime12h(state.time),
-          '👥 Group: ' + state.partySize + ' people',
-          '📍 Distance: ' + r.distanceKm + ' km from ' + state.homeArea,
-          '💰 Budget: ' + costLine,
-          '⭐ Match Score: ' + item.score + '% — ' + r.cuisines.join(', ')
-        ].join('\n');
+          r.rating ? '⭐ Rating: ' + r.rating.toFixed(1) + ' (' + (r.reviewCount || 0).toLocaleString('en-IN') + ' reviews)' : '',
+          '🚗 Travel: ' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins (' + r.distanceKm + ' km from ' + state.homeArea + ')',
+          '📅 When: ' + state.day + ' at ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people',
+          r.perPerson ? '💰 Est. Budget: ~₹' + r.perPerson + '/person' : '',
+          '📍 Google Maps: ' + getMapPlaceUrl(r)
+        ].filter(Boolean).join('\n');
         copyText(text, 'Invite copied for ' + r.name + '!');
       }
+
+      function renderCuisines() {
+        const grid = document.getElementById('cuisineOptionsGrid');
+        grid.innerHTML = ALL_CUISINES.map(function (c) {
+          const active = state.selectedCuisines.includes(c);
+          return '<button type="button" data-cuisine="' + escapeHtml(c) + '" class="cuisine-chip px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ' +
+            (active
+              ? 'bg-orange-600 text-white border-orange-600 shadow-xs'
+              : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-orange-300 hover:bg-orange-50') +
+            '">' + escapeHtml(c) + '</button>';
+        }).join('');
+      }
+
       function updateAreaDropdown() {
         const select = document.getElementById('areaFilterSelect');
         const current = state.areaFilter;
@@ -1253,141 +1378,101 @@
             return '<option value="' + escapeHtml(a) + '"' + (a === current ? ' selected' : '') + '>' + escapeHtml(a) + '</option>';
           }).join('');
       }
-      function renderFriends() {
-        const container = document.getElementById('friendsContainer');
-        container.innerHTML = state.friends.map(function (friend, idx) {
-          const isVeg = friend.diet === 'Pure Veg';
-          const cuisineChips = ALL_CUISINES.map(function (c) {
-            const active = friend.cuisines.includes(c);
-            return '<button type="button" data-action="toggle-cuisine" data-friend-id="' + friend.id + '" data-cuisine="' + escapeHtml(c) + '" class="px-2 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ' +
-              (active
-                ? 'bg-orange-600 text-white border-orange-600 shadow-xs'
-                : 'bg-white text-stone-600 border-stone-200 hover:border-orange-300 hover:text-orange-700') +
-              '">' + escapeHtml(c) + '</button>';
-          }).join('');
-          return (
-            '<div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 space-y-2.5">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<div class="flex items-center gap-2 min-w-0 flex-1">' +
-                  '<span class="w-6 h-6 rounded-full bg-orange-100 text-orange-700 text-xs font-bold flex items-center justify-center shrink-0">' + (idx + 1) + '</span>' +
-                  '<input type="text" data-action="rename-friend" data-friend-id="' + friend.id + '" value="' + escapeHtml(friend.name) + '" aria-label="Friend name" class="w-full bg-transparent text-sm font-semibold text-stone-800 border-b border-transparent focus:border-orange-400 focus:outline-none py-0.5 truncate" />' +
-                '</div>' +
-                '<div class="flex items-center gap-1.5 shrink-0">' +
-                  '<button type="button" data-action="toggle-diet" data-friend-id="' + friend.id + '" class="px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ' +
-                    (isVeg
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white text-stone-600 border-stone-200 hover:border-emerald-400') +
-                    '">' + (isVeg ? 'Pure Veg' : 'Any Diet') + '</button>' +
-                  (state.friends.length > 1
-                    ? '<button type="button" data-action="remove-friend" data-friend-id="' + friend.id + '" title="Remove friend" class="w-6 h-6 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>'
-                    : '') +
-                '</div>' +
-              '</div>' +
-              '<div class="flex flex-wrap gap-1.5">' + cuisineChips + '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
+
       function renderTopPick(ranked) {
         const banner = document.getElementById('topPickBanner');
         const winner = ranked.find(function (item) { return !item.vetoed; });
+
         if (!winner) {
           banner.innerHTML =
             '<div class="text-center py-4 space-y-2">' +
-              '<p class="text-sm font-semibold text-amber-300">No matching spots for these filters</p>' +
-              '<p class="text-xs text-stone-300">Try widening your budget, distance, or search query, or unchecking strict filters.</p>' +
+              '<p class="text-sm font-semibold text-amber-300">No restaurants reachable within ' + state.maxTravelMins + ' mins &amp; ' + state.maxDistanceKm + ' km</p>' +
+              '<p class="text-xs text-stone-300">Try increasing Max Travel Time (e.g., 45 mins) or clearing a cuisine filter.</p>' +
             '</div>';
           return;
         }
+
         const r = winner.restaurant;
         const openBadge = winner.openNow === true
           ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300">Open at ' + formatTime12h(state.time) + '</span>'
           : winner.openNow === false
             ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300">Closed at ' + formatTime12h(state.time) + '</span>'
             : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-600 text-stone-200">Check Hours</span>';
+
         banner.innerHTML =
           '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
             '<div class="space-y-2 min-w-0">' +
               '<div class="flex items-center gap-2 flex-wrap">' +
                 '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">' +
-                  '<i data-lucide="sparkles" class="w-3 h-3"></i> Top Group Pick' +
+                  '<i data-lucide="award" class="w-3 h-3"></i> #1 Highest Rated' +
                 '</span>' +
                 openBadge +
                 (r.pureVeg ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-600 text-white">Pure Veg</span>' : '') +
               '</div>' +
               '<h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate">' + escapeHtml(r.name) + '</h2>' +
-              '<p class="text-xs sm:text-sm text-stone-300 flex flex-wrap items-center gap-x-3 gap-y-1">' +
-                '<span>' + escapeHtml(r.area) + ' · ' + r.distanceKm + ' km</span>' +
+              '<p class="text-xs sm:text-sm text-stone-300 flex flex-wrap items-center gap-x-2.5 gap-y-1">' +
+                '<span>' + escapeHtml(r.area) + '</span>' +
                 '<span>·</span>' +
-                '<span>' + (winner.perPerson ? '~₹' + winner.perPerson + '/person' : 'Price N/A') + '</span>' +
-                '<span>·</span>' +
-                '<span>' + escapeHtml(r.cuisines.join(', ')) + '</span>' +
+                '<span>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' min drive (' + r.distanceKm + ' km)</span>' +
+                (r.perPerson ? '<span>·</span><span>~₹' + r.perPerson + '/person</span>' : '') +
               '</p>' +
             '</div>' +
-            '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0">' +
+            '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 shrink-0">' +
               '<div class="text-left sm:text-right">' +
-                '<div class="text-3xl font-black text-amber-400 leading-none">' + winner.score + '%</div>' +
-                '<div class="text-[11px] text-stone-400 font-medium mt-0.5">Group Match</div>' +
+                '<div class="text-3xl font-black text-amber-400 leading-none inline-flex items-center gap-1">' +
+                  (r.rating ? '★ ' + r.rating.toFixed(1) : 'N/A') +
+                '</div>' +
+                '<div class="text-[11px] text-stone-400 font-medium mt-0.5">' + (r.reviewCount ? r.reviewCount.toLocaleString('en-IN') + ' Google reviews' : 'Live OSM Spot') + '</div>' +
               '</div>' +
-              '<button id="copyTopInviteBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-stone-900 hover:bg-stone-100 shadow-sm transition-colors cursor-pointer">' +
-                '<i data-lucide="share-2" class="w-3.5 h-3.5"></i>' +
-                'Copy Invite' +
-              '</button>' +
+              '<div class="flex items-center gap-2">' +
+                '<a href="' + escapeHtml(getMapPlaceUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-orange-600 text-white hover:bg-orange-500 shadow-sm transition-colors">' +
+                  '<i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps' +
+                '</a>' +
+                '<button id="copyTopInviteBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-stone-900 hover:bg-stone-100 shadow-sm transition-colors cursor-pointer">' +
+                  '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copy' +
+                '</button>' +
+              '</div>' +
             '</div>' +
           '</div>';
+
         const copyBtn = document.getElementById('copyTopInviteBtn');
         if (copyBtn) {
-          copyBtn.addEventListener('click', function () {
-            copyInviteText(winner);
-          });
+          copyBtn.addEventListener('click', function () { copyInviteText(winner); });
         }
       }
+
       function renderRestaurants(ranked) {
         const listEl = document.getElementById('restaurantList');
         const countBadge = document.getElementById('resultsCountBadge');
         const vegPill = document.getElementById('vegStatusPill');
-        const cravingsPill = document.getElementById('cravingsSummaryPill');
         const loadMoreWrap = document.getElementById('loadMoreWrap');
         const loadMoreBtn = document.getElementById('loadMoreBtn');
-        const needsPureVeg = state.friends.some(function (f) { return f.diet === 'Pure Veg'; });
-        vegPill.classList.toggle('hidden', !needsPureVeg);
-        const allWanted = [];
-        state.friends.forEach(function (f) {
-          f.cuisines.forEach(function (c) {
-            if (!allWanted.includes(c)) allWanted.push(c);
-          });
-        });
-        cravingsPill.textContent = allWanted.length > 0
-          ? 'Craving: ' + allWanted.slice(0, 3).join(', ') + (allWanted.length > 3 ? ' +' + (allWanted.length - 3) : '')
-          : 'All cuisines';
-        countBadge.textContent = ranked.length + (ranked.length === 1 ? ' spot matched' : ' spots matched');
+
+        vegPill.classList.toggle('hidden', !state.pureVegOnly);
+        countBadge.textContent = ranked.length + (ranked.length === 1 ? ' spot' : ' spots') + ' within ' + state.maxTravelMins + ' mins';
+
         if (ranked.length === 0) {
           listEl.innerHTML =
             '<div class="bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-2">' +
-              '<p class="text-sm font-semibold text-stone-800">No restaurants match your current filters</p>' +
-              '<p class="text-xs text-stone-500">Try clearing the search box, raising your budget/distance slider, or loading live spots for another Hyderabad area.</p>' +
+              '<p class="text-sm font-semibold text-stone-800">No restaurants match your filters within ' + state.maxTravelMins + ' mins</p>' +
+              '<p class="text-xs text-stone-500">Try raising Max Travel Time to 45 mins, clearing a cuisine option, or unchecking Pure Veg Only.</p>' +
             '</div>';
           loadMoreWrap.classList.add('hidden');
           return;
         }
+
         const slice = ranked.slice(0, visibleLimit);
         listEl.innerHTML = slice.map(function (item, idx) {
           const r = item.restaurant;
-          const scoreColor = item.score >= 80
-            ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
-            : item.score >= 55
-              ? 'text-amber-700 bg-amber-50 border-amber-200'
-              : 'text-stone-600 bg-stone-100 border-stone-200';
-          const barColor = item.score >= 80 ? 'bg-emerald-500' : item.score >= 55 ? 'bg-amber-500' : 'bg-stone-400';
-          const distWithin = r.distanceKm <= state.maxDistanceKm;
           const openTag = item.openNow === true
             ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Open at ' + formatTime12h(state.time) + '</span>'
             : item.openNow === false
               ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Closed at ' + formatTime12h(state.time) + '</span>'
               : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-100 text-stone-600"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Hours not listed</span>';
+
           return (
             '<article class="card-hover bg-white rounded-2xl border ' +
-              (item.vetoed ? 'border-stone-200 opacity-55 bg-stone-50' : idx === 0 ? 'border-orange-300 ring-1 ring-orange-100' : 'border-stone-200') +
+              (item.vetoed ? 'border-stone-200 opacity-55 bg-stone-50' : idx === 0 ? 'border-amber-300 ring-1 ring-amber-100' : 'border-stone-200') +
               ' p-4 sm:p-5 space-y-3">' +
               '<div class="flex items-start justify-between gap-3">' +
                 '<div class="min-w-0 space-y-1.5">' +
@@ -1396,41 +1481,44 @@
                     '<h3 class="text-base sm:text-lg font-bold text-stone-900 truncate">' + escapeHtml(r.name) + '</h3>' +
                     (r.source === 'live' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Live OSM</span>' : '') +
                     (r.pureVeg ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800">Pure Veg</span>' : '') +
-                    (item.dietWarning ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-100 text-red-700">Non-Veg Heavy</span>' : '') +
                     (item.vetoed ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-stone-200 text-stone-700">Vetoed</span>' : '') +
                   '</div>' +
+
                   '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600">' +
-                    '<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-stone-400"></i>' + escapeHtml(r.area) + ' · <strong class="' + (distWithin ? 'text-stone-800' : 'text-red-600') + '">' + r.distanceKm + ' km</strong></span>' +
-                    (r.rating ? '<span class="inline-flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i>' + r.rating.toFixed(1) + '</span>' : '') +
-                    (item.perPerson
-                      ? '<span class="inline-flex items-center gap-1"><i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-stone-400"></i><strong class="' + (item.withinBudget ? 'text-stone-800' : 'text-red-600') + '">~₹' + item.perPerson + '/person</strong> (₹' + r.costForTwo + ' for two)</span>'
-                      : '<span class="inline-flex items-center gap-1 text-stone-400"><i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>Price not listed</span>') +
+                    '<span class="inline-flex items-center gap-1 font-semibold text-orange-700"><i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i>' + (r.travelEstimated ? '~' : '') + r.travelMins + ' mins · ' + r.distanceKm + ' km</span>' +
+                    '<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-stone-400"></i>' + escapeHtml(r.area) + '</span>' +
+                    (r.perPerson
+                      ? '<span class="inline-flex items-center gap-1"><i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-stone-400"></i>~₹' + r.perPerson + '/person</span>'
+                      : '<span class="text-stone-400">Price N/A</span>') +
                   '</div>' +
                 '</div>' +
-                '<div class="shrink-0 flex flex-col items-end gap-1">' +
-                  '<div class="px-2.5 py-1 rounded-xl border text-sm font-extrabold ' + scoreColor + '">' + item.score + '%</div>' +
-                  '<div class="w-16 h-1.5 rounded-full bg-stone-100 overflow-hidden">' +
-                    '<div class="score-bar-fill h-full rounded-full ' + barColor + '" style="width:' + item.score + '%"></div>' +
-                  '</div>' +
+
+                '<div class="shrink-0 text-right">' +
+                  (r.rating
+                    ? '<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-sm font-extrabold">★ ' + r.rating.toFixed(1) + '</div>' +
+                      (r.reviewCount ? '<div class="text-[11px] text-stone-400 mt-0.5">' + r.reviewCount.toLocaleString('en-IN') + ' reviews</div>' : '')
+                    : '<div class="px-2.5 py-1 rounded-xl border border-stone-200 bg-stone-100 text-stone-500 text-xs font-semibold">Unrated</div>') +
                 '</div>' +
               '</div>' +
+
               '<div class="flex flex-wrap items-center gap-1.5">' +
                 openTag +
-                '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium ' +
-                  (item.groupScore === 15 ? 'bg-stone-100 text-stone-700' : item.groupScore > 0 ? 'bg-amber-50 text-amber-800' : 'bg-red-50 text-red-700') + '">' +
-                  '<i data-lucide="users" class="w-3.5 h-3.5"></i>' + escapeHtml(item.groupFitLabel) +
-                '</span>' +
                 r.cuisines.map(function (c) {
                   return '<span class="px-2 py-1 rounded-lg text-xs font-medium bg-orange-50 text-orange-800">' + escapeHtml(c) + '</span>';
                 }).join('') +
               '</div>' +
+
               '<div class="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2.5">' +
-                '<div class="text-[11px] text-stone-500 flex flex-wrap items-center gap-x-3 gap-y-1">' +
-                  '<span>Food: <strong class="text-stone-700">' + item.foodScore + '/30</strong></span>' +
-                  '<span>Dist: <strong class="text-stone-700">' + item.distanceScore + '/20</strong></span>' +
-                  '<span>Budget: <strong class="text-stone-700">' + item.budgetScore + '/15</strong></span>' +
-                  '<span>Hours: <strong class="text-stone-700">' + escapeHtml(r.hoursLabel) + '</strong></span>' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<a href="' + escapeHtml(getMapPlaceUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">' +
+                    '<i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Open on Google Maps' +
+                  '</a>' +
+                  '<a href="' + escapeHtml(getDirectionsUrl(r)) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-colors">' +
+                    '<i data-lucide="navigation" class="w-3.5 h-3.5"></i> Directions' +
+                  '</a>' +
+                  '<span class="text-[11px] text-stone-400 hidden sm:inline">' + escapeHtml(r.hoursLabel) + '</span>' +
                 '</div>' +
+
                 '<div class="flex items-center gap-1.5 shrink-0">' +
                   '<button type="button" data-action="upvote" data-id="' + r.id + '" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
                     (item.votes > 0 ? 'bg-orange-50 border-orange-300 text-orange-700' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50') + '">' +
@@ -1450,6 +1538,7 @@
             '</article>'
           );
         }).join('');
+
         if (ranked.length > visibleLimit) {
           loadMoreWrap.classList.remove('hidden');
           loadMoreBtn.textContent = 'Show More (' + (ranked.length - visibleLimit) + ' remaining)';
@@ -1457,213 +1546,162 @@
           loadMoreWrap.classList.add('hidden');
         }
       }
+
       function syncControls() {
         document.getElementById('homeAreaInput').value = state.homeArea;
+        document.getElementById('travelTimeSlider').value = state.maxTravelMins;
+        document.getElementById('travelTimeLabel').textContent = state.maxTravelMins + ' mins';
+        document.getElementById('distanceSlider').value = state.maxDistanceKm;
+        document.getElementById('distanceLabel').textContent = Number(state.maxDistanceKm).toFixed(1) + ' km';
         document.getElementById('partySizeDisplay').textContent = state.partySize;
         document.getElementById('budgetSlider').value = state.maxBudgetPerPerson;
         document.getElementById('budgetLabel').textContent = state.maxBudgetPerPerson >= 2500 ? 'Any' : '₹' + state.maxBudgetPerPerson.toLocaleString('en-IN');
         document.getElementById('daySelect').value = state.day;
         document.getElementById('timeInput').value = state.time;
-        document.getElementById('distanceSlider').value = state.maxDistanceKm;
-        document.getElementById('distanceLabel').textContent = Number(state.maxDistanceKm).toFixed(1) + ' km';
+        document.getElementById('pureVegCheckbox').checked = state.pureVegOnly;
         document.getElementById('hideClosedCheckbox').checked = state.hideClosed;
-        document.getElementById('strictFiltersCheckbox').checked = state.strictFilters;
         document.getElementById('searchInput').value = state.searchQuery;
-        document.getElementById('sortSelect').value = state.sortBy;
+
         document.getElementById('liveCriteriaTag').textContent =
           state.partySize + (state.partySize === 1 ? ' person' : ' people') + ' · ' + state.day + ' ' + formatTime12h(state.time);
+
         const totalLoaded = getAllRestaurants().length;
-        const dirBadge = document.getElementById('directoryStatusBadge');
-        dirBadge.textContent = liveRestaurants.length > 0
+        document.getElementById('directoryStatusBadge').textContent = liveRestaurants.length > 0
           ? totalLoaded + ' spots (' + liveRestaurants.length + ' live)'
-          : totalLoaded + ' curated';
+          : DEFAULT_RESTAURANTS.length + ' Maps spots';
+
+        document.querySelectorAll('.travel-preset-btn').forEach(function (btn) {
+          const active = parseInt(btn.getAttribute('data-mins'), 10) === state.maxTravelMins;
+          btn.className = 'travel-preset-btn px-2 py-1 rounded-lg text-xs border transition-colors cursor-pointer ' +
+            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
+        });
+
         document.querySelectorAll('.meal-preset-btn').forEach(function (btn) {
-          const isActive = btn.getAttribute('data-time') === state.time;
-          btn.className = 'meal-preset-btn px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ' +
-            (isActive
-              ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold'
-              : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 hover:bg-orange-50');
+          const active = btn.getAttribute('data-time') === state.time;
+          btn.className = 'meal-preset-btn px-2 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ' +
+            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
         });
+
         document.querySelectorAll('.budget-preset-btn').forEach(function (btn) {
-          const val = parseInt(btn.getAttribute('data-budget'), 10);
-          const isActive = val === state.maxBudgetPerPerson;
-          btn.className = 'budget-preset-btn px-2 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ' +
-            (isActive
-              ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold'
-              : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300');
+          const active = parseInt(btn.getAttribute('data-budget'), 10) === state.maxBudgetPerPerson;
+          btn.className = 'budget-preset-btn px-2 py-1 rounded-lg text-xs border transition-colors cursor-pointer ' +
+            (active ? 'border-orange-500 bg-orange-50 text-orange-700 font-semibold' : 'border-stone-200 bg-stone-50 text-stone-700 hover:border-orange-300 font-medium');
         });
+
         document.querySelectorAll('.source-pill').forEach(function (btn) {
           const active = btn.getAttribute('data-source') === state.sourceFilter;
           btn.className = 'source-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ' +
             (active ? 'bg-stone-900 text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200');
         });
       }
+
       function renderAll() {
         syncControls();
+        renderCuisines();
         updateAreaDropdown();
-        renderFriends();
-        const ranked = getRankedResults();
+        const ranked = getFilteredAndRanked();
         renderTopPick(ranked);
         renderRestaurants(ranked);
         saveState();
-        if (window.lucide && window.lucide.createIcons) {
-          window.lucide.createIcons();
-        }
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
       }
-      // Spin Wheel Drawing & Animation
+
+      // Spin Wheel
       const WHEEL_COLORS = ['#ea580c', '#0d9488', '#d97706', '#4f46e5', '#e11d48', '#059669'];
+
       function drawWheel() {
         const canvas = document.getElementById('wheelCanvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        const radius = Math.min(cx, cy) - 6;
+        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, radius = Math.min(cx, cy) - 6;
         ctx.clearRect(0, 0, w, h);
+
         if (wheelCandidates.length === 0) {
           ctx.fillStyle = '#e7e5e4';
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#57534e';
-          ctx.font = 'bold 14px Inter, sans-serif';
-          ctx.textAlign = 'center';
+          ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#57534e'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.textAlign = 'center';
           ctx.fillText('No spots to spin', cx, cy);
           return;
         }
+
         const sliceAngle = (Math.PI * 2) / wheelCandidates.length;
         wheelCandidates.forEach(function (item, i) {
           const start = wheelAngle + i * sliceAngle - Math.PI / 2;
           const end = start + sliceAngle;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, radius, start, end);
-          ctx.closePath();
-          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-          ctx.fill();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(start + sliceAngle / 2);
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '600 12px Inter, sans-serif';
-          const label = item.restaurant.name.length > 16
-            ? item.restaurant.name.slice(0, 15) + '…'
-            : item.restaurant.name;
-          ctx.fillText(label, radius - 14, 4);
-          ctx.restore();
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, start, end); ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + sliceAngle / 2);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#ffffff'; ctx.font = '600 12px Inter, sans-serif';
+          const label = item.restaurant.name.length > 16 ? item.restaurant.name.slice(0, 15) + '…' : item.restaurant.name;
+          ctx.fillText(label, radius - 14, 4); ctx.restore();
         });
-        ctx.beginPath();
-        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-        ctx.fillStyle = '#1c1917';
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 3;
-        ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.fillStyle = '#1c1917'; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
       }
+
       function openWheelModal() {
-        const ranked = getRankedResults().filter(function (item) { return !item.vetoed; });
-        const openOnes = ranked.filter(function (item) { return item.openNow !== false; });
-        wheelCandidates = (openOnes.length >= 2 ? openOnes : ranked).slice(0, 6);
+        const ranked = getFilteredAndRanked().filter(function (i) { return !i.vetoed; });
+        wheelCandidates = ranked.slice(0, 6);
         const subtitle = document.getElementById('wheelSubtitle');
         const spinBtn = document.getElementById('spinNowBtn');
-        const resultBox = document.getElementById('wheelResultBox');
-        resultBox.classList.add('hidden');
+        document.getElementById('wheelResultBox').classList.add('hidden');
         lastWheelWinner = null;
+
         if (wheelCandidates.length === 0) {
-          subtitle.textContent = 'No eligible restaurants available. Adjust your filters first.';
+          subtitle.textContent = 'No eligible restaurants. Raise your travel time or adjust filters.';
           spinBtn.disabled = true;
         } else {
-          subtitle.textContent = 'Spinning among your top ' + wheelCandidates.length + ' matching spots.';
+          subtitle.textContent = 'Spinning among your top ' + wheelCandidates.length + ' highest-rated spots.';
           spinBtn.disabled = false;
         }
+
         const modal = document.getElementById('wheelModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
         drawWheel();
       }
+
       function spinWheel() {
         if (isSpinning || wheelCandidates.length === 0) return;
         if (wheelAnimId) cancelAnimationFrame(wheelAnimId);
         isSpinning = true;
         const spinBtn = document.getElementById('spinNowBtn');
-        spinBtn.disabled = true;
-        spinBtn.textContent = 'Spinning...';
+        spinBtn.disabled = true; spinBtn.textContent = 'Spinning...';
         document.getElementById('wheelResultBox').classList.add('hidden');
+
         const startAngle = wheelAngle;
         const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
-        const duration = 3200;
+        const duration = 3000;
         const startTime = performance.now();
+
         function animate(now) {
-          const elapsed = now - startTime;
-          const t = Math.min(1, elapsed / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          wheelAngle = startAngle + extraSpins * eased;
+          const t = Math.min(1, (now - startTime) / duration);
+          wheelAngle = startAngle + extraSpins * (1 - Math.pow(1 - t, 3));
           drawWheel();
           if (t < 1) {
             wheelAnimId = requestAnimationFrame(animate);
           } else {
-            wheelAnimId = null;
-            isSpinning = false;
-            spinBtn.disabled = false;
-            spinBtn.textContent = 'Spin Again';
+            wheelAnimId = null; isSpinning = false;
+            spinBtn.disabled = false; spinBtn.textContent = 'Spin Again';
             const sliceAngle = (Math.PI * 2) / wheelCandidates.length;
             const normalized = ((2 * Math.PI - (wheelAngle % (Math.PI * 2))) + 2 * Math.PI) % (Math.PI * 2);
-            const winnerIdx = Math.floor(normalized / sliceAngle) % wheelCandidates.length;
-            lastWheelWinner = wheelCandidates[winnerIdx];
+            lastWheelWinner = wheelCandidates[Math.floor(normalized / sliceAngle) % wheelCandidates.length];
             if (lastWheelWinner) {
               const r = lastWheelWinner.restaurant;
               document.getElementById('wheelWinnerName').textContent = r.name;
               document.getElementById('wheelWinnerMeta').textContent =
-                r.area + ' · ' + r.distanceKm + ' km · ' +
-                (lastWheelWinner.perPerson ? '~₹' + lastWheelWinner.perPerson + '/person · ' : '') +
-                lastWheelWinner.score + '% match';
+                (r.rating ? '★ ' + r.rating.toFixed(1) + ' · ' : '') + r.travelMins + ' mins · ' + r.area;
               document.getElementById('wheelResultBox').classList.remove('hidden');
-              if (typeof window.confetti === 'function') {
-                window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
-              }
+              if (typeof window.confetti === 'function') window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
             }
           }
         }
         wheelAnimId = requestAnimationFrame(animate);
       }
-      // Access Lock helpers
-      function isSessionUnlocked() {
-        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return true;
-        try {
-          return sessionStorage.getItem('tablepick_unlocked_' + state.accessLock.passHash) === '1';
-        } catch (e) {
-          return false;
-        }
-      }
-      function markSessionUnlocked() {
-        if (!state.accessLock || !state.accessLock.passHash) return;
-        try {
-          sessionStorage.setItem('tablepick_unlocked_' + state.accessLock.passHash, '1');
-        } catch (e) {}
-      }
-      function showAccessLockIfNeeded(forceShow) {
-        const overlay = document.getElementById('accessLockOverlay');
-        if (!forceShow && isSessionUnlocked()) {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flex');
-          return;
-        }
-        if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) return;
-        const hasAllowed = Array.isArray(state.accessLock.allowed) && state.accessLock.allowed.length > 0;
-        document.getElementById('unlockIdentityWrap').classList.toggle('hidden', !hasAllowed);
-        document.getElementById('unlockErrorMsg').classList.add('hidden');
-        document.getElementById('unlockPasscodeInput').value = '';
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
-      }
-      // Share Modal helpers
+
       function openShareModal() {
         document.getElementById('generatedSessionCode').value = encodeSessionCode();
         document.getElementById('hostedBaseUrlInput').value = state.hostedBaseUrl || (function () {
@@ -1680,14 +1718,14 @@
         document.getElementById('importErrorMsg').classList.add('hidden');
         setShareTab('send');
         const modal = document.getElementById('shareModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
       }
+
       function closeShareModal() {
         const modal = document.getElementById('shareModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
       }
+
       function setShareTab(tab) {
         const tabs = {
           send: [document.getElementById('shareTabSend'), document.getElementById('shareSendPanel')],
@@ -1702,39 +1740,35 @@
           tabs[k][1].classList.toggle('hidden', !active);
         });
       }
+
       function buildModalCuisineCheckboxes() {
-        const container = document.getElementById('modalCuisineOptions');
-        container.innerHTML = ALL_CUISINES.map(function (c) {
-          return (
-            '<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer hover:border-orange-300">' +
-              '<input type="checkbox" name="modalCuisine" value="' + escapeHtml(c) + '" class="accent-orange-600 rounded" />' +
-              '<span>' + escapeHtml(c) + '</span>' +
-            '</label>'
-          );
+        document.getElementById('modalCuisineOptions').innerHTML = ALL_CUISINES.map(function (c) {
+          return '<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-medium text-stone-700 cursor-pointer hover:border-orange-300">' +
+            '<input type="checkbox" name="modalCuisine" value="' + escapeHtml(c) + '" class="accent-orange-600 rounded" />' +
+            '<span>' + escapeHtml(c) + '</span></label>';
         }).join('');
       }
+
       function closeAddModal() {
         const modal = document.getElementById('addModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
         document.getElementById('cuisineError').classList.add('hidden');
       }
+
       function closeWheelModal() {
-        if (wheelAnimId) {
-          cancelAnimationFrame(wheelAnimId);
-          wheelAnimId = null;
-        }
+        if (wheelAnimId) { cancelAnimationFrame(wheelAnimId); wheelAnimId = null; }
         isSpinning = false;
         const modal = document.getElementById('wheelModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
       }
+
       // Event Listeners
       document.getElementById('homeAreaInput').addEventListener('change', function (e) {
         userCoords = null;
-        state.homeArea = e.target.value.trim() || 'Jubilee Hills';
+        state.homeArea = e.target.value.trim() || DEFAULT_ORIGIN;
         saveState();
       });
+
       document.getElementById('useGpsBtn').addEventListener('click', function () {
         const gpsBtn = document.getElementById('useGpsBtn');
         const note = document.getElementById('liveFetchNote');
@@ -1752,100 +1786,138 @@
             try {
               const revCtrl = new AbortController();
               const revTimer = setTimeout(function () { revCtrl.abort(); }, 6000);
-              const revUrl = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' +
-                encodeURIComponent(userCoords.lat) + '&lon=' + encodeURIComponent(userCoords.lon);
-              const revRes = await fetch(revUrl, { signal: revCtrl.signal });
+              const revRes = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' +
+                encodeURIComponent(userCoords.lat) + '&lon=' + encodeURIComponent(userCoords.lon), { signal: revCtrl.signal });
               clearTimeout(revTimer);
               if (revRes.ok) {
                 const revData = await revRes.json();
                 const addr = revData.address || {};
                 detectedLabel = addr.suburb || addr.neighbourhood || addr.city_district || addr.road || 'My GPS Location';
               }
-            } catch (e) {
-              // Keep generic GPS label
-            }
+            } catch (e) {}
             state.homeArea = detectedLabel;
             document.getElementById('homeAreaInput').value = detectedLabel;
             saveState();
             gpsBtn.disabled = false;
             showToast('Location detected: ' + detectedLabel);
-            fetchLiveHyderabadRestaurants(userCoords);
+            fetchLiveNearbyRestaurants(userCoords);
           },
           function () {
             gpsBtn.disabled = false;
-            note.textContent = 'Location permission was denied or unavailable. Type your area manually or try GPS on your hosted GitHub Pages link.';
+            note.textContent = 'Location permission denied or unavailable. Using ' + state.homeArea + '.';
             showToast('Could not access GPS location.');
           },
           { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
         );
       });
+
       document.getElementById('fetchLiveBtn').addEventListener('click', function () {
-        state.homeArea = document.getElementById('homeAreaInput').value.trim() || 'Jubilee Hills';
+        state.homeArea = document.getElementById('homeAreaInput').value.trim() || DEFAULT_ORIGIN;
         saveState();
-        fetchLiveHyderabadRestaurants();
+        fetchLiveNearbyRestaurants();
       });
+
+      document.getElementById('travelTimeSlider').addEventListener('input', function (e) {
+        state.maxTravelMins = parseInt(e.target.value, 10);
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      document.getElementById('travelTimePresets').addEventListener('click', function (e) {
+        const btn = e.target.closest('.travel-preset-btn');
+        if (!btn) return;
+        state.maxTravelMins = parseInt(btn.getAttribute('data-mins'), 10);
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      document.getElementById('distanceSlider').addEventListener('input', function (e) {
+        state.maxDistanceKm = parseFloat(e.target.value);
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      document.getElementById('cuisineOptionsGrid').addEventListener('click', function (e) {
+        const btn = e.target.closest('.cuisine-chip');
+        if (!btn) return;
+        const c = btn.getAttribute('data-cuisine');
+        const idx = state.selectedCuisines.indexOf(c);
+        if (idx >= 0) state.selectedCuisines.splice(idx, 1);
+        else state.selectedCuisines.push(c);
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      document.getElementById('clearCuisinesBtn').addEventListener('click', function () {
+        state.selectedCuisines = [];
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
+      document.getElementById('pureVegCheckbox').addEventListener('change', function (e) {
+        state.pureVegOnly = e.target.checked;
+        visibleLimit = PAGE_SIZE;
+        renderAll();
+      });
+
       document.getElementById('decPeopleBtn').addEventListener('click', function () {
         state.partySize = Math.max(1, state.partySize - 1);
         renderAll();
       });
+
       document.getElementById('incPeopleBtn').addEventListener('click', function () {
         state.partySize = Math.min(20, state.partySize + 1);
         renderAll();
       });
+
       document.getElementById('budgetSlider').addEventListener('input', function (e) {
         state.maxBudgetPerPerson = parseInt(e.target.value, 10);
+        visibleLimit = PAGE_SIZE;
         renderAll();
       });
+
       document.getElementById('budgetPresets').addEventListener('click', function (e) {
         const btn = e.target.closest('.budget-preset-btn');
         if (!btn) return;
         state.maxBudgetPerPerson = parseInt(btn.getAttribute('data-budget'), 10);
+        visibleLimit = PAGE_SIZE;
         renderAll();
       });
+
       document.getElementById('daySelect').addEventListener('change', function (e) {
         state.day = e.target.value;
         renderAll();
       });
+
       document.getElementById('timeInput').addEventListener('input', function (e) {
-        if (e.target.value) {
-          state.time = e.target.value;
-          renderAll();
-        }
+        if (e.target.value) { state.time = e.target.value; renderAll(); }
       });
+
       document.getElementById('mealPresets').addEventListener('click', function (e) {
         const btn = e.target.closest('.meal-preset-btn');
         if (!btn) return;
         state.time = btn.getAttribute('data-time');
         renderAll();
       });
-      document.getElementById('distanceSlider').addEventListener('input', function (e) {
-        state.maxDistanceKm = parseFloat(e.target.value);
-        renderAll();
-      });
+
       document.getElementById('hideClosedCheckbox').addEventListener('change', function (e) {
         state.hideClosed = e.target.checked;
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
-      document.getElementById('strictFiltersCheckbox').addEventListener('change', function (e) {
-        state.strictFilters = e.target.checked;
-        visibleLimit = PAGE_SIZE;
-        renderAll();
-      });
+
       document.getElementById('searchInput').addEventListener('input', function (e) {
         state.searchQuery = e.target.value;
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
+
       document.getElementById('areaFilterSelect').addEventListener('change', function (e) {
         state.areaFilter = e.target.value;
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
-      document.getElementById('sortSelect').addEventListener('change', function (e) {
-        state.sortBy = e.target.value;
-        renderAll();
-      });
+
       document.getElementById('sourceFilterGroup').addEventListener('click', function (e) {
         const btn = e.target.closest('.source-pill');
         if (!btn) return;
@@ -1853,53 +1925,12 @@
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
+
       document.getElementById('loadMoreBtn').addEventListener('click', function () {
         visibleLimit += PAGE_SIZE;
         renderAll();
       });
-      document.getElementById('addFriendBtn').addEventListener('click', function () {
-        const nextNum = state.friends.length + 1;
-        state.friends.push({
-          id: 'f' + Date.now(),
-          name: 'Friend ' + nextNum,
-          diet: 'Any',
-          cuisines: []
-        });
-        if (state.friends.length > state.partySize) {
-          state.partySize = Math.min(20, state.friends.length);
-        }
-        renderAll();
-      });
-      document.getElementById('friendsContainer').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        const action = btn.getAttribute('data-action');
-        const fid = btn.getAttribute('data-friend-id');
-        const friend = state.friends.find(function (f) { return f.id === fid; });
-        if (!friend) return;
-        if (action === 'toggle-cuisine') {
-          const cuisine = btn.getAttribute('data-cuisine');
-          const idx = friend.cuisines.indexOf(cuisine);
-          if (idx >= 0) friend.cuisines.splice(idx, 1);
-          else friend.cuisines.push(cuisine);
-          renderAll();
-        } else if (action === 'toggle-diet') {
-          friend.diet = friend.diet === 'Pure Veg' ? 'Any' : 'Pure Veg';
-          renderAll();
-        } else if (action === 'remove-friend' && state.friends.length > 1) {
-          state.friends = state.friends.filter(function (f) { return f.id !== fid; });
-          renderAll();
-        }
-      });
-      document.getElementById('friendsContainer').addEventListener('input', function (e) {
-        if (e.target.getAttribute('data-action') !== 'rename-friend') return;
-        const fid = e.target.getAttribute('data-friend-id');
-        const friend = state.friends.find(function (f) { return f.id === fid; });
-        if (friend) {
-          friend.name = e.target.value;
-          saveState();
-        }
-      });
+
       document.getElementById('restaurantList').addEventListener('click', function (e) {
         const btn = e.target.closest('[data-action]');
         if (!btn) return;
@@ -1914,12 +1945,12 @@
           renderAll();
         } else if (action === 'delete-spot') {
           state.customRestaurants = state.customRestaurants.filter(function (r) { return r.id !== id; });
-          delete state.votes[id];
-          delete state.vetoes[id];
+          delete state.votes[id]; delete state.vetoes[id];
           showToast('Removed custom spot.');
           renderAll();
         }
       });
+
       // Share Modal Events
       document.getElementById('openShareModalBtn').addEventListener('click', openShareModal);
       document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
@@ -1927,34 +1958,48 @@
       document.getElementById('shareTabMerge').addEventListener('click', function () { setShareTab('merge'); });
       document.getElementById('shareTabLock').addEventListener('click', function () { setShareTab('lock'); });
       document.getElementById('hostedBaseUrlInput').addEventListener('input', function (e) {
-        state.hostedBaseUrl = e.target.value.trim();
-        saveState();
+        state.hostedBaseUrl = e.target.value.trim(); saveState();
       });
       document.getElementById('copyDirectLinkBtn').addEventListener('click', function () {
         const code = encodeSessionCode();
         const url = getDirectShareUrl(code);
-        if (url) {
-          copyText(url, 'Direct shareable link copied!');
-        } else {
-          copyText('#session=' + encodeURIComponent(code), 'Session hash copied! Host tablepick.html & enter its URL above for a clickable link.');
-        }
+        if (url) copyText(url, 'Direct shareable link copied!');
+        else copyText('#session=' + encodeURIComponent(code), 'Session hash copied! Enter your hosted URL above for a clickable link.');
       });
       document.getElementById('copySessionCodeBtn').addEventListener('click', function () {
-        copyText(encodeSessionCode(), 'Session code copied! Share it with your friends.');
+        copyText(encodeSessionCode(), 'Session code copied!');
       });
       document.getElementById('copyWhatsappShareBtn').addEventListener('click', function () {
-        const ranked = getRankedResults();
+        const ranked = getFilteredAndRanked();
         const top = ranked.find(function (i) { return !i.vetoed; });
         const code = encodeSessionCode();
         const directUrl = getDirectShareUrl(code);
         const msg = [
-          '🍽️ Help pick our Hyderabad restaurant on TablePick!',
-          '📅 ' + state.day + ' at ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people · 💰 Budget: ' + (state.maxBudgetPerPerson >= 2500 ? 'Any' : '₹' + state.maxBudgetPerPerson + '/person'),
-          top ? '🏆 Current Top Pick: ' + top.restaurant.name + ' (' + top.score + '% match)' : '',
+          '🍽️ Help pick our restaurant near ' + state.homeArea + '!',
+          '🚗 Within ' + state.maxTravelMins + ' mins · 📅 ' + state.day + ' ' + formatTime12h(state.time) + ' · 👥 ' + state.partySize + ' people',
+          top ? '⭐ Top Rated: ' + top.restaurant.name + ' (★ ' + (top.restaurant.rating ? top.restaurant.rating.toFixed(1) : 'N/A') + ')' : '',
           '',
-          directUrl ? '🔗 Open directly: ' + directUrl : 'Paste this code in TablePick → Share & Sync → Import / Merge:\n' + code
+          directUrl ? '🔗 Open directly: ' + directUrl : 'Paste this code in Share & Sync → Import / Merge:\n' + code
         ].filter(Boolean).join('\n');
         copyText(msg, 'WhatsApp invite copied!');
+      });
+      document.getElementById('mergeSessionBtn').addEventListener('click', function () {
+        const parsed = decodeSessionCode(document.getElementById('importSessionInput').value);
+        const err = document.getElementById('importErrorMsg');
+        if (!parsed) { err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        applySharedSession(parsed, 'merge');
+        document.getElementById('importSessionInput').value = '';
+        closeShareModal();
+      });
+      document.getElementById('replaceSessionBtn').addEventListener('click', function () {
+        const parsed = decodeSessionCode(document.getElementById('importSessionInput').value);
+        const err = document.getElementById('importErrorMsg');
+        if (!parsed) { err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        applySharedSession(parsed, 'replace');
+        document.getElementById('importSessionInput').value = '';
+        closeShareModal();
       });
       document.getElementById('saveLockBtn').addEventListener('click', function () {
         const enabled = document.getElementById('lockEnabledCheckbox').checked;
@@ -1962,15 +2007,13 @@
         const allowedRaw = document.getElementById('lockAllowedListInput').value;
         const err = document.getElementById('lockConfigError');
         if (enabled && !passRaw && !(state.accessLock && state.accessLock.passHash)) {
-          err.classList.remove('hidden');
-          return;
+          err.classList.remove('hidden'); return;
         }
         err.classList.add('hidden');
-        const allowedArr = allowedRaw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
         state.accessLock = {
           enabled: enabled,
           passHash: passRaw ? simpleHash(passRaw) : (state.accessLock ? state.accessLock.passHash : ''),
-          allowed: allowedArr
+          allowed: allowedRaw.split(',').map(function (x) { return x.trim(); }).filter(Boolean)
         };
         if (enabled) markSessionUnlocked();
         saveState();
@@ -1979,8 +2022,7 @@
       });
       document.getElementById('previewLockBtn').addEventListener('click', function () {
         if (!state.accessLock || !state.accessLock.enabled || !state.accessLock.passHash) {
-          showToast('Enable and save an access lock first.');
-          return;
+          showToast('Enable and save an access lock first.'); return;
         }
         closeShareModal();
         showAccessLockIfNeeded(true);
@@ -1991,94 +2033,67 @@
         const passVal = document.getElementById('unlockPasscodeInput').value.trim();
         const idVal = document.getElementById('unlockIdentityInput').value.trim().toLowerCase();
         const allowed = (state.accessLock && Array.isArray(state.accessLock.allowed)) ? state.accessLock.allowed : [];
-        if (allowed.length > 0) {
-          const match = allowed.some(function (a) { return a.toLowerCase() === idVal; });
-          if (!match) {
-            errEl.textContent = "That name/email is not on this group's invite list.";
-            errEl.classList.remove('hidden');
-            return;
-          }
+        if (allowed.length > 0 && !allowed.some(function (a) { return a.toLowerCase() === idVal; })) {
+          errEl.textContent = "That name/email is not on this group's invite list.";
+          errEl.classList.remove('hidden'); return;
         }
         if (simpleHash(passVal) !== state.accessLock.passHash) {
           errEl.textContent = 'Incorrect group passcode. Please try again.';
-          errEl.classList.remove('hidden');
-          return;
+          errEl.classList.remove('hidden'); return;
         }
         errEl.classList.add('hidden');
         markSessionUnlocked();
         const overlay = document.getElementById('accessLockOverlay');
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
+        overlay.classList.add('hidden'); overlay.classList.remove('flex');
         showToast('Welcome! Group plan unlocked.');
       });
-      document.getElementById('mergeSessionBtn').addEventListener('click', function () {
-        const raw = document.getElementById('importSessionInput').value;
-        const parsed = decodeSessionCode(raw);
-        const err = document.getElementById('importErrorMsg');
-        if (!parsed) {
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-        applySharedSession(parsed, 'merge');
-        document.getElementById('importSessionInput').value = '';
-        closeShareModal();
-      });
-      document.getElementById('replaceSessionBtn').addEventListener('click', function () {
-        const raw = document.getElementById('importSessionInput').value;
-        const parsed = decodeSessionCode(raw);
-        const err = document.getElementById('importErrorMsg');
-        if (!parsed) {
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-        applySharedSession(parsed, 'replace');
-        document.getElementById('importSessionInput').value = '';
-        closeShareModal();
-      });
+
       // Add Spot Modal Events
       document.getElementById('openAddModalBtn').addEventListener('click', function () {
         const modal = document.getElementById('addModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
       });
       document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
       document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
       document.getElementById('addSpotForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const checkedCuisines = Array.from(document.querySelectorAll('input[name="modalCuisine"]:checked'))
-          .map(function (el) { return el.value; });
+        const checkedCuisines = Array.from(document.querySelectorAll('input[name="modalCuisine"]:checked')).map(function (el) { return el.value; });
         const errEl = document.getElementById('cuisineError');
-        if (checkedCuisines.length === 0) {
-          errEl.classList.remove('hidden');
-          return;
-        }
+        if (checkedCuisines.length === 0) { errEl.classList.remove('hidden'); return; }
         errEl.classList.add('hidden');
+
         const openTime = document.getElementById('spotOpen').value || '11:00';
         const closeTime = document.getElementById('spotClose').value || '23:00';
+        const name = document.getElementById('spotName').value.trim();
+        const area = document.getElementById('spotArea').value.trim();
+        const mapUrlInput = document.getElementById('spotMapUrl').value.trim();
+
         const newSpot = {
           id: 'custom_' + Date.now(),
-          name: document.getElementById('spotName').value.trim(),
-          area: document.getElementById('spotArea').value.trim(),
+          name: name,
+          area: area,
           cuisines: checkedCuisines,
           pureVeg: document.getElementById('spotPureVeg').checked,
-          distanceKm: parseFloat(document.getElementById('spotDistance').value) || 2.0,
-          costForTwo: parseInt(document.getElementById('spotCost').value, 10) || 1000,
-          rating: 4.5,
-          maxGroupSize: parseInt(document.getElementById('spotMaxGroup').value, 10) || 10,
+          travelMins: parseInt(document.getElementById('spotTravelMins').value, 10) || 15,
+          distanceKm: parseFloat(document.getElementById('spotDistance').value) || 5.0,
+          rating: parseFloat(document.getElementById('spotRating').value) || 4.5,
+          reviewCount: 0,
+          perPerson: parseInt(document.getElementById('spotCost').value, 10) || 500,
+          maxGroupSize: 12,
           hoursLabel: 'Daily ' + formatTime12h(openTime) + ' – ' + formatTime12h(closeTime),
           schedule: { default: [[openTime, closeTime]] },
+          mapUrl: mapUrlInput || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ', ' + area + ', Hyderabad')),
           source: 'curated',
           custom: true
         };
+
         state.customRestaurants.unshift(newSpot);
         document.getElementById('addSpotForm').reset();
         closeAddModal();
         showToast('Added ' + newSpot.name + '!');
         renderAll();
       });
-      // Wheel & Reset Events
+
       document.getElementById('openWheelBtn').addEventListener('click', openWheelModal);
       document.getElementById('closeWheelModalBtn').addEventListener('click', closeWheelModal);
       document.getElementById('spinNowBtn').addEventListener('click', spinWheel);
@@ -2088,28 +2103,22 @@
       document.getElementById('resetAllBtn').addEventListener('click', function () {
         state = getDefaultState();
         visibleLimit = PAGE_SIZE;
-        showToast('Reset to default group settings.');
+        showToast('Reset to Rajapushpa Greendale defaults (30 mins · 15 km).');
         renderAll();
       });
-      // Backdrop modal close
-      document.getElementById('shareModal').addEventListener('click', function (e) {
-        if (e.target === this) closeShareModal();
-      });
-      document.getElementById('addModal').addEventListener('click', function (e) {
-        if (e.target === this) closeAddModal();
-      });
-      document.getElementById('wheelModal').addEventListener('click', function (e) {
-        if (e.target === this) closeWheelModal();
-      });
-      // Check URL hash for shared session on startup
+
+      document.getElementById('shareModal').addEventListener('click', function (e) { if (e.target === this) closeShareModal(); });
+      document.getElementById('addModal').addEventListener('click', function (e) { if (e.target === this) closeAddModal(); });
+      document.getElementById('wheelModal').addEventListener('click', function (e) { if (e.target === this) closeWheelModal(); });
+
+      // Load shared session from URL hash if present
       try {
-        if (window.location.hash && window.location.hash.includes('TP1:')) {
+        if (window.location.hash && window.location.hash.includes('TP2:')) {
           const parsedHash = decodeSessionCode(decodeURIComponent(window.location.hash));
           if (parsedHash) applySharedSession(parsedHash, 'replace');
         }
-      } catch (e) {
-        // Ignore hash parse errors
-      }
+      } catch (e) {}
+
       // Init
       buildModalCuisineCheckboxes();
       renderAll();
