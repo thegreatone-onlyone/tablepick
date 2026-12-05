@@ -141,8 +141,8 @@
 
       <p id="liveFetchNote" class="text-xs text-stone-500 -mt-2">Pre-loaded with 30 Google Maps-rated spots around Rajapushpa Greendale, Tellapur with driving times, delivery channels &amp; map links. Click <strong>Load More Live Spots Nearby</strong> to refresh with live OpenStreetMap listings.</p>
 
-      <!-- Row 2: Travel Time, Distance, Min Rating & Timing -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Row 2: Travel Time, Min Rating & Timing -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
         <!-- Max Travel Time -->
         <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
@@ -156,21 +156,6 @@
             <button type="button" data-mins="30" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-semibold border border-orange-500 bg-orange-50 text-orange-700 cursor-pointer">30m</button>
             <button type="button" data-mins="45" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">45m</button>
             <button type="button" data-mins="60" class="travel-preset-btn px-1.5 py-1 rounded-lg text-[11px] font-medium border border-stone-200 bg-white text-stone-700 hover:border-orange-300 cursor-pointer">60m</button>
-          </div>
-        </div>
-
-        <!-- Max Distance -->
-        <div class="rounded-xl bg-stone-50/80 border border-stone-200/80 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label for="distanceSlider" class="text-xs font-bold uppercase tracking-wider text-stone-600">Max Distance</label>
-            <span id="distanceLabel" class="text-sm font-extrabold text-orange-600">15.0 km</span>
-          </div>
-          <input id="distanceSlider" type="range" min="2" max="25" step="1" value="15" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer" />
-          <div class="flex justify-between text-[11px] text-stone-400 font-medium pt-0.5">
-            <span>2 km</span>
-            <span>10 km</span>
-            <span>15 km</span>
-            <span>25 km</span>
           </div>
         </div>
 
@@ -1157,7 +1142,6 @@
         return {
           homeArea: DEFAULT_ORIGIN,
           maxTravelMins: 30,
-          maxDistanceKm: 15,
           minRating: 4,
           day: 'Sat',
           time: '20:00',
@@ -1329,7 +1313,7 @@
             } catch (e) {}
           }
 
-          const radiusMeters = Math.min(12000, Math.max(2500, Math.round(state.maxDistanceKm * 1000)));
+          const radiusMeters = Math.min(12000, Math.max(3000, Math.round(state.maxTravelMins * 350)));
           const overpassQuery =
             '[out:json][timeout:15];(' +
             'node["amenity"="restaurant"]["name"](around:' + radiusMeters + ',' + centerLat + ',' + centerLon + ');' +
@@ -1429,7 +1413,7 @@
                   const name = (props.name || '').trim();
                   if (!name || !coords || coords.length < 2) return;
                   const dist = haversineKm(centerLat, centerLon, coords[1], coords[0]);
-                  if (dist > state.maxDistanceKm) return;
+                  if (estimateDriveMins(dist) > state.maxTravelMins) return;
                   const key = name.toLowerCase();
                   if (existingNames.has(key) || seen.has(key)) return;
                   seen.add(key);
@@ -1511,7 +1495,7 @@
 
         // Strict travel time & distance filter
         items = items.filter(function (i) {
-          return i.restaurant.travelMins <= state.maxTravelMins && i.restaurant.distanceKm <= state.maxDistanceKm;
+          return i.restaurant.travelMins <= state.maxTravelMins;
         });
 
         // Source filter
@@ -1609,7 +1593,6 @@
         const payload = {
           h: state.homeArea,
           tm: state.maxTravelMins,
-          m: state.maxDistanceKm,
           mr: state.minRating,
           d: state.day,
           t: state.time,
@@ -1651,7 +1634,6 @@
         if (mode === 'replace') {
           if (parsed.h) state.homeArea = parsed.h;
           if (parsed.tm) state.maxTravelMins = parsed.tm;
-          if (parsed.m) state.maxDistanceKm = parsed.m;
           if (typeof parsed.mr === 'number') state.minRating = parsed.mr;
           if (parsed.d) state.day = parsed.d;
           if (parsed.t) state.time = parsed.t;
@@ -1850,7 +1832,7 @@
         if (!winner) {
           banner.innerHTML =
             '<div class="text-center py-4 space-y-2">' +
-              '<p class="text-sm font-semibold text-amber-300">No restaurants reachable within ' + state.maxTravelMins + ' mins &amp; ' + state.maxDistanceKm + ' km</p>' +
+              '<p class="text-sm font-semibold text-amber-300">No restaurants reachable within ' + state.maxTravelMins + ' mins</p>' +
               '<p class="text-xs text-stone-300">Try increasing Max Travel Time (e.g., 45 mins) or clearing a cuisine filter.</p>' +
             '</div>';
           return;
@@ -2098,8 +2080,6 @@
         document.getElementById('homeAreaInput').value = state.homeArea;
         document.getElementById('travelTimeSlider').value = state.maxTravelMins;
         document.getElementById('travelTimeLabel').textContent = state.maxTravelMins + ' mins';
-        document.getElementById('distanceSlider').value = state.maxDistanceKm;
-        document.getElementById('distanceLabel').textContent = Number(state.maxDistanceKm).toFixed(1) + ' km';
         document.getElementById('ratingFilterLabel').textContent = state.minRating > 0 ? '★ ' + Number(state.minRating).toFixed(1) + '+' : 'Any';
         document.getElementById('daySelect').value = state.day;
         document.getElementById('timeInput').value = state.time;
@@ -2267,12 +2247,6 @@
         const btn = e.target.closest('.travel-preset-btn');
         if (!btn) return;
         state.maxTravelMins = parseInt(btn.getAttribute('data-mins'), 10);
-        visibleLimit = PAGE_SIZE;
-        renderAll();
-      });
-
-      document.getElementById('distanceSlider').addEventListener('input', function (e) {
-        state.maxDistanceKm = parseFloat(e.target.value);
         visibleLimit = PAGE_SIZE;
         renderAll();
       });
@@ -2538,7 +2512,7 @@
       document.getElementById('resetAllBtn').addEventListener('click', function () {
         state = getDefaultState();
         visibleLimit = PAGE_SIZE;
-        showToast('Reset to Rajapushpa Greendale defaults (30 mins · 15 km · ★ 4.0+).');
+        showToast('Reset to Rajapushpa Greendale defaults (30 mins · ★ 4.0+).');
         renderAll();
       });
 
