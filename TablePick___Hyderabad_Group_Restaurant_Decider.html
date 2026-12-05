@@ -908,16 +908,48 @@
         gm30: { menu: 'https://asie.co.in/' }
       };
 
-      function getSwiggyUrl(r) {
+      const IS_ANDROID = /Android/i.test(navigator.userAgent || '');
+      const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      const IS_MOBILE = IS_ANDROID || IS_IOS;
+
+      function toAndroidIntentUrl(webUrl, pkg) {
+        const stripped = String(webUrl).replace(/^https?:\/\//i, '');
+        return 'intent://' + stripped + '#Intent;scheme=https;package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+      }
+
+      function getSwiggyWebUrl(r) {
         const entry = RESTAURANT_LINKS[r.id];
         if (entry && entry.swiggy) return entry.swiggy;
         return 'https://www.swiggy.com/search?query=' + encodeURIComponent(r.name);
       }
 
-      function getZomatoUrl(r) {
+      function getZomatoWebUrl(r) {
         const entry = RESTAURANT_LINKS[r.id];
         if (entry && entry.zomato) return entry.zomato;
         return 'https://www.zomato.com/hyderabad/restaurants?q=' + encodeURIComponent(r.name);
+      }
+
+      function getSwiggyUrl(r) {
+        const webUrl = getSwiggyWebUrl(r);
+        if (IS_ANDROID) return toAndroidIntentUrl(webUrl, 'in.swiggy.android');
+        return webUrl;
+      }
+
+      function getZomatoUrl(r) {
+        const webUrl = getZomatoWebUrl(r);
+        if (IS_ANDROID) return toAndroidIntentUrl(webUrl, 'com.application.zomato');
+        return webUrl;
+      }
+
+      function getSwiggyIosScheme(r) {
+        const webUrl = getSwiggyWebUrl(r);
+        const m = webUrl.match(/rest(\d+)/i);
+        if (m && m[1]) return 'swiggy://menu?restaurant_id=' + m[1];
+        return 'swiggy://';
+      }
+
+      function getZomatoIosScheme() {
+        return 'zomato://';
       }
 
       function getMenuUrl(r) {
@@ -1138,13 +1170,22 @@
       const STORAGE_KEY = 'tablepick_state_v4';
       const PAGE_SIZE = 30;
 
+      function getCurrentDayAndTime() {
+        const now = new Date();
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        return { day: days[now.getDay()], time: hh + ':' + mm };
+      }
+
       function getDefaultState() {
+        const nowDt = getCurrentDayAndTime();
         return {
           homeArea: DEFAULT_ORIGIN,
           maxTravelMins: 30,
           minRating: 4,
-          day: 'Sat',
-          time: '20:00',
+          day: nowDt.day,
+          time: nowDt.time,
           selectedCuisines: [],
           pureVegOnly: false,
           hideClosed: false,
@@ -1165,7 +1206,11 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultState();
           const parsed = JSON.parse(raw);
-          return Object.assign(getDefaultState(), parsed);
+          const merged = Object.assign(getDefaultState(), parsed);
+          const nowDt = getCurrentDayAndTime();
+          merged.day = nowDt.day;
+          merged.time = nowDt.time;
+          return merged;
         } catch (e) {
           return getDefaultState();
         }
@@ -1750,13 +1795,23 @@
         return r.delivery.note || 'Check Swiggy / Zomato';
       }
 
+      function makeAppLinkHtml(appType, r, label, cls, title) {
+        const href = appType === 'swiggy' ? getSwiggyUrl(r) : getZomatoUrl(r);
+        const webUrl = appType === 'swiggy' ? getSwiggyWebUrl(r) : getZomatoWebUrl(r);
+        const iosScheme = appType === 'swiggy' ? getSwiggyIosScheme(r) : getZomatoIosScheme();
+        const targetAttr = IS_MOBILE ? '' : ' target="_blank" rel="noopener noreferrer"';
+        return '<a href="' + escapeHtml(href) + '"' + targetAttr + ' data-app-link="' + appType + '" data-ios-scheme="' + escapeHtml(iosScheme) + '" data-web-url="' + escapeHtml(webUrl) + '" title="' + escapeHtml(title) + '" class="' + cls + '">' + label + ' <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
+      }
+
       function renderDeliveryBadges(r) {
+        const swiggyCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors';
+        const zomatoCls = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors';
         if (!r.delivery || r.delivery.available === null) {
           const eta = getEstimatedDeliveryEta(r);
           return '<div class="space-y-1">' +
-            '<div class="flex flex-wrap gap-1">' +
-              '<a href="' + escapeHtml(getSwiggyUrl(r)) + '" target="_blank" rel="noopener noreferrer" title="Search on Swiggy app" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors">Swiggy <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>' +
-              '<a href="' + escapeHtml(getZomatoUrl(r)) + '" target="_blank" rel="noopener noreferrer" title="Search on Zomato app" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors">Zomato <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              makeAppLinkHtml('swiggy', r, 'Swiggy', swiggyCls, 'Open ' + r.name + ' in Swiggy app') +
+              makeAppLinkHtml('zomato', r, 'Zomato', zomatoCls, 'Open ' + r.name + ' in Zomato app') +
             '</div>' +
             (eta ? '<div class="text-[11px] text-stone-500">Est. ETA: <strong class="text-stone-700">' + eta + '</strong></div>' : '') +
           '</div>';
@@ -1776,10 +1831,10 @@
           '<div class="flex flex-wrap gap-1.5">' + channels.map(function (ch) {
             const lower = ch.toLowerCase();
             if (lower.includes('swiggy')) {
-              return '<a href="' + escapeHtml(getSwiggyUrl(r)) + '" target="_blank" rel="noopener noreferrer" title="Open ' + escapeHtml(r.name) + ' in Swiggy" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors">Swiggy <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
+              return makeAppLinkHtml('swiggy', r, 'Swiggy', swiggyCls, 'Open ' + r.name + ' in Swiggy app');
             }
             if (lower.includes('zomato')) {
-              return '<a href="' + escapeHtml(getZomatoUrl(r)) + '" target="_blank" rel="noopener noreferrer" title="Open ' + escapeHtml(r.name) + ' in Zomato" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors">Zomato <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
+              return makeAppLinkHtml('zomato', r, 'Zomato', zomatoCls, 'Open ' + r.name + ' in Zomato app');
             }
             const directUrl = getMenuUrl(r);
             return '<a href="' + escapeHtml(directUrl) + '" target="_blank" rel="noopener noreferrer" title="Order via ' + escapeHtml(ch) + '" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors">' + escapeHtml(ch) + ' <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>';
@@ -1840,9 +1895,9 @@
 
         const r = winner.restaurant;
         const openBadge = winner.openNow === true
-          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300">Open at ' + formatTime12h(state.time) + '</span>'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300">Open</span>'
           : winner.openNow === false
-            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300">Closed at ' + formatTime12h(state.time) + '</span>'
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/20 text-red-300">Closed</span>'
             : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-stone-600 text-stone-200">Check Hours</span>';
 
         banner.innerHTML =
@@ -1994,9 +2049,9 @@
         const mobileCards = slice.map(function (item, idx) {
           const r = item.restaurant;
           const openTag = item.openNow === true
-            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">Open at ' + formatTime12h(state.time) + '</span>'
+            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">Open</span>'
             : item.openNow === false
-              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-red-700">Closed at ' + formatTime12h(state.time) + '</span>'
+              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-red-700">Closed</span>'
               : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-stone-600">Hours N/A</span>';
 
           return (
@@ -2508,6 +2563,22 @@
           renderAll();
         });
       }
+
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[data-app-link]');
+        if (!link || !IS_IOS) return;
+        const scheme = link.getAttribute('data-ios-scheme');
+        const webUrl = link.getAttribute('data-web-url');
+        if (!scheme || !webUrl) return;
+        e.preventDefault();
+        const start = Date.now();
+        window.location.href = scheme;
+        setTimeout(function () {
+          if (!document.hidden && Date.now() - start < 2000) {
+            window.location.href = webUrl;
+          }
+        }, 1200);
+      });
 
       document.getElementById('resetAllBtn').addEventListener('click', function () {
         state = getDefaultState();
